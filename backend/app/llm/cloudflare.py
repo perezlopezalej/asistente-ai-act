@@ -13,7 +13,13 @@ from typing import Any
 
 import httpx
 
-from app.llm.base import LLMCuotaError, LLMError, LLMTruncadoError, RespuestaLLM
+from app.llm.base import (
+    LLMCuotaError,
+    LLMError,
+    LLMModeloRetiradoError,
+    LLMTruncadoError,
+    RespuestaLLM,
+)
 
 log = logging.getLogger(__name__)
 
@@ -24,7 +30,8 @@ CODIGO_CUOTA_AGOTADA = 4006  # "you have used up your daily free allocation of n
 PRECIOS_NEURONAS: dict[str, tuple[float, float]] = {
     "@cf/openai/gpt-oss-120b": (31_818, 68_182),
     "@cf/openai/gpt-oss-20b": (18_182, 27_273),
-    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),
+    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),  # retirado el 2026-11-20
+    "@cf/google/gemma-4-26b-a4b-it": (9_091, 27_273),
 }
 
 # Bloque de razonamiento que algunos modelos (Qwen3) dejan en el contenido; si no se cierra
@@ -137,7 +144,8 @@ class CloudflareLLM:
                 detalle = "; ".join(
                     str(e.get("message", ""))[:150] for e in errores if isinstance(e, dict)
                 )
-            raise LLMError(f"Cloudflare respondió {r.status_code}: {detalle or r.text[:150]}")
+            clase = LLMModeloRetiradoError if r.status_code == 410 else LLMError
+            raise clase(f"Cloudflare respondió {r.status_code}: {detalle or r.text[:150]}")
         if isinstance(cuerpo, dict) and cuerpo.get("success") is False:
             raise LLMError("Cloudflare indicó success=false")
 

@@ -23,3 +23,4 @@ Python 3.12 + FastAPI (backend), Neon (Postgres + pgvector; psycopg 3), Cloudfla
 - No leer ni mostrar secretos (`.env`, claves).
 - Toda respuesta lleva cita de artículo verificada contra los fragmentos recuperados.
 - El disclaimer legal debe ser siempre visible.
+- Los modelos de Workers AI se retiran (p. ej. Qwen3-30b el 2026-11-20, HTTP 410): ante un error de modelo, revisar el changelog de Cloudflare antes de tocar el código.

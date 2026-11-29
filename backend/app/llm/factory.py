@@ -31,8 +31,8 @@ def crear_llm_reescritura() -> CloudflareLLM:
 
 
 def crear_llm_juez(modelo: str | None = None) -> CloudflareLLM:
-    """LLM del juez de fundamentación (evals): temperatura 0 y sin `reasoning_effort` (Qwen3 no
-    lo usa; con gpt-oss como juez habría que ajustarlo)."""
+    """LLM del juez de fundamentación (evals): temperatura 0, sin `reasoning_effort` y con
+    `response_format` solo si `JUEZ_ENVIAR_ESQUEMA` (por defecto no: el prompt describe el JSON)."""
     _comprobar_credenciales()
     return CloudflareLLM(
         settings.cloudflare_account_id,
@@ -41,6 +41,7 @@ def crear_llm_juez(modelo: str | None = None) -> CloudflareLLM:
         max_tokens=settings.juez_max_tokens,
         temperature=0.0,
         reasoning_effort=None,
+        enviar_esquema=settings.juez_enviar_esquema,
     )
 
 

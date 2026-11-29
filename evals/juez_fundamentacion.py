@@ -2,7 +2,7 @@
 
 Para cada afirmación de las respuestas de `evals/eval_respuestas.py` (con el texto íntegro de los
 fragmentos que citó) un modelo de OTRA familia que el generador (por defecto
-`@cf/qwen/qwen3-30b-a3b-fp8`) da un veredicto sí / parcial / no con una justificación breve. El
+`@cf/google/gemma-4-26b-a4b-it`) da un veredicto sí / parcial / no con una justificación breve. El
 prompt exige comprobar que TODO lo afirmado está en los fragmentos, no solo el tema.
 
 El juez no ve la pregunta, ni las otras afirmaciones, ni tus etiquetas. Con tus etiquetas de
@@ -41,7 +41,7 @@ sys.path.insert(0, str(EVALS))
 import eval_respuestas as er  # noqa: E402
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator  # noqa: E402
 
-from app.llm.base import LLM, LLMCuotaError, LLMError  # noqa: E402
+from app.llm.base import LLM, LLMCuotaError, LLMError, LLMModeloRetiradoError  # noqa: E402
 from app.llm.cloudflare import neuronas_estimadas  # noqa: E402
 from app.rag.contexto import formatear_fragmento  # noqa: E402
 from app.rag.esquema import SalidaInvalida, extraer_json  # noqa: E402
@@ -114,6 +114,21 @@ ESQUEMA_JUEZ: dict[str, Any] = {
 }
 
 _ETIQUETAS = re.compile(r"<(\s*/?\s*(?:afirmaci[oó]n|fragmentos?)\b)", re.IGNORECASE)
+
+
+def usa_no_think(modelo: str) -> bool:
+    """«/no_think» es un interruptor de Qwen3: con otros modelos sería texto basura."""
+    return "qwen" in modelo.casefold()
+
+
+def censurar(texto: str, secretos: Sequence[str | None] = ()) -> str:
+    """Quita del mensaje de error el account_id (y cualquier otro secreto) y el token Bearer."""
+    for s in secretos:
+        if s:
+            texto = texto.replace(s, "«censurado»")
+    texto = re.sub(r"(?i)bearer\s+\S+", "Bearer «censurado»", texto)
+    texto = re.sub(r"(?i)/accounts/[0-9a-f]{32}", "/accounts/«censurado»", texto)
+    return " ".join(texto.split())
 
 
 def neutralizar(texto: str) -> str:
@@ -190,9 +205,12 @@ def clave_cache(huella: str, afirmacion: dict) -> str:
 
 
 class Juez:
-    def __init__(self, llm: LLM, *, no_think: bool = True) -> None:
+    def __init__(
+        self, llm: LLM, *, no_think: bool | None = None, secretos: Sequence[str | None] = ()
+    ) -> None:
         self._llm = llm
-        self._no_think = no_think
+        self._no_think = usa_no_think(llm.model) if no_think is None else no_think
+        self._secretos = tuple(secretos)
 
     @property
     def model(self) -> str:
@@ -219,10 +237,10 @@ class Juez:
         for _ in range(INTENTOS):
             try:
                 r = self._llm.generar(SYSTEM_PROMPT_JUEZ, usuario, ESQUEMA_JUEZ)
-            except LLMCuotaError:
+            except (LLMCuotaError, LLMModeloRetiradoError):
                 raise
             except LLMError as e:
-                res["error"] = type(e).__name__
+                res["error"] = f"{type(e).__name__}: {censurar(str(e), self._secretos)}"
                 break
             if r.tokens_entrada is not None and r.tokens_salida is not None:
                 hay_tokens = True
@@ -256,6 +274,10 @@ def cargar_cache(ruta: Path) -> dict[str, dict]:
         return {}
 
 
+class ModeloRetirado(RuntimeError):
+    """El proveedor retiró el modelo del juez: no tiene sentido seguir con las demás."""
+
+
 @dataclass
 class ResumenJuicio:
     nuevas: int = 0
@@ -277,7 +299,7 @@ def juzgar_todas(
     """{clave de afirmación: resultado}. Solo se cachean las llamadas sin error y la caché se
     guarda tras cada llamada nueva. `fabrica()` solo se llama si hay algo que juzgar. Con tope
     de neuronas o cuota agotada se sigue recogiendo lo que ya está en caché."""
-    huella = huella_juez(modelo)
+    huella = huella_juez(modelo, usa_no_think(modelo))
     cache = cargar_cache(ruta_cache)
     resumen = ResumenJuicio()
     resultados: dict[str, dict] = {}
@@ -306,6 +328,11 @@ def juzgar_todas(
             resumen.pendientes.append(a["clave"])
             salida("cuota o límite agotado: se para; lo hecho está guardado")
             continue
+        except LLMModeloRetiradoError as e:
+            raise ModeloRetirado(
+                f"El modelo del juez ({modelo}) está retirado (HTTP 410): {censurar(str(e))}. "
+                "Elige otro con JUEZ_MODEL o --modelo (revisa el changelog de Workers AI)."
+            ) from None
         resultados[a["clave"]] = r
         resumen.nuevas += 1
         resumen.neuronas += r["neuronas"] or 0.0
@@ -357,7 +384,18 @@ def acuerdo(pares: Sequence[tuple[str, str]]) -> dict | None:
     }
 
 
-def avisos_acuerdo(a: dict | None, n_validas: int, n_muestra: int = er.N_MUESTRA) -> list[str]:
+def avisos_acuerdo(
+    a: dict | None,
+    n_validas: int,
+    n_muestra: int = er.N_MUESTRA,
+    *,
+    juez_fallo_en_todas: bool = False,
+) -> list[str]:
+    if a is None and juez_fallo_en_todas:
+        return [
+            "No hay pares humano-juez porque el juez falló en TODAS las afirmaciones (no es un "
+            "problema de tus etiquetas): revisa el error mostrado en las líneas ERROR."
+        ]
     if a is None:
         return [
             "Sin etiquetas humanas válidas: el juez NO está validado y su tasa de fundamentación "
@@ -467,7 +505,9 @@ def construir_resultado(
     ac = acuerdo(pares)
     if ac is not None:
         ac["desacuerdos"] = desacuerdos
-    avisos = avisos_acuerdo(ac, len(pares))
+    avisos = avisos_acuerdo(
+        ac, len(pares), juez_fallo_en_todas=bool(afirmaciones) and not juzgadas and n_error > 0
+    )
     if modelo.startswith("@cf/openai/"):
         avisos.append(
             f"El juez ({modelo}) es de la misma familia que el generador: no es un juez "
@@ -544,16 +584,28 @@ def main(argv: list[str] | None = None) -> int:
         print("No hay afirmaciones: ejecuta antes evals/eval_respuestas.py")
         return 1
 
-    resultados, resumen = juzgar_todas(
-        afirmaciones,
-        lambda: Juez(crear_llm_juez(modelo)),
-        CACHE_JUEZ,
-        modelo=modelo,
-        max_neuronas=args.max_neuronas,
-    )
+    try:
+        resultados, resumen = juzgar_todas(
+            afirmaciones,
+            lambda: Juez(
+                crear_llm_juez(modelo),
+                secretos=(settings.cloudflare_account_id, settings.cloudflare_api_token),
+            ),
+            CACHE_JUEZ,
+            modelo=modelo,
+            max_neuronas=args.max_neuronas,
+        )
+    except ModeloRetirado as e:
+        print(f"ABORTADO: {e}")
+        return 2
     etiquetas = er.leer_etiquetas(rutas.afirmaciones, afirmaciones)
     resultado = construir_resultado(
-        modelo, afirmaciones, resultados, etiquetas, resumen, huella_juez(modelo)
+        modelo,
+        afirmaciones,
+        resultados,
+        etiquetas,
+        resumen,
+        huella_juez(modelo, usa_no_think(modelo)),
     )
     er.escribir_json(rutas.juez, resultado)
     er.escribir_informe(rutas)

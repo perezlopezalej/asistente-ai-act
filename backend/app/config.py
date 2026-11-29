@@ -59,8 +59,11 @@ class Settings(BaseSettings):
 
     # Juez de fundamentación de la evaluación de respuestas (fase 4d): otra familia que el
     # generador (gpt-oss) para no corregirse a sí mismo.
-    juez_model: str = "@cf/qwen/qwen3-30b-a3b-fp8"
+    # Qwen3-30b se retiró el 2026-11-20 (HTTP 410): ver ADR 003.
+    juez_model: str = "@cf/google/gemma-4-26b-a4b-it"
     juez_max_tokens: int = 500
+    # Sin `response_format`: el esquema va descrito en el prompt y la salida se valida en código.
+    juez_enviar_esquema: bool = False
 
 
 settings = Settings()

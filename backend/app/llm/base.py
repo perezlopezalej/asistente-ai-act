@@ -12,6 +12,10 @@ class LLMCuotaError(LLMError):
     """El proveedor rechazó la petición por límite de peticiones o cuota agotada."""
 
 
+class LLMModeloRetiradoError(LLMError):
+    """Cloudflare respondió 410: el modelo se ha retirado (deprecated); no sirve reintentar."""
+
+
 class LLMTruncadoError(LLMError):
     """La generación se cortó por `max_tokens` (finish_reason == "length"); no se reintenta."""
 

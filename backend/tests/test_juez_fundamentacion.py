@@ -162,7 +162,7 @@ def test_dos_salidas_invalidas_dejan_error_sin_veredicto():
 
 def test_error_del_proveedor_se_registra_y_la_cuota_sube():
     r = juez([LLMError("boom")])[0].juzgar(afirmacion())
-    assert r["veredicto"] is None and r["error"] == "LLMError"
+    assert r["veredicto"] is None and r["error"] == "LLMError: boom"
     with pytest.raises(LLMCuotaError):
         juez([LLMCuotaError("cuota")])[0].juzgar(afirmacion())
 
@@ -426,3 +426,91 @@ def test_el_informe_sin_juez_lo_indica():
     ctx = er.ContextoAnalisis(frozenset(), frozenset(), ())
     md = er.generar_md(er.construir_informe([], [], ctx), [], {})
     assert "Todavía no se ha ejecutado el juez" in md
+
+
+# --- modelo del juez (Gemma): sin particularidades de Qwen/gpt-oss, errores visibles ---
+
+GEMMA = "@cf/google/gemma-4-26b-a4b-it"
+
+
+def test_con_gemma_el_mensaje_no_lleva_no_think_y_con_qwen_si():
+    a = afirmacion()
+    assert not jf.usa_no_think(GEMMA) and jf.usa_no_think(MODELO)
+    j, llm = juez([veredicto()], model=GEMMA)
+    j.juzgar(a)
+    assert "/no_think" not in llm.llamadas[0]["usuario"]
+
+
+def test_el_cuerpo_del_juez_con_gemma_no_lleva_response_format_ni_reasoning_effort(monkeypatch):
+    import httpx
+
+    from app.config import settings
+    from app.llm.factory import crear_llm_juez
+
+    monkeypatch.setattr(settings, "cloudflare_account_id", "cuenta")
+    monkeypatch.setattr(settings, "cloudflare_api_token", "token")
+    monkeypatch.setattr(settings, "juez_enviar_esquema", False)
+    vistas = []
+
+    def handler(request):
+        vistas.append(json.loads(request.content))
+        return httpx.Response(200, json={"result": {"response": veredicto()}})
+
+    llm = crear_llm_juez(GEMMA)
+    assert llm.model == GEMMA
+    llm._client = httpx.Client(transport=httpx.MockTransport(handler))
+    jf.Juez(llm).juzgar(afirmacion())
+
+    cuerpo = vistas[0]
+    assert "response_format" not in cuerpo and "reasoning_effort" not in cuerpo
+    assert "/no_think" not in cuerpo["messages"][1]["content"]
+
+
+def test_el_error_se_guarda_completo_y_censurado():
+    cuenta = "a" * 32
+    msg = f"Cloudflare respondió 400: bad request /accounts/{cuenta}/ai Bearer tok123 cuenta-x"
+    j = jf.Juez(FakeLLM([LLMError(msg)], model=GEMMA), secretos=("cuenta-x",))
+    r = j.juzgar(afirmacion())
+    assert r["error"].startswith("LLMError: Cloudflare respondió 400")
+    assert cuenta not in r["error"] and "tok123" not in r["error"] and "cuenta-x" not in r["error"]
+
+
+def test_un_410_aborta_toda_la_ejecucion(tmp_path):
+    from app.llm import LLMModeloRetiradoError
+
+    j, llm = juez([LLMModeloRetiradoError("Cloudflare respondió 410: deprecated")], model=GEMMA)
+    with pytest.raises(jf.ModeloRetirado, match="retirado"):
+        jf.juzgar_todas(
+            [afirmacion(1), afirmacion(2)],
+            lambda: j,
+            tmp_path / "c.json",
+            modelo=GEMMA,
+            salida=lambda s: None,
+        )
+    assert len(llm.llamadas) == 1  # no sigue con la segunda
+
+
+def test_cloudflare_410_es_modelo_retirado():
+    import httpx
+
+    from app.llm import CloudflareLLM, LLMModeloRetiradoError
+
+    cliente = httpx.Client(
+        transport=httpx.MockTransport(
+            lambda r: httpx.Response(410, json={"errors": [{"code": 1, "message": "deprecated"}]})
+        )
+    )
+    with pytest.raises(LLMModeloRetiradoError, match="410"):
+        CloudflareLLM("c", "t", client=cliente).generar("s", "u", {})
+
+
+def test_aviso_distingue_juez_caido_de_falta_de_etiquetas():
+    caido = jf.avisos_acuerdo(None, 0, juez_fallo_en_todas=True)
+    assert len(caido) == 1 and "falló en TODAS" in caido[0] and "NO está validado" not in caido[0]
+    assert "NO está validado" in jf.avisos_acuerdo(None, 0)[0]
+
+
+def test_neuronas_de_gemma():
+    from app.llm import neuronas_estimadas
+
+    assert neuronas_estimadas(GEMMA, 1_000_000, 1_000_000) == 36_364
