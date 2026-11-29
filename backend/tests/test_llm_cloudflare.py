@@ -276,3 +276,33 @@ def test_sin_think_el_diagnostico_lo_indica():
 
 def test_neuronas_de_qwen():
     assert neuronas_estimadas("@cf/qwen/qwen3-30b-a3b-fp8", 1_000_000, 1_000_000) == 35_100
+
+
+def test_truncado_lleva_los_tokens_de_usage():
+    resultado = {
+        "choices": [{"finish_reason": "length", "message": {"content": "{"}}],
+        "usage": {"prompt_tokens": 800, "completion_tokens": 500},
+    }
+    with pytest.raises(LLMTruncadoError) as e:
+        _llm(_ok(resultado), max_tokens=500).generar("s", "u", {})
+    assert (e.value.tokens_entrada, e.value.tokens_salida, e.value.estimado) == (800, 500, False)
+
+
+def test_truncado_sin_usage_estima_con_max_tokens_y_entrada_aproximada():
+    resultado = {"choices": [{"finish_reason": "length", "message": {"content": "{"}}]}
+    with pytest.raises(LLMTruncadoError) as e:
+        _llm(_ok(resultado), max_tokens=500).generar("a" * 300, "b" * 300, {})
+    assert (e.value.tokens_entrada, e.value.tokens_salida, e.value.estimado) == (200, 500, True)
+
+
+def test_chat_template_kwargs_solo_se_envia_si_se_configura():
+    vistas = []
+
+    def handler(request):
+        vistas.append(json.loads(request.content))
+        return httpx.Response(200, json={"result": {"response": "{}"}})
+
+    _llm(handler).generar("s", "u", {})
+    _llm(handler, chat_template_kwargs={"enable_thinking": False}).generar("s", "u", {})
+    assert "chat_template_kwargs" not in vistas[0]
+    assert vistas[1]["chat_template_kwargs"] == {"enable_thinking": False}

@@ -514,3 +514,48 @@ def test_neuronas_de_gemma():
     from app.llm import neuronas_estimadas
 
     assert neuronas_estimadas(GEMMA, 1_000_000, 1_000_000) == 36_364
+
+
+# --- límite propio, truncado con coste y caché ---
+
+
+def test_el_limite_del_juez_es_propio_y_de_2000_por_defecto():
+    from app.config import Settings
+
+    s = Settings(_env_file=None)
+    assert s.juez_max_tokens == 2000 and s.llm_max_tokens == 3000
+
+
+def test_gemma_desactiva_el_razonamiento_y_otros_modelos_no():
+    from app.llm.factory import chat_template_kwargs_juez
+
+    assert chat_template_kwargs_juez(GEMMA) == {"enable_thinking": False}
+    assert chat_template_kwargs_juez(MODELO) is None
+
+
+def test_un_truncado_cuenta_neuronas_con_usage_y_estimadas_sin_el():
+    from app.llm import LLMTruncadoError
+
+    r = juez([LLMTruncadoError("truncada", 1000, 500, False)], model=GEMMA)[0].juzgar(afirmacion())
+    assert r["veredicto"] is None and r["error"].startswith("LLMTruncadoError")
+    assert r["neuronas"] == pytest.approx((1000 * 9_091 + 500 * 27_273) / 1e6)
+    assert r["neuronas_estimadas"] is False
+    r = juez([LLMTruncadoError("truncada", 200, 2000, True)], model=GEMMA)[0].juzgar(afirmacion())
+    assert r["neuronas"] > 0 and r["neuronas_estimadas"] is True
+
+
+def test_el_truncado_suma_al_acumulado_y_activa_el_tope_sin_cachearse(tmp_path):
+    from app.llm import LLMTruncadoError
+
+    cache = tmp_path / "juez.json"
+    trunc = LLMTruncadoError("truncada", 1000, 2000, False)  # ~63,7 neuronas con Gemma
+    j, llm = juez([veredicto("si"), trunc, veredicto("no", "x")], model=GEMMA)
+    afirmaciones = [afirmacion(1), afirmacion(2), afirmacion(3)]
+    res, resumen = jf.juzgar_todas(
+        afirmaciones, lambda: j, cache, modelo=GEMMA, max_neuronas=60, salida=lambda s: None
+    )
+    assert resumen.neuronas > 60 and resumen.parada == "tope"
+    assert resumen.pendientes == ["g-001#3"]  # el truncado consumió el presupuesto
+    guardado = json.loads(cache.read_text(encoding="utf-8"))
+    assert len(guardado) == 1  # solo el veredicto bueno; el truncado se reintentará
+    assert all(v["error"] is None for v in guardado.values())

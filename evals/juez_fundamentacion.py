@@ -41,7 +41,13 @@ sys.path.insert(0, str(EVALS))
 import eval_respuestas as er  # noqa: E402
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator  # noqa: E402
 
-from app.llm.base import LLM, LLMCuotaError, LLMError, LLMModeloRetiradoError  # noqa: E402
+from app.llm.base import (  # noqa: E402
+    LLM,
+    LLMCuotaError,
+    LLMError,
+    LLMModeloRetiradoError,
+    LLMTruncadoError,
+)
 from app.llm.cloudflare import neuronas_estimadas  # noqa: E402
 from app.rag.contexto import formatear_fragmento  # noqa: E402
 from app.rag.esquema import SalidaInvalida, extraer_json  # noqa: E402
@@ -239,6 +245,15 @@ class Juez:
                 r = self._llm.generar(SYSTEM_PROMPT_JUEZ, usuario, ESQUEMA_JUEZ)
             except (LLMCuotaError, LLMModeloRetiradoError):
                 raise
+            except LLMTruncadoError as e:
+                # Sin reintento (volvería a truncarse), pero el gasto cuenta.
+                res["error"] = f"{type(e).__name__}: {censurar(str(e), self._secretos)}"
+                if e.tokens_entrada is not None and e.tokens_salida is not None:
+                    hay_tokens = True
+                    entrada += e.tokens_entrada
+                    salida += e.tokens_salida
+                    res["neuronas_estimadas"] = e.estimado
+                break
             except LLMError as e:
                 res["error"] = f"{type(e).__name__}: {censurar(str(e), self._secretos)}"
                 break

@@ -67,6 +67,7 @@ class CloudflareLLM:
         temperature: float = 0.1,
         reasoning_effort: str | None = "low",
         enviar_esquema: bool = True,
+        chat_template_kwargs: dict[str, Any] | None = None,
         timeout: float = 90.0,
         client: httpx.Client | None = None,
     ) -> None:
@@ -80,6 +81,7 @@ class CloudflareLLM:
         self._temperature = temperature
         self._reasoning_effort = reasoning_effort
         self._enviar_esquema = enviar_esquema
+        self._chat_template_kwargs = chat_template_kwargs
         self._client = client or httpx.Client(timeout=timeout)
         # Resumen de la última respuesta (sin contenido ni secretos) para `preguntar.py --debug`.
         self.diagnostico: dict[str, Any] = {}
@@ -101,7 +103,18 @@ class CloudflareLLM:
         self.diagnostico |= self._diagnosticar(resultado)
         if self.diagnostico["finish"].get("choices[0].finish_reason") == "length":
             log.warning("respuesta truncada por max_tokens (max_tokens=%d)", self._max_tokens)
-            raise LLMTruncadoError("Respuesta truncada por max_tokens: sube LLM_MAX_TOKENS")
+            # Los tokens se pagan igual: usage si viene; si no, la salida llegó al tope y la
+            # entrada se aproxima (~3 caracteres por token en español).
+            if entrada is not None and salida is not None:
+                tokens, estimado = (entrada, salida), False
+            else:
+                tokens = (len(system + usuario) // 3, self._max_tokens)
+                estimado = True
+            raise LLMTruncadoError(
+                f"Respuesta truncada por max_tokens ({self._max_tokens}): sube el límite",
+                *tokens,
+                estimado,
+            )
         texto, ruta = self._extraer_con_ruta(resultado)
         texto, hubo_think = quitar_think(texto)
         self.diagnostico["ruta"] = ruta
@@ -119,6 +132,8 @@ class CloudflareLLM:
         }
         if self._reasoning_effort is not None:
             cuerpo["reasoning_effort"] = self._reasoning_effort  # formato chat completions (raíz)
+        if self._chat_template_kwargs:
+            cuerpo["chat_template_kwargs"] = self._chat_template_kwargs
         if self._enviar_esquema:
             # Los modelos nativos de Workers AI esperan el JSON Schema "pelado",
             # no el envoltorio de OpenAI {name, schema, strict}.

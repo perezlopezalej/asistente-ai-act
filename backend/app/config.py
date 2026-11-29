@@ -61,7 +61,7 @@ class Settings(BaseSettings):
     # generador (gpt-oss) para no corregirse a sí mismo.
     # Qwen3-30b se retiró el 2026-11-20 (HTTP 410): ver ADR 003.
     juez_model: str = "@cf/google/gemma-4-26b-a4b-it"
-    juez_max_tokens: int = 500
+    juez_max_tokens: int = 2000  # independiente de LLM_MAX_TOKENS del generador
     # Sin `response_format`: el esquema va descrito en el prompt y la salida se valida en código.
     juez_enviar_esquema: bool = False
 

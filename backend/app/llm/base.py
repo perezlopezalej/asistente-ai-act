@@ -17,7 +17,22 @@ class LLMModeloRetiradoError(LLMError):
 
 
 class LLMTruncadoError(LLMError):
-    """La generación se cortó por `max_tokens` (finish_reason == "length"); no se reintenta."""
+    """La generación se cortó por `max_tokens` (finish_reason == "length"); no se reintenta.
+
+    Lleva los tokens consumidos (de `usage`, o estimados si la API no los dio: `estimado`) para
+    que quien lleve un presupuesto de neuronas los cuente igualmente."""
+
+    def __init__(
+        self,
+        mensaje: str,
+        tokens_entrada: int | None = None,
+        tokens_salida: int | None = None,
+        estimado: bool = False,
+    ) -> None:
+        super().__init__(mensaje)
+        self.tokens_entrada = tokens_entrada
+        self.tokens_salida = tokens_salida
+        self.estimado = estimado
 
 
 @dataclass

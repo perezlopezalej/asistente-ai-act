@@ -30,6 +30,12 @@ def crear_llm_reescritura() -> CloudflareLLM:
     )
 
 
+def chat_template_kwargs_juez(modelo: str) -> dict[str, bool] | None:
+    """Gemma 4 trae el razonamiento activado y se lo come todo `max_tokens`: la documentación de
+    Workers AI lo desactiva con `chat_template_kwargs.enable_thinking=false`. Solo para Gemma."""
+    return {"enable_thinking": False} if "gemma" in modelo.casefold() else None
+
+
 def crear_llm_juez(modelo: str | None = None) -> CloudflareLLM:
     """LLM del juez de fundamentación (evals): temperatura 0, sin `reasoning_effort` y con
     `response_format` solo si `JUEZ_ENVIAR_ESQUEMA` (por defecto no: el prompt describe el JSON)."""
@@ -42,6 +48,7 @@ def crear_llm_juez(modelo: str | None = None) -> CloudflareLLM:
         temperature=0.0,
         reasoning_effort=None,
         enviar_esquema=settings.juez_enviar_esquema,
+        chat_template_kwargs=chat_template_kwargs_juez(modelo or settings.juez_model),
     )
 
 
