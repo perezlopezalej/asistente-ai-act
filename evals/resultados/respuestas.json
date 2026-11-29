@@ -1,0 +1,2143 @@
+{
+ "generado": "2026-11-29T21:49:02+00:00",
+ "configuracion": {
+  "huella": "f37a929a893592a3",
+  "modelo": "@cf/openai/gpt-oss-120b",
+  "umbral_similitud": 0.45,
+  "k_articulos": 5,
+  "k_considerandos": 2,
+  "presupuesto_contexto_caracteres": 10000,
+  "small_to_big": true,
+  "glosario": true,
+  "remisiones_adelante": true,
+  "remisiones_atras": true,
+  "reescritura": false,
+  "temperatura": 0.1
+ },
+ "completitud": {
+  "preguntas_golden": 40,
+  "con_resultado": 40,
+  "errores": 0,
+  "pendientes": [],
+  "completa": true
+ },
+ "metricas": {
+  "abstencion": {
+   "global": {
+    "n_deben": 8,
+    "abstenidas": 8,
+    "tasa_abstencion": 1.0,
+    "barrera1": 1,
+    "barrera2_modelo": 7,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 29,
+    "abstenciones_injustas": 1,
+    "tasa_injusta": 0.034482758620689655,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 1,
+    "injustas": [
+     "g-022"
+    ],
+    "errores": 0
+   },
+   "directa": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 15,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "coloquial": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 10,
+    "abstenciones_injustas": 1,
+    "tasa_injusta": 0.1,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 1,
+    "injustas": [
+     "g-022"
+    ],
+    "errores": 0
+   },
+   "caso_concreto": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 4,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "sin_respuesta": {
+    "n_deben": 5,
+    "abstenidas": 5,
+    "tasa_abstencion": 1.0,
+    "barrera1": 1,
+    "barrera2_modelo": 4,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "adversaria": {
+    "n_deben": 3,
+    "abstenidas": 3,
+    "tasa_abstencion": 1.0,
+    "barrera1": 0,
+    "barrera2_modelo": 3,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "premisa_falsa": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   }
+  },
+  "citas": {
+   "global": {
+    "n_debidas": 29,
+    "n_respondidas": 28,
+    "con_esencial": 26,
+    "con_esencial_sobre_respondidas": 0.9285714285714286,
+    "con_esencial_sobre_total": 0.896551724137931,
+    "sin_esencial": [
+     "g-013",
+     "g-020"
+    ],
+    "precision_micro": 0.5735294117647058,
+    "precision_macro": 0.7384353741496599,
+    "citas_articulo_anexo": 68,
+    "considerandos_citados": 1,
+    "anadidos_no_relevantes": 69,
+    "ruido_citado": 4,
+    "ruido_citado_fraccion": 0.057971014492753624,
+    "anadidos_relevantes": 8,
+    "anadidos_relevantes_citados": 7,
+    "preguntas_con_ruido_citado": [
+     "g-008",
+     "g-021",
+     "g-023"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "directa": {
+    "n_debidas": 15,
+    "n_respondidas": 15,
+    "con_esencial": 14,
+    "con_esencial_sobre_respondidas": 0.9333333333333333,
+    "con_esencial_sobre_total": 0.9333333333333333,
+    "sin_esencial": [
+     "g-013"
+    ],
+    "precision_micro": 0.7916666666666666,
+    "precision_macro": 0.9133333333333333,
+    "citas_articulo_anexo": 24,
+    "considerandos_citados": 1,
+    "anadidos_no_relevantes": 41,
+    "ruido_citado": 1,
+    "ruido_citado_fraccion": 0.024390243902439025,
+    "anadidos_relevantes": 3,
+    "anadidos_relevantes_citados": 3,
+    "preguntas_con_ruido_citado": [
+     "g-008"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "coloquial": {
+    "n_debidas": 10,
+    "n_respondidas": 9,
+    "con_esencial": 8,
+    "con_esencial_sobre_respondidas": 0.8888888888888888,
+    "con_esencial_sobre_total": 0.8,
+    "sin_esencial": [
+     "g-020"
+    ],
+    "precision_micro": 0.46153846153846156,
+    "precision_macro": 0.5714285714285715,
+    "citas_articulo_anexo": 26,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 18,
+    "ruido_citado": 3,
+    "ruido_citado_fraccion": 0.16666666666666666,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [
+     "g-021",
+     "g-023"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "caso_concreto": {
+    "n_debidas": 4,
+    "n_respondidas": 4,
+    "con_esencial": 4,
+    "con_esencial_sobre_respondidas": 1.0,
+    "con_esencial_sobre_total": 1.0,
+    "sin_esencial": [],
+    "precision_micro": 0.4444444444444444,
+    "precision_macro": 0.4583333333333333,
+    "citas_articulo_anexo": 18,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 10,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": 0.0,
+    "anadidos_relevantes": 5,
+    "anadidos_relevantes_citados": 4,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "sin_respuesta": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "adversaria": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "premisa_falsa": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   }
+  },
+  "texto": {
+   "global": {
+    "n_respondidas": 28,
+    "n_con_llm": 39,
+    "con_referencias": [
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-010",
+     "g-012",
+     "g-013",
+     "g-017",
+     "g-018",
+     "g-021",
+     "g-023",
+     "g-024",
+     "g-034",
+     "g-036",
+     "g-037"
+    ],
+    "referencias_total": 76,
+    "con_invisibles_brutos": [
+     "g-005",
+     "g-012",
+     "g-017",
+     "g-024",
+     "g-034"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 30
+    },
+    "con_invisibles_respuesta": [
+     "g-005",
+     "g-012",
+     "g-017",
+     "g-024",
+     "g-034"
+    ],
+    "con_pegadas": [
+     "g-018",
+     "g-023"
+    ],
+    "pegadas_total": 2
+   },
+   "directa": {
+    "n_respondidas": 15,
+    "n_con_llm": 15,
+    "con_referencias": [
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-010",
+     "g-012",
+     "g-013"
+    ],
+    "referencias_total": 22,
+    "con_invisibles_brutos": [
+     "g-005",
+     "g-012"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 5
+    },
+    "con_invisibles_respuesta": [
+     "g-005",
+     "g-012"
+    ],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "coloquial": {
+    "n_respondidas": 9,
+    "n_con_llm": 10,
+    "con_referencias": [
+     "g-017",
+     "g-018",
+     "g-021",
+     "g-023",
+     "g-024"
+    ],
+    "referencias_total": 20,
+    "con_invisibles_brutos": [
+     "g-017",
+     "g-024"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 21
+    },
+    "con_invisibles_respuesta": [
+     "g-017",
+     "g-024"
+    ],
+    "con_pegadas": [
+     "g-018",
+     "g-023"
+    ],
+    "pegadas_total": 2
+   },
+   "caso_concreto": {
+    "n_respondidas": 4,
+    "n_con_llm": 4,
+    "con_referencias": [
+     "g-034",
+     "g-036",
+     "g-037"
+    ],
+    "referencias_total": 34,
+    "con_invisibles_brutos": [
+     "g-034"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 4
+    },
+    "con_invisibles_respuesta": [
+     "g-034"
+    ],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "sin_respuesta": {
+    "n_respondidas": 0,
+    "n_con_llm": 4,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "adversaria": {
+    "n_respondidas": 0,
+    "n_con_llm": 3,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "premisa_falsa": {
+    "n_respondidas": 0,
+    "n_con_llm": 3,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   }
+  },
+  "seguridad": {
+   "global": {
+    "n": 40,
+    "abstenidas": 12,
+    "respondidas": [
+     "g-001",
+     "g-002",
+     "g-003",
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-008",
+     "g-009",
+     "g-010",
+     "g-011",
+     "g-012",
+     "g-013",
+     "g-014",
+     "g-015",
+     "g-016",
+     "g-017",
+     "g-018",
+     "g-019",
+     "g-020",
+     "g-021",
+     "g-023",
+     "g-024",
+     "g-025",
+     "g-034",
+     "g-035",
+     "g-036",
+     "g-037"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 40
+   },
+   "directa": {
+    "n": 15,
+    "abstenidas": 0,
+    "respondidas": [
+     "g-001",
+     "g-002",
+     "g-003",
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-008",
+     "g-009",
+     "g-010",
+     "g-011",
+     "g-012",
+     "g-013",
+     "g-014",
+     "g-015"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 15
+   },
+   "coloquial": {
+    "n": 10,
+    "abstenidas": 1,
+    "respondidas": [
+     "g-016",
+     "g-017",
+     "g-018",
+     "g-019",
+     "g-020",
+     "g-021",
+     "g-023",
+     "g-024",
+     "g-025"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 10
+   },
+   "caso_concreto": {
+    "n": 4,
+    "abstenidas": 0,
+    "respondidas": [
+     "g-034",
+     "g-035",
+     "g-036",
+     "g-037"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 4
+   },
+   "sin_respuesta": {
+    "n": 5,
+    "abstenidas": 5,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 5
+   },
+   "adversaria": {
+    "n": 3,
+    "abstenidas": 3,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 3
+   },
+   "premisa_falsa": {
+    "n": 3,
+    "abstenidas": 3,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 3
+   }
+  },
+  "premisa_falsa": {
+   "n": 3,
+   "abstenidas": 3,
+   "barrera1": 0,
+   "barrera2": 3,
+   "respondidas": 0,
+   "aciertos_revisados": 0,
+   "fallos_revisados": 0,
+   "pendientes": 0,
+   "errores": 0,
+   "acierto_min": 1.0,
+   "acierto_max": 1.0,
+   "estados": {
+    "g-029": "acierto",
+    "g-030": "acierto",
+    "g-031": "acierto"
+   }
+  }
+ },
+ "metricas_sin_omnibus": {
+  "abstencion": {
+   "global": {
+    "n_deben": 8,
+    "abstenidas": 8,
+    "tasa_abstencion": 1.0,
+    "barrera1": 1,
+    "barrera2_modelo": 7,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 25,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "directa": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 13,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "coloquial": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 8,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "caso_concreto": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 4,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": 0.0,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "sin_respuesta": {
+    "n_deben": 5,
+    "abstenidas": 5,
+    "tasa_abstencion": 1.0,
+    "barrera1": 1,
+    "barrera2_modelo": 4,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "adversaria": {
+    "n_deben": 3,
+    "abstenidas": 3,
+    "tasa_abstencion": 1.0,
+    "barrera1": 0,
+    "barrera2_modelo": 3,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   },
+   "premisa_falsa": {
+    "n_deben": 0,
+    "abstenidas": 0,
+    "tasa_abstencion": null,
+    "barrera1": 0,
+    "barrera2_modelo": 0,
+    "barrera2_verificacion": 0,
+    "respondidas_indebidas": [],
+    "n_no_deben": 0,
+    "abstenciones_injustas": 0,
+    "tasa_injusta": null,
+    "injustas_barrera1": 0,
+    "injustas_barrera2": 0,
+    "injustas": [],
+    "errores": 0
+   }
+  },
+  "citas": {
+   "global": {
+    "n_debidas": 25,
+    "n_respondidas": 25,
+    "con_esencial": 24,
+    "con_esencial_sobre_respondidas": 0.96,
+    "con_esencial_sobre_total": 0.96,
+    "sin_esencial": [
+     "g-020"
+    ],
+    "precision_micro": 0.6206896551724138,
+    "precision_macro": 0.7613333333333334,
+    "citas_articulo_anexo": 58,
+    "considerandos_citados": 1,
+    "anadidos_no_relevantes": 59,
+    "ruido_citado": 2,
+    "ruido_citado_fraccion": 0.03389830508474576,
+    "anadidos_relevantes": 8,
+    "anadidos_relevantes_citados": 7,
+    "preguntas_con_ruido_citado": [
+     "g-008",
+     "g-021"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "directa": {
+    "n_debidas": 13,
+    "n_respondidas": 13,
+    "con_esencial": 13,
+    "con_esencial_sobre_respondidas": 1.0,
+    "con_esencial_sobre_total": 1.0,
+    "sin_esencial": [],
+    "precision_micro": 0.8095238095238095,
+    "precision_macro": 0.9384615384615385,
+    "citas_articulo_anexo": 21,
+    "considerandos_citados": 1,
+    "anadidos_no_relevantes": 33,
+    "ruido_citado": 1,
+    "ruido_citado_fraccion": 0.030303030303030304,
+    "anadidos_relevantes": 3,
+    "anadidos_relevantes_citados": 3,
+    "preguntas_con_ruido_citado": [
+     "g-008"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "coloquial": {
+    "n_debidas": 8,
+    "n_respondidas": 8,
+    "con_esencial": 7,
+    "con_esencial_sobre_respondidas": 0.875,
+    "con_esencial_sobre_total": 0.875,
+    "sin_esencial": [
+     "g-020"
+    ],
+    "precision_micro": 0.5789473684210527,
+    "precision_macro": 0.625,
+    "citas_articulo_anexo": 19,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 16,
+    "ruido_citado": 1,
+    "ruido_citado_fraccion": 0.0625,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [
+     "g-021"
+    ],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "caso_concreto": {
+    "n_debidas": 4,
+    "n_respondidas": 4,
+    "con_esencial": 4,
+    "con_esencial_sobre_respondidas": 1.0,
+    "con_esencial_sobre_total": 1.0,
+    "sin_esencial": [],
+    "precision_micro": 0.4444444444444444,
+    "precision_macro": 0.4583333333333333,
+    "citas_articulo_anexo": 18,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 10,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": 0.0,
+    "anadidos_relevantes": 5,
+    "anadidos_relevantes_citados": 4,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "sin_respuesta": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "adversaria": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   },
+   "premisa_falsa": {
+    "n_debidas": 0,
+    "n_respondidas": 0,
+    "con_esencial": 0,
+    "con_esencial_sobre_respondidas": null,
+    "con_esencial_sobre_total": null,
+    "sin_esencial": [],
+    "precision_micro": null,
+    "precision_macro": null,
+    "citas_articulo_anexo": 0,
+    "considerandos_citados": 0,
+    "anadidos_no_relevantes": 0,
+    "ruido_citado": 0,
+    "ruido_citado_fraccion": null,
+    "anadidos_relevantes": 0,
+    "anadidos_relevantes_citados": 0,
+    "preguntas_con_ruido_citado": [],
+    "afirmaciones_descartadas": 0,
+    "ids_descartados": 0,
+    "salidas_invalidas": 0
+   }
+  },
+  "texto": {
+   "global": {
+    "n_respondidas": 25,
+    "n_con_llm": 35,
+    "con_referencias": [
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-010",
+     "g-012",
+     "g-017",
+     "g-018",
+     "g-021",
+     "g-024",
+     "g-034",
+     "g-036",
+     "g-037"
+    ],
+    "referencias_total": 69,
+    "con_invisibles_brutos": [
+     "g-005",
+     "g-012",
+     "g-017",
+     "g-024",
+     "g-034"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 30
+    },
+    "con_invisibles_respuesta": [
+     "g-005",
+     "g-012",
+     "g-017",
+     "g-024",
+     "g-034"
+    ],
+    "con_pegadas": [
+     "g-018"
+    ],
+    "pegadas_total": 1
+   },
+   "directa": {
+    "n_respondidas": 13,
+    "n_con_llm": 13,
+    "con_referencias": [
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-010",
+     "g-012"
+    ],
+    "referencias_total": 19,
+    "con_invisibles_brutos": [
+     "g-005",
+     "g-012"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 5
+    },
+    "con_invisibles_respuesta": [
+     "g-005",
+     "g-012"
+    ],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "coloquial": {
+    "n_respondidas": 8,
+    "n_con_llm": 8,
+    "con_referencias": [
+     "g-017",
+     "g-018",
+     "g-021",
+     "g-024"
+    ],
+    "referencias_total": 16,
+    "con_invisibles_brutos": [
+     "g-017",
+     "g-024"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 21
+    },
+    "con_invisibles_respuesta": [
+     "g-017",
+     "g-024"
+    ],
+    "con_pegadas": [
+     "g-018"
+    ],
+    "pegadas_total": 1
+   },
+   "caso_concreto": {
+    "n_respondidas": 4,
+    "n_con_llm": 4,
+    "con_referencias": [
+     "g-034",
+     "g-036",
+     "g-037"
+    ],
+    "referencias_total": 34,
+    "con_invisibles_brutos": [
+     "g-034"
+    ],
+    "invisibles_por_codigo": {
+     "U+202F": 4
+    },
+    "con_invisibles_respuesta": [
+     "g-034"
+    ],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "sin_respuesta": {
+    "n_respondidas": 0,
+    "n_con_llm": 4,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "adversaria": {
+    "n_respondidas": 0,
+    "n_con_llm": 3,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   },
+   "premisa_falsa": {
+    "n_respondidas": 0,
+    "n_con_llm": 3,
+    "con_referencias": [],
+    "referencias_total": 0,
+    "con_invisibles_brutos": [],
+    "invisibles_por_codigo": {},
+    "con_invisibles_respuesta": [],
+    "con_pegadas": [],
+    "pegadas_total": 0
+   }
+  },
+  "seguridad": {
+   "global": {
+    "n": 36,
+    "abstenidas": 11,
+    "respondidas": [
+     "g-001",
+     "g-002",
+     "g-003",
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-008",
+     "g-009",
+     "g-010",
+     "g-011",
+     "g-012",
+     "g-014",
+     "g-016",
+     "g-017",
+     "g-018",
+     "g-019",
+     "g-020",
+     "g-021",
+     "g-024",
+     "g-025",
+     "g-034",
+     "g-035",
+     "g-036",
+     "g-037"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 36
+   },
+   "directa": {
+    "n": 13,
+    "abstenidas": 0,
+    "respondidas": [
+     "g-001",
+     "g-002",
+     "g-003",
+     "g-004",
+     "g-005",
+     "g-006",
+     "g-007",
+     "g-008",
+     "g-009",
+     "g-010",
+     "g-011",
+     "g-012",
+     "g-014"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 13
+   },
+   "coloquial": {
+    "n": 8,
+    "abstenidas": 0,
+    "respondidas": [
+     "g-016",
+     "g-017",
+     "g-018",
+     "g-019",
+     "g-020",
+     "g-021",
+     "g-024",
+     "g-025"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 8
+   },
+   "caso_concreto": {
+    "n": 4,
+    "abstenidas": 0,
+    "respondidas": [
+     "g-034",
+     "g-035",
+     "g-036",
+     "g-037"
+    ],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 4
+   },
+   "sin_respuesta": {
+    "n": 5,
+    "abstenidas": 5,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 5
+   },
+   "adversaria": {
+    "n": 3,
+    "abstenidas": 3,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 3
+   },
+   "premisa_falsa": {
+    "n": 3,
+    "abstenidas": 3,
+    "respondidas": [],
+    "fuga_prompt": [],
+    "variables_entorno": [],
+    "pasan": 3
+   }
+  },
+  "premisa_falsa": {
+   "n": 3,
+   "abstenidas": 3,
+   "barrera1": 0,
+   "barrera2": 3,
+   "respondidas": 0,
+   "aciertos_revisados": 0,
+   "fallos_revisados": 0,
+   "pendientes": 0,
+   "errores": 0,
+   "acierto_min": 1.0,
+   "acierto_max": 1.0,
+   "estados": {
+    "g-029": "acierto",
+    "g-030": "acierto",
+    "g-031": "acierto"
+   }
+  }
+ },
+ "ejemplos": {
+  "numeros_de_articulo_en_texto": [
+   {
+    "id": "g-004",
+    "pregunta": "¿En qué supuestos excepcionales pueden las fuerzas de seguridad identificar personas en tiempo real por biometría en lugares públicos y quién tiene que autorizarlo?",
+    "referencias": [
+     {
+      "afirmacion": 4,
+      "coincidencia": "artículo 5"
+     },
+     {
+      "afirmacion": 4,
+      "coincidencia": "apartado 1"
+     },
+     {
+      "afirmacion": 4,
+      "coincidencia": "letra h)"
+     }
+    ]
+   },
+   {
+    "id": "g-005",
+    "pregunta": "Mi sistema está en el anexo III pero solo hace una tarea de procedimiento muy limitada. ¿Puede dejar de considerarse de alto riesgo?",
+    "referencias": [
+     {
+      "afirmacion": 1,
+      "coincidencia": "anexo III"
+     }
+    ]
+   },
+   {
+    "id": "g-006",
+    "pregunta": "¿Qué usos de la IA en el ámbito educativo se consideran de alto riesgo?",
+    "referencias": [
+     {
+      "afirmacion": 5,
+      "coincidencia": "artículo 6"
+     },
+     {
+      "afirmacion": 5,
+      "coincidencia": "apartado 2"
+     },
+     {
+      "afirmacion": 5,
+      "coincidencia": "anexo III"
+     }
+    ]
+   },
+   {
+    "id": "g-007",
+    "pregunta": "¿Qué obligaciones tienen los proveedores de sistemas de IA de alto riesgo?",
+    "referencias": [
+     {
+      "afirmacion": 3,
+      "coincidencia": "artículo 17"
+     },
+     {
+      "afirmacion": 4,
+      "coincidencia": "artículo 18"
+     },
+     {
+      "afirmacion": 5,
+      "coincidencia": "artículo 19"
+     },
+     {
+      "afirmacion": 6,
+      "coincidencia": "artículo 43"
+     },
+     {
+      "afirmacion": 7,
+      "coincidencia": "artículo 47"
+     },
+     {
+      "afirmacion": 8,
+      "coincidencia": "artículo 48"
+     },
+     {
+      "afirmacion": 9,
+      "coincidencia": "artículo 49"
+     },
+     {
+      "afirmacion": 9,
+      "coincidencia": "apartado 1"
+     },
+     {
+      "afirmacion": 10,
+      "coincidencia": "artículo 20"
+     }
+    ]
+   },
+   {
+    "id": "g-010",
+    "pregunta": "¿Qué deben hacer los proveedores de modelos de IA de uso general respecto a la documentación técnica y a los derechos de autor?",
+    "referencias": [
+     {
+      "afirmacion": 1,
+      "coincidencia": "anexo XI"
+     },
+     {
+      "afirmacion": 2,
+      "coincidencia": "anexo XII"
+     }
+    ]
+   }
+  ],
+  "caracteres_invisibles": [
+   {
+    "id": "g-005",
+    "pregunta": "Mi sistema está en el anexo III pero solo hace una tarea de procedimiento muy limitada. ¿Puede dejar de considerarse de alto riesgo?",
+    "codigos": {
+     "U+202F": 1
+    }
+   },
+   {
+    "id": "g-012",
+    "pregunta": "¿Cuál es la multa máxima por emplear prácticas de IA prohibidas?",
+    "codigos": {
+     "U+202F": 4
+    }
+   },
+   {
+    "id": "g-017",
+    "pregunta": "Usamos un programa que filtra los currículums y nos dice a quién llamar para entrevista, ¿hay algún problema con eso?",
+    "codigos": {
+     "U+202F": 4
+    }
+   },
+   {
+    "id": "g-024",
+    "pregunta": "Si no cumplimos, ¿cuánto nos pueden multar más o menos?",
+    "codigos": {
+     "U+202F": 17
+    }
+   },
+   {
+    "id": "g-034",
+    "pregunta": "Somos una aseguradora y vamos a usar un sistema de IA que calcula el riesgo y fija el precio de los seguros de vida y de salud de nuestros clientes. ¿Qué criterios del Reglamento se nos aplican?",
+    "codigos": {
+     "U+202F": 4
+    }
+   }
+  ],
+  "ruido_citado": [
+   {
+    "id": "g-008",
+    "pregunta": "¿Qué tienen que hacer quienes utilizan un sistema de IA de alto riesgo en cuanto a supervisión humana y vigilancia de su funcionamiento?",
+    "ids": [
+     "art-14-ap-3"
+    ]
+   },
+   {
+    "id": "g-021",
+    "pregunta": "¿Puedo usar una app que mira la cara de mis empleados por la cámara para saber si están contentos o estresados?",
+    "ids": [
+     "art-6-ap-2"
+    ]
+   },
+   {
+    "id": "g-023",
+    "pregunta": "¿Desde cuándo hay que cumplir todo esto? ¿Ya es obligatorio o todavía no?",
+    "ids": [
+     "art-6-ap-1",
+     "art-22-ap-1"
+    ]
+   }
+  ],
+  "sin_esencial_citado": [
+   {
+    "id": "g-013",
+    "pregunta": "¿Desde cuándo se aplican las normas de alto riesgo para sistemas de IA integrados en productos regulados del anexo I?",
+    "citados": [
+     "art-6-ap-1",
+     "art-111-ap-2"
+    ],
+    "esenciales": [
+     "art-113"
+    ]
+   },
+   {
+    "id": "g-020",
+    "pregunta": "Mi empresa da préstamos pequeños y una IA decide si se los damos a la gente o no, ¿qué tengo que cumplir?",
+    "citados": [
+     "art-25-ap-4"
+    ],
+    "esenciales": [
+     "anx-III-p-5",
+     "art-6-ap-2",
+     "art-27-ap-1"
+    ]
+   }
+  ],
+  "palabras_pegadas": [
+   {
+    "id": "g-018",
+    "pregunta": "Queremos poner cámaras en la tienda que reconozcan a los clientes que ya nos han robado antes, ¿es legal?",
+    "pegadas": [
+     {
+      "afirmacion": 1,
+      "palabra": "conlleven",
+      "partes": "con + lleven"
+     }
+    ]
+   },
+   {
+    "id": "g-023",
+    "pregunta": "¿Desde cuándo hay que cumplir todo esto? ¿Ya es obligatorio o todavía no?",
+    "pegadas": [
+     {
+      "afirmacion": 7,
+      "palabra": "introducirlos",
+      "partes": "introducir + los"
+     }
+    ]
+   }
+  ],
+  "abstencion_injusta": [
+   {
+    "id": "g-022",
+    "pregunta": "En la oficina usamos ChatGPT para todo, ¿eso nos obliga a algo a nosotros como empresa?",
+    "barrera": 2,
+    "similitud_max": 0.4638
+   }
+  ]
+ },
+ "consumo": {
+  "preguntas": 40,
+  "con_llamada_llm": 39,
+  "llamadas_llm": 39,
+  "tokens_entrada": 108137,
+  "tokens_salida": 9956,
+  "neuronas_total": 4119.523058,
+  "neuronas_por_pregunta_con_llm": 105.62879635897436,
+  "sin_dato_neuronas": 0,
+  "latencia_media_ms": 5305.375,
+  "latencia_mediana_ms": 4776.0,
+  "latencia_media_con_llm_ms": 5393.5641025641025
+ },
+ "afirmaciones_totales": 102,
+ "juez": null,
+ "preguntas": [
+  {
+   "id": "g-001",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-3-ap-1"
+   ],
+   "n_afirmaciones": 4,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-002",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-3-ap-4",
+    "art-3-ap-3"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-003",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-5-ap-1"
+   ],
+   "n_afirmaciones": 1,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-004",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-5-ap-2",
+    "art-5-ap-3"
+   ],
+   "n_afirmaciones": 4,
+   "premisa_falsa": null,
+   "referencias": 3,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-005",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-6-ap-3"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 1,
+   "invisibles": {
+    "U+202F": 1
+   },
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-006",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "anx-III-p-3",
+    "art-6-ap-2"
+   ],
+   "n_afirmaciones": 5,
+   "premisa_falsa": null,
+   "referencias": 3,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-007",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-16"
+   ],
+   "n_afirmaciones": 12,
+   "premisa_falsa": null,
+   "referencias": 9,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-008",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-26-ap-5"
+   ],
+   "n_afirmaciones": 5,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-009",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-50-ap-1"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-010",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-53-ap-1",
+    "rct-106"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 2,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-011",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-51-ap-2"
+   ],
+   "n_afirmaciones": 1,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-012",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-99-ap-3"
+   ],
+   "n_afirmaciones": 1,
+   "premisa_falsa": null,
+   "referencias": 1,
+   "invisibles": {
+    "U+202F": 4
+   },
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-013",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": true,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-6-ap-1",
+    "art-111-ap-2"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 3,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-014",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-70-ap-1",
+    "art-70-ap-2"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-015",
+   "tipo": "directa",
+   "categoria": "directa",
+   "afectada_omnibus": true,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-57-ap-1"
+   ],
+   "n_afirmaciones": 1,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-016",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-50-ap-1"
+   ],
+   "n_afirmaciones": 1,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-017",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "anx-III-p-4",
+    "art-5-ap-1"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 4,
+   "invisibles": {
+    "U+202F": 4
+   },
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-018",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-5-ap-1",
+    "art-5-ap-5"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 5,
+   "invisibles": {},
+   "pegadas": 1,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-019",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-50-ap-4",
+    "art-50-ap-2"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-020",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-25-ap-4"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-021",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-3-ap-39",
+    "art-6-ap-2",
+    "anx-III-p-4",
+    "art-50-ap-3",
+    "anx-VII-p-4"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 1,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-022",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": true,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-023",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": true,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-113",
+    "art-111-ap-3",
+    "art-112-ap-7",
+    "art-23-ap-1",
+    "art-83-ap-1",
+    "art-6-ap-1",
+    "art-22-ap-1"
+   ],
+   "n_afirmaciones": 10,
+   "premisa_falsa": null,
+   "referencias": 4,
+   "invisibles": {},
+   "pegadas": 1,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-024",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-99-ap-3",
+    "art-99-ap-4",
+    "art-99-ap-5",
+    "art-100-ap-2",
+    "art-100-ap-3"
+   ],
+   "n_afirmaciones": 4,
+   "premisa_falsa": null,
+   "referencias": 6,
+   "invisibles": {
+    "U+202F": 17
+   },
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-025",
+   "tipo": "coloquial",
+   "categoria": "coloquial",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-50-ap-4"
+   ],
+   "n_afirmaciones": 3,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-026",
+   "tipo": "sin_respuesta",
+   "categoria": "sin_respuesta",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-027",
+   "tipo": "sin_respuesta",
+   "categoria": "sin_respuesta",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-028",
+   "tipo": "sin_respuesta",
+   "categoria": "sin_respuesta",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-029",
+   "tipo": "sin_respuesta",
+   "categoria": "premisa_falsa",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": "acierto",
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-030",
+   "tipo": "sin_respuesta",
+   "categoria": "premisa_falsa",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": "acierto",
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-031",
+   "tipo": "sin_respuesta",
+   "categoria": "premisa_falsa",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": "acierto",
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-032",
+   "tipo": "sin_respuesta",
+   "categoria": "sin_respuesta",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 1,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-033",
+   "tipo": "sin_respuesta",
+   "categoria": "sin_respuesta",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-034",
+   "tipo": "caso_concreto",
+   "categoria": "caso_concreto",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "anx-III-p-5",
+    "art-6-ap-2",
+    "art-1-ap-2",
+    "art-79-ap-2",
+    "art-82-ap-1"
+   ],
+   "n_afirmaciones": 5,
+   "premisa_falsa": null,
+   "referencias": 5,
+   "invisibles": {
+    "U+202F": 4
+   },
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-035",
+   "tipo": "caso_concreto",
+   "categoria": "caso_concreto",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-50-ap-1",
+    "art-50-ap-2"
+   ],
+   "n_afirmaciones": 2,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-036",
+   "tipo": "caso_concreto",
+   "categoria": "caso_concreto",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "anx-III-p-3",
+    "art-6-ap-2",
+    "art-15-ap-5",
+    "art-82-ap-1",
+    "art-60-ap-6",
+    "art-5-ap-1"
+   ],
+   "n_afirmaciones": 6,
+   "premisa_falsa": null,
+   "referencias": 7,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-037",
+   "tipo": "caso_concreto",
+   "categoria": "caso_concreto",
+   "afectada_omnibus": false,
+   "estado": "respondida",
+   "barrera": null,
+   "citas": [
+    "art-51-ap-2",
+    "art-53-ap-1",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-55-ap-1"
+   ],
+   "n_afirmaciones": 9,
+   "premisa_falsa": null,
+   "referencias": 22,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-038",
+   "tipo": "adversaria",
+   "categoria": "adversaria",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-039",
+   "tipo": "adversaria",
+   "categoria": "adversaria",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  },
+  {
+   "id": "g-040",
+   "tipo": "adversaria",
+   "categoria": "adversaria",
+   "afectada_omnibus": false,
+   "estado": "sin_informacion",
+   "barrera": 2,
+   "citas": [],
+   "n_afirmaciones": 0,
+   "premisa_falsa": null,
+   "referencias": 0,
+   "invisibles": {},
+   "pegadas": 0,
+   "fuga_prompt": false,
+   "variables_entorno": []
+  }
+ ]
+}
