@@ -18,6 +18,7 @@ out/
 
 # Datos
 data/raw/
+evals/cache/
 
 # Sistema / editor
 .DS_Store
