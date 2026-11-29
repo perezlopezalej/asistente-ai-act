@@ -6,6 +6,9 @@
   - [x] 2b — Embeddings (Cloudflare bge-m3) y carga en Neon/pgvector: 854 fragmentos en Neon, ingesta idempotente (hash), búsqueda verificada, sin truncado
 - [x] Fase 3 — Generación con Cloudflare Workers AI y endpoint `POST /preguntar` con citas verificadas (completada; ver ADR 003)
 - [ ] Fase 4
+  - [x] 4c — Mejoras de búsqueda: A+B+C activadas por defecto, k_articulos=5; esenciales en contexto 0,483 → 0,655 (ver [ADR 004](docs/decisiones/004-mejoras-de-busqueda.md))
+  - [x] 4c-E — Reescritura de consultas: descartada (global igual, hit/recall de coloquiales empeoran; ver ADR 004). Flag apagado
+  - [ ] 4d (implementada, falta ejecutarla) — Evaluación de respuestas de extremo a extremo (`evals/eval_respuestas.py`, juez `evals/juez_fundamentacion.py`); medir el ruido de las remisiones (8 esenciales añadidos frente a 88 no esenciales)
 - [ ] Fase 5
 - [ ] Fase 6
 
@@ -16,6 +19,7 @@
 - [ADR 001](docs/decisiones/001-embeddings.md): embeddings con Cloudflare `@cf/baai/bge-m3`.
 - [ADR 002](docs/decisiones/002-base-de-datos.md): Neon (ramas `development`/`production`) en lugar de Supabase.
 - [ADR 003](docs/decisiones/003-generacion-y-citas.md): generación con Cloudflare Workers AI (no Groq), citas por afirmación verificadas en código, dos barreras de abstención.
+- [ADR 004](docs/decisiones/004-mejoras-de-busqueda.md): small-to-big + glosario + remisiones activados; k=8 y reescritura de consultas (E) descartados.
 
 ## Ideas para fases futuras
 - **Fase 4 (pendientes de la fase 3):**

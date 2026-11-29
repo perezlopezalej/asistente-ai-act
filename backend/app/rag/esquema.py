@@ -51,8 +51,8 @@ class SalidaInvalida(ValueError):
 _VALLA = re.compile(r"^```[a-zA-Z]*\s*\n?(.*?)\n?```\s*$", re.DOTALL)
 
 
-def parsear_salida(texto: str) -> SalidaModelo:
-    """Texto del modelo -> `SalidaModelo`; tolera bloques ```json y texto alrededor del JSON."""
+def extraer_json(texto: str) -> Any:
+    """Texto del modelo -> valor JSON; tolera bloques ```json y texto alrededor del objeto."""
     limpio = texto.strip()
     valla = _VALLA.match(limpio)
     if valla:
@@ -67,6 +67,12 @@ def parsear_salida(texto: str) -> SalidaModelo:
             datos = json.loads(limpio[inicio : fin + 1])
         except json.JSONDecodeError:
             raise SalidaInvalida("la salida no es JSON válido") from None
+    return datos
+
+
+def parsear_salida(texto: str) -> SalidaModelo:
+    """Texto del modelo -> `SalidaModelo` validado."""
+    datos = extraer_json(texto)
     try:
         return SalidaModelo.model_validate(datos)
     except ValidationError:

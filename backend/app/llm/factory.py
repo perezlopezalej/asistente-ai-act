@@ -4,13 +4,58 @@ from app.config import settings
 from app.llm.base import LLMError
 from app.llm.cloudflare import CloudflareLLM
 
+TIMEOUT_REESCRITURA = 20.0  # la reescritura es opcional: mejor degradar que esperar
 
-def crear_llm() -> CloudflareLLM:
+
+def _comprobar_credenciales() -> None:
     if not settings.cloudflare_account_id or not settings.cloudflare_api_token:
         raise LLMError(
             "Faltan CLOUDFLARE_ACCOUNT_ID y/o CLOUDFLARE_API_TOKEN (rellénalas en el .env "
             "de la raíz del repo)."
         )
+
+
+def crear_llm_reescritura() -> CloudflareLLM:
+    """LLM de la reescritura de consultas: otro modelo (REESCRITURA_MODEL), temperatura 0 y
+    pocos tokens. Sin `reasoning_effort` salvo que se configure (Qwen3 no lo usa)."""
+    _comprobar_credenciales()
+    return CloudflareLLM(
+        settings.cloudflare_account_id,
+        settings.cloudflare_api_token,
+        settings.reescritura_model,
+        max_tokens=settings.reescritura_max_tokens,
+        temperature=0.0,
+        reasoning_effort=settings.reescritura_reasoning_effort,
+        timeout=TIMEOUT_REESCRITURA,
+    )
+
+
+def crear_llm_juez(modelo: str | None = None) -> CloudflareLLM:
+    """LLM del juez de fundamentación (evals): temperatura 0 y sin `reasoning_effort` (Qwen3 no
+    lo usa; con gpt-oss como juez habría que ajustarlo)."""
+    _comprobar_credenciales()
+    return CloudflareLLM(
+        settings.cloudflare_account_id,
+        settings.cloudflare_api_token,
+        modelo or settings.juez_model,
+        max_tokens=settings.juez_max_tokens,
+        temperature=0.0,
+        reasoning_effort=None,
+    )
+
+
+def crear_reescritor():
+    from app.rag.reescritura import Reescritor
+
+    return Reescritor(
+        crear_llm_reescritura(),
+        no_think=settings.reescritura_no_think,
+        max_reformulaciones=settings.reescritura_max_reformulaciones,
+    )
+
+
+def crear_llm() -> CloudflareLLM:
+    _comprobar_credenciales()
     return CloudflareLLM(
         settings.cloudflare_account_id,
         settings.cloudflare_api_token,

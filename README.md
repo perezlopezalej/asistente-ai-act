@@ -85,5 +85,13 @@ Prueba manual sin levantar la API (llama a Cloudflare y a Neon; muestra respuest
 uv run python scripts/preguntar.py "¿Qué prácticas de IA están prohibidas?"
 ```
 
+## Tests
+Desde `backend/`: `uv run pytest` (sin red: los `test_integracion_*` se saltan siempre, aunque exista `.env`).
+Para lanzar los de integración (llaman a Cloudflare y Neon reales y consumen cuota):
+
+```
+RUN_INTEGRATION=1 uv run pytest -m integracion      # PowerShell: $env:RUN_INTEGRATION=1; uv run pytest -m integracion
+```
+
 ## Estado
 Fase 2 (ingesta, embeddings y Neon) completada; fase 3 (generación con citas y `POST /preguntar`) implementada, pendiente de la primera ejecución real. Ver [PROGRESS.md](PROGRESS.md).

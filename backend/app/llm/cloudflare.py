@@ -8,6 +8,7 @@ real difiere, solo hay que tocar esas dos funciones.
 
 import json
 import logging
+import re
 from typing import Any
 
 import httpx
@@ -23,7 +24,19 @@ CODIGO_CUOTA_AGOTADA = 4006  # "you have used up your daily free allocation of n
 PRECIOS_NEURONAS: dict[str, tuple[float, float]] = {
     "@cf/openai/gpt-oss-120b": (31_818, 68_182),
     "@cf/openai/gpt-oss-20b": (18_182, 27_273),
+    "@cf/qwen/qwen3-30b-a3b-fp8": (4_625, 30_475),
 }
+
+# Bloque de razonamiento que algunos modelos (Qwen3) dejan en el contenido; si no se cierra
+# (truncado), se descarta hasta el final.
+_THINK = re.compile(r"<think>.*?(?:</think>|$)", re.DOTALL)
+
+
+def quitar_think(texto: str) -> tuple[str, bool]:
+    """(texto sin bloques `<think>…</think>`, si había alguno)."""
+    if "<think>" not in texto:
+        return texto, False
+    return _THINK.sub("", texto).strip(), True
 
 
 def neuronas_estimadas(
@@ -45,16 +58,21 @@ class CloudflareLLM:
         *,
         max_tokens: int = 3000,
         temperature: float = 0.1,
-        reasoning_effort: str = "low",
+        reasoning_effort: str | None = "low",
+        enviar_esquema: bool = True,
         timeout: float = 90.0,
         client: httpx.Client | None = None,
     ) -> None:
+        """`reasoning_effort=None` no envía el campo (modelos sin razonamiento configurable,
+        p. ej. Qwen3); `enviar_esquema=False` no envía `response_format` (la documentación de
+        Qwen3 no lo lista en JSON mode: el prompt pide JSON y el parser es tolerante)."""
         self.model = model
         self._url = API_URL.format(account_id=account_id, model=model)
         self._headers = {"Authorization": f"Bearer {api_token}"}
         self._max_tokens = max_tokens
         self._temperature = temperature
         self._reasoning_effort = reasoning_effort
+        self._enviar_esquema = enviar_esquema
         self._client = client or httpx.Client(timeout=timeout)
         # Resumen de la última respuesta (sin contenido ni secretos) para `preguntar.py --debug`.
         self.diagnostico: dict[str, Any] = {}
@@ -78,22 +96,27 @@ class CloudflareLLM:
             log.warning("respuesta truncada por max_tokens (max_tokens=%d)", self._max_tokens)
             raise LLMTruncadoError("Respuesta truncada por max_tokens: sube LLM_MAX_TOKENS")
         texto, ruta = self._extraer_con_ruta(resultado)
+        texto, hubo_think = quitar_think(texto)
         self.diagnostico["ruta"] = ruta
+        self.diagnostico["bloque_think"] = hubo_think
         return RespuestaLLM(texto, entrada, salida)
 
     def _cuerpo(self, system: str, usuario: str, esquema: dict[str, Any]) -> dict[str, Any]:
-        return {
+        cuerpo: dict[str, Any] = {
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": usuario},
             ],
             "max_tokens": self._max_tokens,
             "temperature": self._temperature,
-            "reasoning_effort": self._reasoning_effort,  # formato chat completions (raíz)
+        }
+        if self._reasoning_effort is not None:
+            cuerpo["reasoning_effort"] = self._reasoning_effort  # formato chat completions (raíz)
+        if self._enviar_esquema:
             # Los modelos nativos de Workers AI esperan el JSON Schema "pelado",
             # no el envoltorio de OpenAI {name, schema, strict}.
-            "response_format": {"type": "json_schema", "json_schema": esquema},
-        }
+            cuerpo["response_format"] = {"type": "json_schema", "json_schema": esquema}
+        return cuerpo
 
     @staticmethod
     def _json(r: httpx.Response) -> Any:

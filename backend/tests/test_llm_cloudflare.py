@@ -218,3 +218,61 @@ def test_max_tokens_por_defecto_es_3000():
     from app.config import Settings
 
     assert Settings.model_fields["llm_max_tokens"].default == 3000
+
+
+# --- fase 4c-E: modelo de reescritura (Qwen3) ---
+
+
+def test_reasoning_effort_none_no_se_envia_y_el_esquema_es_opcional():
+    vistas: list[httpx.Request] = []
+
+    def handler(request):
+        vistas.append(request)
+        return httpx.Response(200, json={"result": {"response": "{}"}})
+
+    llm = _llm(handler, reasoning_effort=None, enviar_esquema=False)
+    llm.generar("s", "u", ESQUEMA_SALIDA)
+    cuerpo = json.loads(vistas[0].content)
+    assert "reasoning_effort" not in cuerpo and "response_format" not in cuerpo
+    assert cuerpo["temperature"] == 0.1 and "messages" in cuerpo
+    assert llm.diagnostico["reasoning_effort_enviado"] is None
+
+
+def test_por_defecto_sigue_enviando_reasoning_effort_y_esquema():
+    vistas: list[httpx.Request] = []
+
+    def handler(request):
+        vistas.append(request)
+        return httpx.Response(200, json={"result": {"response": "{}"}})
+
+    _llm(handler).generar("s", "u", ESQUEMA_SALIDA)
+    cuerpo = json.loads(vistas[0].content)
+    assert cuerpo["reasoning_effort"] == "low" and "response_format" in cuerpo
+
+
+def test_quita_el_bloque_think_y_lo_registra_en_el_diagnostico():
+    contenido = '<think>\nvoy a reformular\n</think>\n\n{"reformulaciones": ["a"]}'
+    llm = _llm(_ok({"choices": [{"message": {"content": contenido}}]}))
+    r = llm.generar("s", "u", {})
+    assert r.texto == '{"reformulaciones": ["a"]}'
+    assert llm.diagnostico["bloque_think"] is True
+
+
+def test_think_vacio_de_no_think_tambien_se_quita():
+    contenido = '<think>\n\n</think>\n\n{"a": 1}'
+    assert _llm(_ok({"response": contenido})).generar("s", "u", {}).texto == '{"a": 1}'
+
+
+def test_think_sin_cerrar_se_descarta_entero():
+    llm = _llm(_ok({"choices": [{"message": {"content": "<think>pienso sin acabar"}}]}))
+    assert llm.generar("s", "u", {}).texto == ""
+
+
+def test_sin_think_el_diagnostico_lo_indica():
+    llm = _llm(_ok({"response": "TEXTO"}))
+    assert llm.generar("s", "u", {}).texto == "TEXTO"
+    assert llm.diagnostico["bloque_think"] is False
+
+
+def test_neuronas_de_qwen():
+    assert neuronas_estimadas("@cf/qwen/qwen3-30b-a3b-fp8", 1_000_000, 1_000_000) == 35_100

@@ -20,11 +20,25 @@ MENSAJE_SIN_INFORMACION = (
 LONGITUD_MAXIMA_PREGUNTA = 1000
 
 
+def _a_espacio(c: str) -> bool:
+    """Espacios de cualquier tipo: Zs (U+00A0, U+202F, U+2009...), Zl/Zp, saltos, tabuladores,
+    separadores Cc (U+0085...) y U+200B (zero-width space, Cf), que SEPARA palabras."""
+    return c.isspace() or unicodedata.category(c) == "Zs" or c == "​"
+
+
 def limpiar_pregunta(texto: str) -> str:
-    """Sustituye saltos y tabuladores por espacios, elimina caracteres de control (Cc) y de
-    formato (Cf: zero-width, marcas bidireccionales...) y colapsa los espacios."""
-    texto = texto.replace("\n", " ").replace("\r", " ").replace("\t", " ")
-    texto = "".join(c for c in texto if unicodedata.category(c) not in ("Cc", "Cf"))
+    """Todo espacio (ver `_a_espacio`) pasa a espacio normal; el resto de caracteres de control
+    (Cc) y de formato (Cf: ZWJ/ZWNJ, word joiner, soft hyphen, marcas bidireccionales, BOM) se
+    eliminan, y se colapsan los espacios.
+
+    Eliminar un espacio unido a su vecino fusionaba palabras («notificar a» -> «notificara»).
+    U+200B no se elimina sin más por esa razón; los demás Cf no separan palabras (unen o no
+    se ven), así que quitarlos es correcto."""
+    texto = "".join(
+        " " if _a_espacio(c) else c
+        for c in texto
+        if _a_espacio(c) or unicodedata.category(c) not in ("Cc", "Cf")
+    )
     return re.sub(r" {2,}", " ", texto).strip()
 
 

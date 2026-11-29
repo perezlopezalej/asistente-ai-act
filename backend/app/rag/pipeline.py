@@ -2,16 +2,19 @@
 
 import logging
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from app.config import settings
-from app.embeddings.base import Embedder
+from app.embeddings.base import Embedder, EmbeddingError
 from app.llm.base import LLM, LLMError
 from app.llm.cloudflare import neuronas_estimadas
 from app.rag.contexto import construir_contexto
+from app.rag.enriquecimiento import OpcionesEnriquecimiento, complementar
 from app.rag.esquema import ESQUEMA_SALIDA, SalidaInvalida, SalidaModelo, parsear_salida
+from app.rag.multiconsulta import combinar
 from app.rag.prompt import SYSTEM_PROMPT, mensaje_usuario
-from app.rag.recuperacion import Buscador
+from app.rag.recuperacion import Buscador, Fragmento, Recuperacion
+from app.rag.reescritura import Reescritor, Reformulacion
 from app.rag.verificacion import verificar_citas
 from app.schemas import (
     MENSAJE_SIN_INFORMACION,
@@ -30,6 +33,9 @@ class ConfigRag:
     k_articulos: int = 5
     k_considerandos: int = 2
     presupuesto_contexto_caracteres: int = 10000
+    enriquecimiento: OpcionesEnriquecimiento = field(default_factory=OpcionesEnriquecimiento)
+    # Con reescritura: puestos de `k_articulos` reservados a la búsqueda original (0 = ninguno).
+    reescritura_reserva_original: int = 0
 
     @classmethod
     def desde_settings(cls) -> "ConfigRag":
@@ -38,6 +44,15 @@ class ConfigRag:
             settings.k_articulos,
             settings.k_considerandos,
             settings.presupuesto_contexto_caracteres,
+            OpcionesEnriquecimiento(
+                glosario=settings.busqueda_glosario,
+                remisiones_adelante=settings.busqueda_remisiones_adelante,
+                remisiones_atras=settings.busqueda_remisiones_atras,
+                glosario_max=settings.glosario_max,
+                remisiones_max=settings.remisiones_max,
+                glosario_reformulaciones_max=settings.glosario_reformulaciones_max,
+            ),
+            settings.reescritura_reserva_original,
         )
 
 
@@ -55,6 +70,13 @@ class ResultadoPipeline:
     consumo: Consumo
     afirmaciones_descartadas: int = 0
     ids_descartados: int = 0
+    # Solo con reescritura activa y si la barrera 1 dejó pasar la pregunta (uso interno: logs
+    # y scripts; las reformulaciones nunca se devuelven en la API).
+    reescritura: Reformulacion | None = None
+    # Para las evaluaciones (nunca se devuelven en la API): los fragmentos que realmente se
+    # enviaron al modelo (con su `origen`) y la barrera que abstuvo (1, 2) o None si respondió.
+    contexto: list[Fragmento] = field(default_factory=list)
+    barrera: int | None = None
 
 
 class Pipeline:
@@ -64,31 +86,52 @@ class Pipeline:
         buscador: Buscador,
         llm: LLM,
         config: ConfigRag | None = None,
+        reescritor: Reescritor | None = None,
     ) -> None:
         self._embedder = embedder
         self._buscador = buscador
         self._llm = llm
         self._config = config or ConfigRag.desde_settings()
+        self._reescritor = reescritor  # None = reescritura apagada
 
     def responder(self, pregunta: str) -> ResultadoPipeline:
         inicio = time.perf_counter()
         cfg = self._config
 
         vector = self._embedder.embed_query(pregunta)
-        recuperados = self._buscador.buscar(vector, cfg.k_articulos, cfg.k_considerandos)
-        similitud_max = recuperados.similitud_max
+        # Una sola conexión a la BD para todas las búsquedas de esta pregunta.
+        with self._buscador.sesion() as buscador:
+            original = buscador.buscar(vector, cfg.k_articulos, cfg.k_considerandos)
+            # La barrera 1 usa SOLO la similitud de la pregunta original.
+            similitud_max = original.similitud_max
 
-        # Barrera 1: sin artículo/anexo suficientemente parecido no se llama al LLM.
-        if not recuperados.citables or similitud_max < cfg.umbral_similitud:
-            log.info(
-                "abstención sin LLM: similitud_max=%.3f < umbral=%.2f",
-                similitud_max,
-                cfg.umbral_similitud,
-            )
-            return self._abstencion(inicio, similitud_max, Consumo())
+            # Barrera 1: sin artículo/anexo suficientemente parecido no se llama al LLM (ni se
+            # reescribe: las preguntas que se abstienen no cambian y no gastan neuronas).
+            if not original.citables or similitud_max < cfg.umbral_similitud:
+                log.info(
+                    "abstención sin LLM: similitud_max=%.3f < umbral=%.2f",
+                    similitud_max,
+                    cfg.umbral_similitud,
+                )
+                return self._abstencion(inicio, similitud_max, Consumo(), barrera=1)
 
+            recuperados, reescritura = original, None
+            if self._reescritor is not None:
+                reescritura = self._reescritor.reformular(pregunta)
+                recuperados = self._buscar_con_reformulaciones(buscador, original, reescritura)
+
+        # Glosario y remisiones (si están activados): citables extra tras los recuperados.
+        # El glosario mira la pregunta original y, con prioridad menor, las reformulaciones.
+        anadidos = complementar(
+            recuperados.citables,
+            pregunta,
+            cfg.enriquecimiento,
+            reformulaciones=reescritura.textos if reescritura else (),
+        )
         contexto = construir_contexto(
-            recuperados.citables, recuperados.considerandos, cfg.presupuesto_contexto_caracteres
+            recuperados.citables + anadidos,
+            recuperados.considerandos,
+            cfg.presupuesto_contexto_caracteres,
         )
         if contexto.omitidos:
             log.info("contexto: %d fragmentos no cupieron en el presupuesto", contexto.omitidos)
@@ -98,7 +141,7 @@ class Pipeline:
         verificacion = verificar_citas(salida, contexto.fragmentos)
 
         if verificacion.vacia:
-            resultado = self._abstencion(inicio, similitud_max, consumo)
+            resultado = self._abstencion(inicio, similitud_max, consumo, barrera=2)
         else:
             respuesta = RespuestaOut(
                 estado="respondida",
@@ -109,7 +152,39 @@ class Pipeline:
             resultado = ResultadoPipeline(respuesta, consumo)
         resultado.afirmaciones_descartadas = verificacion.afirmaciones_descartadas
         resultado.ids_descartados = verificacion.ids_descartados
+        resultado.reescritura = reescritura
+        resultado.contexto = list(contexto.fragmentos)
         return resultado
+
+    def _buscar_con_reformulaciones(
+        self, buscador: Buscador, original: Recuperacion, reescritura: Reformulacion
+    ) -> Recuperacion:
+        """Busca con cada reformulación (misma conexión) y combina con la original.
+
+        Cualquier fallo al embeber o buscar una reformulación se degrada a la búsqueda original:
+        la reescritura es una mejora opcional, nunca un motivo de error.
+        """
+        cfg = self._config
+        if not reescritura.textos:
+            return original
+        try:
+            extras = [
+                buscador.buscar(
+                    self._embedder.embed_query(texto), cfg.k_articulos, cfg.k_considerandos
+                )
+                for texto in reescritura.textos
+            ]
+        except EmbeddingError as e:
+            reescritura.error = f"embedding de reformulación: {type(e).__name__}"
+            reescritura.textos = []
+            log.warning("reescritura descartada (se sigue con la original): %s", reescritura.error)
+            return original
+        return combinar(
+            [original, *extras],
+            cfg.k_articulos,
+            cfg.k_considerandos,
+            cfg.reescritura_reserva_original,
+        )
 
     def _generar(self, usuario: str) -> tuple[SalidaModelo, Consumo]:
         consumo = Consumo()
@@ -140,7 +215,7 @@ class Pipeline:
         )
 
     def _abstencion(
-        self, inicio: float, similitud_max: float, consumo: Consumo
+        self, inicio: float, similitud_max: float, consumo: Consumo, barrera: int
     ) -> ResultadoPipeline:
         respuesta = RespuestaOut(
             estado="sin_informacion",
@@ -149,4 +224,4 @@ class Pipeline:
             mensaje=MENSAJE_SIN_INFORMACION,
             meta=self._meta(inicio, similitud_max),
         )
-        return ResultadoPipeline(respuesta, consumo)
+        return ResultadoPipeline(respuesta, consumo, barrera=barrera)

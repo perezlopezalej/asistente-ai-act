@@ -50,3 +50,22 @@ def test_parsea_json_con_texto_alrededor():
 def test_salida_invalida(texto):
     with pytest.raises(SalidaInvalida):
         parsear_salida(texto)
+
+
+import pytest as _pytest  # noqa: E402
+
+from app.schemas import limpiar_pregunta as _limpiar  # noqa: E402
+
+
+@_pytest.mark.parametrize(
+    "sep",
+    [" ", " ", " ", "　", " ", "​", "\u0085", " ", "\n", "\t", "\r", "\x0b"],
+)
+def test_limpiar_separadores_entre_palabras_son_un_espacio(sep):
+    assert _limpiar(f"notificar{sep}a las autoridades") == "notificar a las autoridades"
+    assert _limpiar(f"notificar {sep}a") == "notificar a"  # se colapsan
+
+
+@_pytest.mark.parametrize("c", ["‍", "‌", "⁠", "­", "﻿", "‮", "\x00"])
+def test_limpiar_elimina_formato_y_control_que_no_separan(c):
+    assert _limpiar(f"noti{c}ficar") == "notificar"

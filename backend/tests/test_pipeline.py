@@ -172,3 +172,31 @@ def test_truncado_no_se_reintenta():
     with pytest.raises(LLMTruncadoError):
         _pipeline(llm)[0].responder("x")
     assert len(llm.llamadas) == 1
+
+
+def test_expone_el_contexto_enviado_y_ninguna_barrera_si_responde():
+    llm = FakeLLM([salida(("Se prohíbe X.", ["art-5-ap-1"]))])
+    r = _pipeline(llm)[0].responder("¿Qué se prohíbe?")
+
+    assert r.barrera is None
+    assert [f.id for f in r.contexto] == ["art-5-ap-1", "art-6-ap-1", "rct-27"]
+    assert all(f.origen == "busqueda" for f in r.contexto)
+
+
+def test_barrera_1_se_informa_y_no_hay_contexto():
+    bajo = Recuperacion(citables=[frag("art-1", similitud=0.10)])
+    r = _pipeline(FakeLLM([salida()]), bajo)[0].responder("x")
+
+    assert r.barrera == 1
+    assert r.contexto == []
+    assert r.consumo.llamadas_llm == 0
+
+
+def test_barrera_2_se_informa_con_el_contexto_que_vio_el_modelo():
+    llm = FakeLLM([salida(sin_informacion=True)])
+    r = _pipeline(llm)[0].responder("x")
+
+    assert r.respuesta.estado == "sin_informacion"
+    assert r.barrera == 2
+    assert [f.id for f in r.contexto] == ["art-5-ap-1", "art-6-ap-1", "rct-27"]
+    assert r.consumo.llamadas_llm == 1

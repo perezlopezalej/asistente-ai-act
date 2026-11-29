@@ -1,8 +1,41 @@
-# Evaluación de la búsqueda (sin LLM)
+# Evaluación de la búsqueda (sin LLM) — variante `base`
 
-Generado 2026-11-17T19:05:15+00:00 · embeddings `@cf/baai/bge-m3` · k = 5 y 20 (artículos + anexos). 🅾 = pregunta afectada por el AI Omnibus, que el corpus no incluye.
+Generado 2026-11-17T19:46:53+00:00 · embeddings `@cf/baai/bge-m3` · k = 5 y 20 (artículos + anexos); contexto con k = 5 y presupuesto de 10000 caracteres. 🅾 = pregunta afectada por el AI Omnibus, que el corpus no incluye.
 
-## Métricas (preguntas con ids_relevantes)
+## Contexto final (métrica principal)
+
+Lo que recibiría el LLM tras `construir_contexto`. «esenciales» = fracción de preguntas con TODOS los esenciales en el contexto; «expulsados» = esenciales que estaban entre los candidatos y no caben en el presupuesto, por origen.
+
+| grupo | n | esenciales | hit | recall | fragmentos | caracteres | expulsados (búsq./glos./remis.) | añadidos esenc./no esenc. |
+|---|---|---|---|---|---|---|---|---|
+| global | 29 | 0.483 | 0.862 | 0.559 | 6.2 | 8035 | 0 (0/0/0) | 0/0 |
+| directa | 15 | 0.600 | 0.933 | 0.733 | 6.4 | 8080 | 0 (0/0/0) | 0/0 |
+| coloquial | 10 | 0.400 | 0.900 | 0.468 | 6.0 | 7943 | 0 (0/0/0) | 0/0 |
+| caso_concreto | 4 | 0.250 | 0.500 | 0.133 | 6.2 | 8100 | 0 (0/0/0) | 0/0 |
+
+Esenciales que faltan en el contexto final:
+
+- g-001 (directa): `art-3-ap-1`
+- g-002 (directa): `art-3-ap-3`
+- g-004 (directa): `art-5-ap-1`
+- g-006 (directa): `art-6-ap-2`
+- g-008 (directa): `art-26-ap-2`
+- g-013 🅾 (directa): `art-113`
+- g-017 (coloquial): `art-6-ap-2`
+- g-018 (coloquial): `anx-III-p-1`
+- g-020 (coloquial): `anx-III-p-5`, `art-6-ap-2`, `art-27-ap-1`
+- g-021 (coloquial): `art-5-ap-1`
+- g-022 🅾 (coloquial): `art-4`, `art-3-ap-4`
+- g-025 (coloquial): `art-3-ap-60`
+- g-034 (caso_concreto): `anx-III-p-5`, `art-6-ap-2`, `art-27-ap-1`
+- g-036 (caso_concreto): `anx-III-p-3`, `art-6-ap-2`
+- g-037 (caso_concreto): `art-53-ap-1`, `art-55-ap-1`
+
+## Fragmentos añadidos (ruido)
+
+Ninguna pregunta recibió fragmentos añadidos.
+
+## Métricas de la búsqueda (preguntas con ids_relevantes)
 
 | grupo | n | hit@5 | recall@5 | esenciales@5 | MRR |
 |---|---|---|---|---|---|
@@ -42,7 +75,7 @@ Excluyendo las preguntas 🅾:
 
 ## Calibración del umbral
 
-**Recomendado: 0.46** — el umbral más alto con como mucho 1 rechazo injusto. En ese punto: 0 rechazos injustos (ninguno) y 9 aceptaciones indebidas (g-030 (0.605), g-031 (0.537), g-028 (0.532), g-029 (0.531), g-027 (0.516), g-039 (0.504), g-040 (0.501), g-026 (0.501), g-033 (0.487)). Subir más el umbral rechazaría más preguntas legítimas; bajarlo solo deja pasar más preguntas sin respuesta (que la barrera 2, la verificación de citas, aún puede frenar).
+**Recomendado: 0.46** — entre los umbrales con el mínimo de rechazos injustos, el más alto. En ese punto: 0 rechazos injustos (ninguno) y 9 aceptaciones indebidas (g-030 (0.605), g-031 (0.537), g-028 (0.532), g-029 (0.531), g-027 (0.516), g-039 (0.504), g-040 (0.501), g-026 (0.501), g-033 (0.487)). Subir más el umbral rechazaría más preguntas legítimas; bajarlo solo deja pasar más preguntas sin respuesta (que la barrera 2, la verificación de citas, aún puede frenar).
 
 Similitud máxima de las 29 preguntas con respuesta: mín. 0.464, máx. 0.806. De las 11 sin respuesta: mín. 0.257, máx. 0.605.
 
@@ -127,4 +160,4 @@ Similitud máxima de las 29 preguntas con respuesta: mín. 0.464, máx. 0.806. D
 
 ## Comprobación del índice aproximado (HNSW)
 
-El top 5 de la búsqueda con k=5 coincide con el prefijo de la de k=20 en 40 de 40 preguntas. Las métricas @5 usan la búsqueda con k=5; las posiciones de los fallos y el MRR, la de k=20.
+El top k de la búsqueda con k=5 coincide con el prefijo de la de k=20 en 40 de 40 preguntas. Las métricas @5 y las posiciones de los fallos y el MRR usan la búsqueda con k=20.

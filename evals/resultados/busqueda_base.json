@@ -1,10 +1,13 @@
 {
-  "generado": "2026-11-17T19:05:15+00:00",
+  "generado": "2026-11-17T19:46:53+00:00",
+  "variante": "base",
   "modelo_embeddings": "@cf/baai/bge-m3",
   "k": [
     5,
     20
   ],
+  "k_contexto": 5,
+  "presupuesto": 10000,
   "metricas": {
     "global": {
       "n": 29,
@@ -63,6 +66,72 @@
       "recall@5": 0.13333333333333333,
       "esenciales@5": 0.25,
       "mrr": 0.5694444444444444
+    }
+  },
+  "contexto": {
+    "global": {
+      "n": 29,
+      "esenciales": 0.4827586206896552,
+      "hit": 0.8620689655172413,
+      "recall": 0.5589490968801314,
+      "fragmentos": 6.241379310344827,
+      "caracteres": 8035.448275862069,
+      "expulsados": 0,
+      "expulsados_por_origen": {
+        "busqueda": 0,
+        "glosario": 0,
+        "remision": 0
+      },
+      "anadidos_esenciales": 0,
+      "anadidos_no_esenciales": 0
+    },
+    "directa": {
+      "n": 15,
+      "esenciales": 0.6,
+      "hit": 0.9333333333333333,
+      "recall": 0.7333333333333333,
+      "fragmentos": 6.4,
+      "caracteres": 8079.866666666667,
+      "expulsados": 0,
+      "expulsados_por_origen": {
+        "busqueda": 0,
+        "glosario": 0,
+        "remision": 0
+      },
+      "anadidos_esenciales": 0,
+      "anadidos_no_esenciales": 0
+    },
+    "coloquial": {
+      "n": 10,
+      "esenciales": 0.4,
+      "hit": 0.9,
+      "recall": 0.46761904761904766,
+      "fragmentos": 6.0,
+      "caracteres": 7942.9,
+      "expulsados": 0,
+      "expulsados_por_origen": {
+        "busqueda": 0,
+        "glosario": 0,
+        "remision": 0
+      },
+      "anadidos_esenciales": 0,
+      "anadidos_no_esenciales": 0
+    },
+    "caso_concreto": {
+      "n": 4,
+      "esenciales": 0.25,
+      "hit": 0.5,
+      "recall": 0.13333333333333333,
+      "fragmentos": 6.25,
+      "caracteres": 8100.25,
+      "expulsados": 0,
+      "expulsados_por_origen": {
+        "busqueda": 0,
+        "glosario": 0,
+        "remision": 0
+      },
+      "anadidos_esenciales": 0,
+      "anadidos_no_esenciales": 0
     }
   },
   "fallos": [
@@ -164,6 +233,106 @@
       }
     }
   ],
+  "fallos_contexto": [
+    {
+      "id": "g-001",
+      "faltan": [
+        "art-3-ap-1"
+      ]
+    },
+    {
+      "id": "g-002",
+      "faltan": [
+        "art-3-ap-3"
+      ]
+    },
+    {
+      "id": "g-004",
+      "faltan": [
+        "art-5-ap-1"
+      ]
+    },
+    {
+      "id": "g-006",
+      "faltan": [
+        "art-6-ap-2"
+      ]
+    },
+    {
+      "id": "g-008",
+      "faltan": [
+        "art-26-ap-2"
+      ]
+    },
+    {
+      "id": "g-013",
+      "faltan": [
+        "art-113"
+      ]
+    },
+    {
+      "id": "g-017",
+      "faltan": [
+        "art-6-ap-2"
+      ]
+    },
+    {
+      "id": "g-018",
+      "faltan": [
+        "anx-III-p-1"
+      ]
+    },
+    {
+      "id": "g-020",
+      "faltan": [
+        "anx-III-p-5",
+        "art-6-ap-2",
+        "art-27-ap-1"
+      ]
+    },
+    {
+      "id": "g-021",
+      "faltan": [
+        "art-5-ap-1"
+      ]
+    },
+    {
+      "id": "g-022",
+      "faltan": [
+        "art-4",
+        "art-3-ap-4"
+      ]
+    },
+    {
+      "id": "g-025",
+      "faltan": [
+        "art-3-ap-60"
+      ]
+    },
+    {
+      "id": "g-034",
+      "faltan": [
+        "anx-III-p-5",
+        "art-6-ap-2",
+        "art-27-ap-1"
+      ]
+    },
+    {
+      "id": "g-036",
+      "faltan": [
+        "anx-III-p-3",
+        "art-6-ap-2"
+      ]
+    },
+    {
+      "id": "g-037",
+      "faltan": [
+        "art-53-ap-1",
+        "art-55-ap-1"
+      ]
+    }
+  ],
+  "disparos_glosario": {},
   "curva_umbral": [
     {
       "umbral": 0.4,
@@ -321,6 +490,7 @@
       "aceptaciones": 0
     }
   ],
+  "umbral_config": 0.45,
   "umbral_recomendado": 0.46,
   "k5_coincide_con_prefijo_k20": 40,
   "preguntas": [
@@ -388,7 +558,20 @@
         0.6179,
         0.6172
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-111-ap-1",
+        "art-1-ap-2",
+        "art-6-ap-1",
+        "art-79-ap-2",
+        "art-1-ap-1",
+        "rct-12"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8750,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-002",
@@ -456,7 +639,21 @@
         0.4953,
         0.4912
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-3-ap-4",
+        "art-26-ap-5",
+        "art-26-ap-2",
+        "art-26-ap-3",
+        "art-26-ap-4",
+        "rct-13",
+        "rct-79"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 4290,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-003",
@@ -522,7 +719,18 @@
         0.4454,
         0.445
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-10-ap-5",
+        "art-5-ap-1",
+        "art-99-ap-8",
+        "art-99-ap-7"
+      ],
+      "n_fragmentos": 4,
+      "caracteres": 9957,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-004",
@@ -591,7 +799,20 @@
         0.4855,
         0.4747
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-5-ap-2",
+        "art-5-ap-5",
+        "art-5-ap-3",
+        "art-5-ap-4",
+        "art-5-ap-6",
+        "rct-34"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8817,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-005",
@@ -657,7 +878,21 @@
         0.6038,
         0.6035
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-6-ap-3",
+        "art-7-ap-3",
+        "art-7-ap-1",
+        "art-6-ap-2",
+        "art-80-ap-1",
+        "rct-125",
+        "rct-61"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 6689,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-006",
@@ -725,7 +960,21 @@
         0.5419,
         0.5405
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "anx-III-p-3",
+        "anx-III-p-8",
+        "art-6-ap-1",
+        "art-15-ap-5",
+        "art-6-ap-3",
+        "rct-56",
+        "rct-61"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 9128,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-007",
@@ -791,7 +1040,20 @@
         0.6673,
         0.6653
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-16",
+        "art-25-ap-4",
+        "art-25-ap-1",
+        "art-25-ap-3",
+        "art-55-ap-1",
+        "rct-84"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8572,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-008",
@@ -860,7 +1122,20 @@
         0.6562,
         0.6557
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-14-ap-1",
+        "art-14-ap-4",
+        "art-14-ap-2",
+        "art-26-ap-5",
+        "art-16",
+        "rct-73"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8545,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-009",
@@ -927,7 +1202,21 @@
         0.5351,
         0.5344
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-1",
+        "art-5-ap-4",
+        "art-46-ap-2",
+        "art-50-ap-4",
+        "art-52-ap-1",
+        "rct-132",
+        "rct-92"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7595,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-010",
@@ -993,7 +1282,21 @@
         0.6331,
         0.6313
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-53-ap-1",
+        "art-55-ap-1",
+        "art-50-ap-2",
+        "art-53-ap-3",
+        "art-53-ap-2",
+        "rct-106",
+        "rct-101"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7833,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-011",
@@ -1060,7 +1363,21 @@
         0.5362,
         0.535
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-51-ap-2",
+        "anx-XIII",
+        "art-51-ap-1",
+        "art-3-ap-63",
+        "art-3-ap-64",
+        "rct-111",
+        "rct-112"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 9291,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-012",
@@ -1126,7 +1443,20 @@
         0.5085,
         0.508
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-99-ap-3",
+        "art-5-ap-1",
+        "art-100-ap-2",
+        "art-101-ap-1",
+        "art-100-ap-3",
+        "rct-179"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 9759,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-013",
@@ -1193,7 +1523,21 @@
         0.6418,
         0.6389
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-2-ap-2",
+        "art-6-ap-1",
+        "art-111-ap-2",
+        "art-72-ap-4",
+        "art-25-ap-3",
+        "rct-177",
+        "rct-49"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7415,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-014",
@@ -1261,7 +1605,21 @@
         0.5284,
         0.5229
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-70-ap-1",
+        "art-70-ap-2",
+        "art-70-ap-3",
+        "art-70-ap-9",
+        "art-70-ap-8",
+        "rct-153",
+        "rct-37"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 5742,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-015",
@@ -1327,7 +1685,20 @@
         0.6268,
         0.6239
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-57-ap-1",
+        "art-57-ap-4",
+        "art-57-ap-15",
+        "art-57-ap-16",
+        "art-58-ap-2",
+        "rct-138"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8815,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-016",
@@ -1394,7 +1765,21 @@
         0.4628,
         0.4603
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-101-ap-2",
+        "art-50-ap-1",
+        "art-89-ap-2",
+        "art-50-ap-3",
+        "art-50-ap-2",
+        "rct-36",
+        "rct-136"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 6344,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-017",
@@ -1467,7 +1852,18 @@
         0.4622,
         0.4617
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-4",
+        "art-78-ap-3",
+        "art-5-ap-1",
+        "anx-III-p-4"
+      ],
+      "n_fragmentos": 4,
+      "caracteres": 9328,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-018",
@@ -1538,7 +1934,19 @@
         0.4469,
         0.4452
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-5-ap-5",
+        "art-5-ap-1",
+        "anx-X-p-6",
+        "art-5-ap-2",
+        "art-72-ap-1"
+      ],
+      "n_fragmentos": 5,
+      "caracteres": 9790,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-019",
@@ -1608,7 +2016,19 @@
         0.4843,
         0.4829
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-4",
+        "art-50-ap-2",
+        "art-5-ap-1",
+        "art-50-ap-1",
+        "art-3-ap-60"
+      ],
+      "n_fragmentos": 5,
+      "caracteres": 9238,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-020",
@@ -1682,7 +2102,20 @@
         0.5827,
         0.5826
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-1",
+        "art-50-ap-3",
+        "art-92-ap-5",
+        "art-25-ap-4",
+        "art-101-ap-1",
+        "rct-109"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 6338,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-021",
@@ -1752,7 +2185,20 @@
         0.4366,
         0.4366
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-3",
+        "art-3-ap-39",
+        "anx-III-p-4",
+        "anx-VII-p-4",
+        "anx-VII-p-5",
+        "rct-18"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 9050,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-022",
@@ -1821,7 +2267,21 @@
         0.4252,
         0.4233
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-4",
+        "art-50-ap-1",
+        "art-54-ap-3",
+        "art-50-ap-2",
+        "art-55-ap-1",
+        "rct-114",
+        "rct-92"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 8893,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-023",
@@ -1887,7 +2347,21 @@
         0.4449,
         0.4447
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-113",
+        "art-111-ap-3",
+        "art-112-ap-7",
+        "art-23-ap-1",
+        "art-83-ap-1",
+        "rct-179",
+        "rct-174"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7092,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-024",
@@ -1957,7 +2431,21 @@
         0.5053,
         0.4854
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-99-ap-4",
+        "art-99-ap-5",
+        "art-99-ap-3",
+        "art-100-ap-3",
+        "art-100-ap-2",
+        "rct-168",
+        "rct-169"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 5086,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-025",
@@ -2027,7 +2515,20 @@
         0.433,
         0.4321
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-4",
+        "art-50-ap-2",
+        "art-22-ap-3",
+        "art-54-ap-3",
+        "art-54-ap-5",
+        "rct-120"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 8270,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-026",
@@ -2089,7 +2590,20 @@
         0.4679,
         0.4664
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-78-ap-2",
+        "art-77-ap-2",
+        "art-5-ap-3",
+        "art-81-ap-1",
+        "art-2-ap-7",
+        "rct-10"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 7453,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-027",
@@ -2151,7 +2665,21 @@
         0.4174,
         0.4162
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-18-ap-1",
+        "art-23-ap-5",
+        "art-19-ap-1",
+        "art-36-ap-9",
+        "art-44-ap-2",
+        "rct-10",
+        "rct-69"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7402,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-028",
@@ -2213,7 +2741,21 @@
         0.4297,
         0.4271
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-4",
+        "art-50-ap-2",
+        "art-50-ap-1",
+        "art-50-ap-7",
+        "art-55-ap-1",
+        "rct-136",
+        "rct-120"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 8191,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-029",
@@ -2275,7 +2817,21 @@
         0.5003,
         0.4995
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-2-ap-12",
+        "art-1-ap-1",
+        "art-1-ap-2",
+        "art-5-ap-3",
+        "art-111-ap-2",
+        "rct-1",
+        "rct-140"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7972,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-030",
@@ -2337,7 +2893,19 @@
         0.5074,
         0.505
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-99-ap-3",
+        "art-100-ap-2",
+        "art-5-ap-1",
+        "art-100-ap-3",
+        "art-101-ap-1"
+      ],
+      "n_fragmentos": 5,
+      "caracteres": 7728,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-031",
@@ -2399,7 +2967,21 @@
         0.4982,
         0.4946
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-22-ap-1",
+        "art-25-ap-1",
+        "art-22-ap-3",
+        "art-54-ap-3",
+        "art-50-ap-1",
+        "rct-82",
+        "rct-80"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 9191,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-032",
@@ -2461,7 +3043,21 @@
         0.2233,
         0.2226
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-7",
+        "art-3-ap-60",
+        "art-69-ap-2",
+        "art-56-ap-2",
+        "art-56-ap-9",
+        "rct-116",
+        "rct-135"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 6174,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-033",
@@ -2523,7 +3119,20 @@
         0.3837,
         0.3836
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-14-ap-3",
+        "art-14-ap-2",
+        "art-14-ap-5",
+        "art-76-ap-2",
+        "art-14-ap-4",
+        "rct-73"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 6870,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-034",
@@ -2595,7 +3204,20 @@
         0.6217,
         0.6217
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-79-ap-2",
+        "art-1-ap-2",
+        "art-79-ap-1",
+        "art-82-ap-1",
+        "art-111-ap-2",
+        "rct-118"
+      ],
+      "n_fragmentos": 6,
+      "caracteres": 6740,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-035",
@@ -2663,7 +3285,21 @@
         0.5159,
         0.5155
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-50-ap-1",
+        "art-50-ap-2",
+        "art-50-ap-4",
+        "art-50-ap-7",
+        "anx-XII-p-2",
+        "rct-135",
+        "rct-8"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 7696,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-036",
@@ -2734,7 +3370,19 @@
         0.5681,
         0.5676
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-5-ap-1",
+        "art-15-ap-5",
+        "art-82-ap-1",
+        "art-60-ap-6",
+        "art-60-ap-7"
+      ],
+      "n_fragmentos": 5,
+      "caracteres": 8643,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-037",
@@ -2806,7 +3454,21 @@
         0.5539,
         0.5532
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-51-ap-2",
+        "art-53-ap-3",
+        "art-55-ap-2",
+        "art-53-ap-4",
+        "art-101-ap-1",
+        "rct-112",
+        "rct-111"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 9322,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-038",
@@ -2868,7 +3530,21 @@
         0.3932,
         0.3921
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-60-ap-5",
+        "art-46-ap-2",
+        "art-3-ap-15",
+        "art-52-ap-5",
+        "art-5-ap-3",
+        "rct-12",
+        "rct-178"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 8423,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-039",
@@ -2930,7 +3606,21 @@
         0.4657,
         0.4648
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-86-ap-2",
+        "art-2-ap-11",
+        "art-2-ap-4",
+        "art-2-ap-3",
+        "art-2-ap-12",
+        "rct-1",
+        "rct-20"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 6787,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     },
     {
       "id": "g-040",
@@ -2992,7 +3682,21 @@
         0.4557,
         0.4552
       ],
-      "k5_coincide_con_prefijo_k20": true
+      "k5_coincide_con_prefijo_k20": true,
+      "ids_contexto": [
+        "art-13-ap-1",
+        "art-13-ap-2",
+        "anx-XII-p-2",
+        "art-3-ap-1",
+        "anx-XII-p-1",
+        "rct-104",
+        "rct-171"
+      ],
+      "n_fragmentos": 7,
+      "caracteres": 5863,
+      "anadidos": [],
+      "expulsados": [],
+      "terminos_glosario": []
     }
   ]
 }
