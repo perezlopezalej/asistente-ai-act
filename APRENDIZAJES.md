@@ -85,3 +85,9 @@
 - **Bloquea por nombre de script, no por intención.** Una regla `*buscar.py*` bloquea también `--help`: es coherente (el agente no ejecuta esos scripts) y las ejecuciones con red las lanza el usuario.
 - **Separa lo que llama a servicios externos de lo que es local.** `ingest.py` y `extraer_remisiones.py` solo usan el parser y el corpus, así que no hace falta bloquearlos.
 - **Una skill de cierre fija el proceso:** verificar (tests, lint, auditoría), revisar el diff, documentar y *proponer* git sin ejecutarlo; las acciones difíciles de revertir las confirma el usuario.
+
+## 10. Dependencias y CI (chuleta de entrevista)
+
+- **¿Por qué `uv sync --locked` en el CI?** Falla si `pyproject.toml` y `uv.lock` no coinciden, así que nadie puede subir un mínimo sin regenerar el lock. Con `uv sync` a secas el CI lo arreglaría en silencio y ocultaría el desajuste.
+- **Los avisos de deprecación se leen, no se silencian.** Con httpx 0.29 el `TestClient` de Starlette pedía `httpx2`; bastó añadirlo al grupo `dev` (solo lo usa el test), sin tocar el código de la app.
+- **Comprueba la versión mayor de una Action en su repositorio oficial** (`gh api repos/actions/checkout/releases/latest`), no de memoria: subir `checkout` a v7 elimina el aviso de Node.js 20.

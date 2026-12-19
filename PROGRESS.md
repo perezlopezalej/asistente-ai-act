@@ -11,6 +11,7 @@
   - [x] 4d — Evaluación de respuestas: abstención 8/8, injustas 1/29, cita esencial 26/28, 0 fugas; fundamentación a mano 7 sí / 9 parcial / 4 no; juez Gemma no validado (ver ADR 005)
   - [ ] 4e — Fidelidad del generador: «puede»→«debe», condiciones omitidas, alcance ampliado, conclusiones no respaldadas
 - [x] Herramientas de Claude Code (rama `chore/herramientas-claude-code`): skill `cerrar-subfase`, reglas deny de `.claude/settings.json` (scripts con red, `RUN_INTEGRATION`, volcado del entorno, edición de `.env`), sección de seguridad en CLAUDE.md; `.env.example` editable
+- [x] Puesta al día de dependencias y CI (antes de 4e): fastapi 0.168.3, httpx 0.29.0, lxml 6.2.1; `httpx2` en dev para el `TestClient`; CI con `uv sync --locked` y `actions/checkout@v7`
 - [ ] Fase 5
 - [ ] Fase 6
 
