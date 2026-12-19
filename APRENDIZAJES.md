@@ -99,3 +99,10 @@
 - **¿Qué se enseña al usuario, la cita del modelo o el texto oficial?** El tramo del texto de la base de datos, localizado gracias a un mapeo de posiciones normalizadas a originales. Por qué importa: lo que se lee como cita del Reglamento siempre es texto oficial, aunque el modelo cambie comillas o espacios.
 - **Obligatoria en el JSON schema, opcional en Pydantic.** Si el modelo omite el campo se descarta esa afirmación, no toda la salida. Por qué importa: un fallo parcial no gasta el reintento ni tumba la respuesta.
 - **Los reintentos comparten presupuesto.** El reintento por citas fallidas usa el mismo límite de 2 llamadas que el de JSON inválido. Por qué importa: el coste máximo por pregunta no cambia al añadir otra causa de reintento.
+
+## 12. Ejemplos de prompt sin fuga del golden (fase 4e-2, chuleta de entrevista)
+
+- **¿Por qué los ejemplos del prompt no pueden salir de artículos del golden?** Porque el modelo podría copiar la respuesta y la evaluación se inflaría sin que el sistema mejore. Por eso hay un test que cruza los ids de los ejemplos con `ids_relevantes` e `ids_esenciales`.
+- **¿Cómo se evita que los ejemplos se desincronicen del corpus?** Las citas viven en una constante (`EJEMPLOS_CITA`) que se inserta en el prompt, y un test las pasa por `verificar_citas` contra `chunks.jsonl`. Si el texto oficial cambia, el test falla.
+- **¿Por qué el prompt no lleva números de artículo ni ids?** La regla 6 los prohíbe en las respuestas; si el prompt los usara, el modelo los imitaría. Los números van en `docs/plan-4e.md`.
+- **¿Basta con pedir fidelidad en el prompt?** No: es una petición, no una garantía. La cita verificada solo prueba que la evidencia existe; la fidelidad se mide con etiquetado humano (4e-3).
