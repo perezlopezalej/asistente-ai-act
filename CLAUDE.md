@@ -24,3 +24,9 @@ Python 3.12 + FastAPI (backend), Neon (Postgres + pgvector; psycopg 3), Cloudfla
 - Toda respuesta lleva cita de artículo verificada contra los fragmentos recuperados.
 - El disclaimer legal debe ser siempre visible.
 - Los modelos de Workers AI se retiran (p. ej. Qwen3-30b el 2026-11-20, HTTP 410): ante un error de modelo, revisar el changelog de Cloudflare antes de tocar el código.
+
+## Seguridad
+- No leer, mostrar ni editar `.env` (sí se puede editar `.env.example`).
+- No ejecutar nada que llame a Cloudflare o Neon: scripts de `evals/` y `backend/scripts/` que usen red o BD (bloqueados en `.claude/settings.json`).
+- Los tests de integración (`RUN_INTEGRATION=1`) son opt-in y los ejecuta el usuario, nunca Claude.
+- No volcar variables de entorno (`env`, `printenv`, `set`, `Get-ChildItem Env:`, `echo $env:...`).

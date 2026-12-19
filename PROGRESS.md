@@ -10,6 +10,7 @@
   - [x] 4c-E — Reescritura de consultas: descartada (global igual, hit/recall de coloquiales empeoran; ver ADR 004). Flag apagado
   - [x] 4d — Evaluación de respuestas: abstención 8/8, injustas 1/29, cita esencial 26/28, 0 fugas; fundamentación a mano 7 sí / 9 parcial / 4 no; juez Gemma no validado (ver ADR 005)
   - [ ] 4e — Fidelidad del generador: «puede»→«debe», condiciones omitidas, alcance ampliado, conclusiones no respaldadas
+- [x] Herramientas de Claude Code (rama `chore/herramientas-claude-code`): skill `cerrar-subfase`, reglas deny de `.claude/settings.json` (scripts con red, `RUN_INTEGRATION`, volcado del entorno, edición de `.env`), sección de seguridad en CLAUDE.md; `.env.example` editable
 - [ ] Fase 5
 - [ ] Fase 6
 
