@@ -115,3 +115,11 @@
 - **¿Por qué excluir por hash de contenido y no por clave `<id>#<n>`?** La posición se repite con otro texto entre ejecuciones; el hash de id de pregunta más palabras normalizadas identifica la afirmación de verdad.
 - **¿Se puede demostrar una mejora con 20 frente a 20?** Solo un salto grande: 7 → 14 da p ≈ 0,06 y hace falta 15/20 (Fisher). Se informa el intervalo de Wilson y no se vende un 7 → 10.
 - **¿Los ejemplos del prompt son fuga si el modelo los repite?** No: son paráfrasis legítimas de artículos. Se separan de las reglas en el detector y se informan aparte; copiar una regla sí es fuga.
+
+## 14. Diagnosticar antes de aflojar: descartes por cita (fase 4e-3b, chuleta de entrevista)
+
+- **¿Por qué se abstuvo el sistema en preguntas que antes respondía?** No era formato ni paráfrasis: 43 de 60 afirmaciones se descartaban por superar 40 palabras, y las 43 eran copias exactas y contiguas. Por qué importa: se midió la causa (re-verificando los textos brutos de la caché, sin red) antes de tocar nada; la normalización estaba bien.
+- **¿Qué hace el tope máximo de la cita?** Impide citar el fragmento entero (verificación trivial); no protege la fidelidad. Por eso subirlo a 80 no afloja el criterio de «no paráfrasis».
+- **¿Es válido ajustar un umbral tras ver el golden?** Sí si se documenta y se usa solo la distribución de longitudes, no el contenido; aun así la comparación posterior no es ciega a ese parámetro.
+- **¿Por qué una nota de reintento por motivo?** La nota genérica afirmaba algo falso («no aparecían en los fragmentos») y gastaba ~280 neuronas en un reintento condenado a repetir el error.
+- **Si la afirmación necesita dos tramos:** dividirla en dos afirmaciones con su cita; unir tramos con «…» rompe la contigüidad que hace trivial verificar.

@@ -2,6 +2,8 @@
 
 import re
 
+from app.rag.verificacion import CITA_MAX_PALABRAS, Descarte, normalizar
+
 # Citas de los ejemplos del prompt -> id del fragmento del que salen. El prompt no lleva ids ni
 # números de artículo (regla 6); esto solo lo usa test_prompt, que comprueba que cada cita pasa
 # la verificación contra el corpus y que ese fragmento NO está en el golden (sin fuga).
@@ -19,6 +21,18 @@ EJEMPLOS_CITA = {
         "trate y, en su caso, a los responsables del despliegue"
     ),
 }
+
+# Ejemplo de afirmación que necesita DOS partes del texto (mismo artículo, fuera del golden): se
+# parte en dos afirmaciones, cada una con su cita. test_prompt comprueba que ambas citas pasan la
+# verificación contra el corpus y que el id no está en el golden.
+EJEMPLO_DOS_TRAMOS = (
+    "art-20-ap-1",
+    (
+        "adoptarán inmediatamente las medidas correctoras necesarias para que sea conforme, "
+        "para retirarlo del mercado, desactivarlo o recuperarlo, según proceda"
+    ),
+    EJEMPLOS_CITA["art-20-ap-1"],
+)
 
 SYSTEM_PROMPT = """\
 Eres un asistente que responde preguntas sobre el Reglamento (UE) 2024/1689
@@ -43,10 +57,12 @@ REGLAS
    indicados en «fragmentos» por su id. Usa SOLO ids que aparezcan en el
    atributo id de los fragmentos proporcionados; nunca inventes un id.
    Además, cada afirmación lleva una «cita_literal»: copia, carácter por
-   carácter, un tramo seguido de 6 a 40 palabras de UNO de los fragmentos de
-   tipo "articulo" o "anexo" que citas. Debe contener lo esencial de la
+   carácter, el tramo más corto y seguido (de 6 a 80 palabras) de UNO de los
+   fragmentos de tipo "articulo" o "anexo" que citas y que sostenga la
    afirmación: el verbo, el destinatario y la condición si la hay. No resumas,
-   no cambies palabras, no uses puntos suspensivos.
+   no cambies ni omitas ninguna palabra, y no uses «...» ni «…» para saltar
+   texto. Si una afirmación necesita dos partes separadas del texto, divídela
+   en dos afirmaciones, cada una con su propia cita de un solo tramo.
 5. Los fragmentos de tipo="considerando" son contexto interpretativo: pueden
    acompañar a un artículo o anexo, pero nunca ser el único respaldo de una
    afirmación. Toda afirmación debe incluir al menos un fragmento de tipo
@@ -98,6 +114,14 @@ EJEMPLOS DE FIDELIDAD (solo ilustran el estilo; no son contenido que usar)
   MAL: «Deben informar a los distribuidores y a los responsables del despliegue.»
   BIEN: «Deben informar a los distribuidores y, en su caso, a los responsables
   del despliegue.»
+- Cita en dos partes: «@TRAMO_A@» y «@TRAMO_B@»
+  MAL (dos tramos unidos con «…»): una sola afirmación con la cita_literal
+  «adoptarán inmediatamente las medidas correctoras necesarias … Informarán de
+  ello a los distribuidores del sistema de IA de alto riesgo».
+  BIEN (dos afirmaciones): una sobre la adopción inmediata de medidas
+  correctoras, con la primera cita; otra sobre la obligación de informar a
+  los distribuidores y, en su caso, a los responsables del despliegue, con la
+  segunda.
 - Pregunta «¿puedo probar mi sistema fuera de un espacio controlado?»
   MAL: «Sí, puedes hacerlo.»
   BIEN: describir el permiso, a quién se dirige y sus condiciones, sin decir sí.
@@ -111,14 +135,54 @@ Si no puedes responder: {"sin_informacion": true, "afirmaciones": []}
 """
 for _i, _cita in enumerate(EJEMPLOS_CITA.values()):
     SYSTEM_PROMPT = SYSTEM_PROMPT.replace(f"@CITA{_i}@", _cita)
+SYSTEM_PROMPT = SYSTEM_PROMPT.replace("@TRAMO_A@", EJEMPLO_DOS_TRAMOS[1]).replace(
+    "@TRAMO_B@", EJEMPLO_DOS_TRAMOS[2]
+)
 
 # Se añade al mensaje de usuario en el único reintento que se hace cuando la verificación
-# descarta TODAS las afirmaciones por la cita literal (texto fijo, nunca derivado del modelo).
-NOTA_REINTENTO_CITA = """\
-AVISO DEL SISTEMA: en tu respuesta anterior ninguna cita_literal aparecía tal cual en los
-fragmentos. Copia cada cita_literal carácter por carácter de un fragmento de tipo "articulo" o
-"anexo" que cites: de 6 a 40 palabras seguidas, sin resumir, sin cambiar palabras y sin puntos
-suspensivos. Si ningún fragmento respalda la respuesta, devuelve sin_informacion=true."""
+# descarta TODAS las afirmaciones por la cita literal. Texto fijo según el motivo dominante del
+# descarte: lo único que viene de la salida del modelo es un número (palabras), nunca texto.
+_FIN_NOTA = " Si ningún fragmento respalda la respuesta, devuelve sin_informacion=true."
+NOTA_REINTENTO_CITA = (
+    "AVISO DEL SISTEMA: en tu respuesta anterior ninguna cita_literal era válida. Copia cada "
+    'cita_literal carácter por carácter de un solo fragmento de tipo "articulo" o "anexo" '
+    "que cites: un tramo seguido de 6 a 80 palabras, sin resumir, sin cambiar palabras y sin "
+    "puntos suspensivos." + _FIN_NOTA
+)
+_NOTA_ELISION = (
+    "AVISO DEL SISTEMA: en tu respuesta anterior las citas literales usaban puntos suspensivos. "
+    "Cada cita_literal debe ser UN solo tramo seguido del fragmento, sin «...» ni «…». Si una "
+    "afirmación necesita dos partes del texto, divídela en dos afirmaciones, cada una con su "
+    "propia cita." + _FIN_NOTA
+)
+_NOTA_NO_COINCIDE = (
+    "AVISO DEL SISTEMA: en tu respuesta anterior las citas literales no aparecían tal cual en los "
+    "fragmentos. Copia cada cita_literal literalmente, sin cambiar ni una palabra (ni el "
+    "tiempo verbal, ni el número, ni el orden) y sin omitir palabras intermedias." + _FIN_NOTA
+)
+
+
+def nota_reintento_cita(descartes: list[Descarte]) -> str:
+    """Nota del reintento según el motivo dominante de los descartes (el más frecuente; en
+    empate, longitud > elision > no_coincide)."""
+    motivos = [d.motivo for d in descartes]
+    dominante = max(("longitud", "elision", "no_coincide"), key=lambda m: motivos.count(m))
+    if not motivos.count(dominante):
+        return NOTA_REINTENTO_CITA
+    if dominante == "elision":
+        return _NOTA_ELISION
+    if dominante == "no_coincide":
+        return _NOTA_NO_COINCIDE
+    mayor = max(
+        len(normalizar(d.cita_literal).palabras) for d in descartes if d.motivo == "longitud"
+    )
+    return (
+        f"AVISO DEL SISTEMA: en tu respuesta anterior una cita_literal tenía {mayor} palabras y "
+        f"el máximo es {CITA_MAX_PALABRAS}. Copia el tramo más corto y seguido que sostenga la "
+        "afirmación (carácter por carácter, sin cambiar palabras ni usar puntos suspensivos); si "
+        "hace falta más texto, divide la afirmación en dos, cada una con su cita." + _FIN_NOTA
+    )
+
 
 # Cualquier "<" que abra una de nuestras etiquetas delimitadoras (con o sin "/", mayúsculas,
 # espacios...) se sustituye por "‹": así el texto no puede cerrar ni abrir el delimitador.

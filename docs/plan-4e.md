@@ -127,3 +127,13 @@ Aviso de potencia estadística: con 20 frente a 20, solo un salto grande es conc
 - **Más abstenciones injustas** si el modelo copia mal (tildes, palabras sueltas). Se vigilan con `causa = "cita"` y la regla de no regresión.
 - **Fuga del prompt:** las paráfrasis de los ejemplos podrían reaparecer y activar el detector de n-gramas. Es poco probable (son artículos fuera del golden) y el propio detector lo mediría.
 - **Descartada:** juez LLM (no validado, kappa ≈ 0). **Descartada:** coincidencia difusa o por solapamiento de n-gramas, que acepta paráfrasis. **Descartada:** decodificación restringida a subcadenas del contexto (Workers AI no la ofrece). **Descartada:** marcar en vez de descartar (enseña texto no respaldado).
+
+## 8. Ajuste tras la primera ejecución: máximo de la cita 40 → 80 palabras
+
+Tras la primera ejecución sobre el golden (40 preguntas) se vio que 43 afirmaciones se descartaban por `longitud` (41–115 palabras) y que 5 preguntas se abstenían por cita (`evals/resultados/analisis_4e.md`). Se comprobó que **las 43 eran copias exactas y contiguas del fragmento citado**: el modelo copiaba la frase o el inciso entero y no fallaba en fidelidad, solo pasaba el tope.
+
+- **`CITA_MAX_PALABRAS` pasa de 40 a 80** (el mínimo sigue en 6). El máximo existe para **impedir citar el fragmento entero** (con lo que la verificación sería trivial), **no por fidelidad**: una cita más larga sigue siendo exactamente verificable. 80 palabras cubre 38 de las 43 descartadas; no es un valor cercano al tamaño de un fragmento.
+- **El umbral se ajustó tras ver la ejecución sobre el golden, sin mirar el contenido de ninguna pregunta:** solo se usó la distribución de longitudes y el motivo del descarte. Aun así, el golden ha informado un parámetro: la comparación posterior con la línea base ya no es una evaluación ciega de este umbral y debe leerse con esa cautela.
+- **Prompt:** se pide el tramo más corto y seguido (6 a 80 palabras), se prohíben `...` y `…` y, si una afirmación necesita dos partes del texto, se divide en dos afirmaciones, cada una con su cita. Ejemplo MAL (dos tramos unidos con «…») y BIEN (dos afirmaciones) sobre un artículo que el golden no toca; el test de no fuga lo comprueba.
+- **Reintento:** la nota depende del motivo dominante del descarte (longitud: cuántas palabras tenía y el máximo; elisión: un solo tramo y dividir; no_coincide: copiar sin cambiar ni una palabra). La nota anterior afirmaba que ninguna cita aparecía en los fragmentos, lo que era falso para la mayoría.
+- **Caché:** `VERSION_VERIFICACION` pasa a 3 (además, el límite máximo y el prompt ya forman parte de la huella).

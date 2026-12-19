@@ -184,7 +184,7 @@ def test_limites_de_longitud():
     corta = " ".join(palabras[: CITA_MIN_PALABRAS - 1])
     assert not _v(justa).vacia
     assert _v(corta).descartes[0].motivo == "longitud"
-    largo = frag("art-1", texto=" ".join(f"p{i}" for i in range(60)))
+    largo = frag("art-1", texto=" ".join(f"p{i}" for i in range(CITA_MAX_PALABRAS + 20)))
     cita_max = " ".join(f"p{i}" for i in range(CITA_MAX_PALABRAS))
     cita_larga = " ".join(f"p{i}" for i in range(CITA_MAX_PALABRAS + 1))
     assert not _v(cita_max, ids=["art-1"], enviados=[largo]).vacia

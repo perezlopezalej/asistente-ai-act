@@ -5,8 +5,9 @@ from app.llm import FakeLLM, LLMCuotaError, LLMError, LLMTruncadoError
 from app.rag.esquema import ESQUEMA_SALIDA
 from app.rag.fake import FakeBuscador
 from app.rag.pipeline import ConfigRag, Pipeline
-from app.rag.prompt import NOTA_REINTENTO_CITA, SYSTEM_PROMPT
+from app.rag.prompt import SYSTEM_PROMPT, nota_reintento_cita
 from app.rag.recuperacion import Recuperacion
+from app.rag.verificacion import Descarte
 from app.schemas import AVISO_LEGAL, MENSAJE_SIN_INFORMACION
 from tests.helpers import CITA, frag, recuperacion_basica, salida
 
@@ -221,8 +222,10 @@ def test_todas_las_citas_fallan_reintenta_con_aviso_y_acierta():
     )
     r = _pipeline(llm)[0].responder("x")
     assert len(llm.llamadas) == 2
-    assert NOTA_REINTENTO_CITA not in llm.llamadas[0]["usuario"]
-    assert llm.llamadas[1]["usuario"].endswith(NOTA_REINTENTO_CITA)
+    nota = nota_reintento_cita([Descarte("Mal citada.", ["art-5-ap-1"], MALA, "no_coincide")])
+    assert "AVISO DEL SISTEMA" not in llm.llamadas[0]["usuario"]
+    assert llm.llamadas[1]["usuario"].endswith(nota)
+    assert "sin cambiar ni una palabra" in nota
     assert r.respuesta.estado == "respondida" and r.reintento_por_cita
     assert [a.texto for a in r.respuesta.afirmaciones] == ["Bien."]
     assert r.afirmaciones_descartadas == 0  # se informa de la salida que se usó

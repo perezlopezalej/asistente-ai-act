@@ -19,9 +19,10 @@ from app.rag.recuperacion import Fragmento
 from app.schemas import AfirmacionOut, CitaLiteralOut, CitaOut
 
 # Entra en la huella de la caché de las evaluaciones: súbela si cambia la lógica de verificación.
-VERSION_VERIFICACION = 2
+VERSION_VERIFICACION = 3
 CITA_MIN_PALABRAS = 6
-CITA_MAX_PALABRAS = 40
+# El máximo existe para impedir citar el fragmento entero (verificación trivial), no por fidelidad.
+CITA_MAX_PALABRAS = 80
 
 # Motivos de descarte. Los de `MOTIVOS_CITA` se deben a la cita literal (y disparan el reintento).
 MOTIVOS_CITA = frozenset(

@@ -6,10 +6,19 @@ import pytest
 
 from app.rag.corpus import cargar_corpus
 from app.rag.esquema import SalidaModelo
-from app.rag.prompt import EJEMPLOS_CITA, SYSTEM_PROMPT, mensaje_usuario, neutralizar_etiquetas
+from app.rag.prompt import (
+    EJEMPLO_DOS_TRAMOS,
+    EJEMPLOS_CITA,
+    NOTA_REINTENTO_CITA,
+    SYSTEM_PROMPT,
+    mensaje_usuario,
+    neutralizar_etiquetas,
+    nota_reintento_cita,
+)
 from app.rag.verificacion import (
     CITA_MAX_PALABRAS,
     CITA_MIN_PALABRAS,
+    Descarte,
     normalizar,
     verificar_citas,
 )
@@ -82,7 +91,7 @@ def _ids_del_golden() -> set[str]:
 def test_el_prompt_pide_cita_literal_y_la_incluye_en_el_formato():
     assert "cita_literal" in SYSTEM_PROMPT.split("FORMATO DE SALIDA")[0]
     assert '"cita_literal": "…"' in SYSTEM_PROMPT.split("FORMATO DE SALIDA")[1]
-    assert "de 6 a 40 palabras" in SYSTEM_PROMPT
+    assert f"de 6 a {CITA_MAX_PALABRAS} palabras" in SYSTEM_PROMPT
 
 
 @pytest.mark.parametrize(
@@ -113,6 +122,45 @@ def test_los_ejemplos_no_tocan_el_golden():
     # Ningún ejemplo sale de un fragmento que el golden use como relevante o esencial.
     assert EJEMPLOS_CITA  # sin ejemplos la prueba sería vacía
     assert set(EJEMPLOS_CITA) & _ids_del_golden() == set()
+
+
+def test_el_prompt_pide_80_palabras_como_maximo_y_prohibe_elisiones():
+    assert f"de 6 a {CITA_MAX_PALABRAS} palabras" in SYSTEM_PROMPT
+    assert "dos afirmaciones" in SYSTEM_PROMPT and "«…»" in SYSTEM_PROMPT
+
+
+def test_el_ejemplo_de_dos_tramos_no_toca_el_golden():
+    assert EJEMPLO_DOS_TRAMOS[0] not in _ids_del_golden()
+    assert EJEMPLO_DOS_TRAMOS[1] in SYSTEM_PROMPT and EJEMPLO_DOS_TRAMOS[2] in SYSTEM_PROMPT
+
+
+@requiere_corpus
+def test_las_dos_citas_del_ejemplo_de_dos_tramos_pasan_la_verificacion():
+    corpus = cargar_corpus()
+    id_, *citas = EJEMPLO_DOS_TRAMOS
+    assert len(citas) == 2 and citas[0] != citas[1]
+    for cita in citas:
+        assert CITA_MIN_PALABRAS <= len(normalizar(cita).palabras) <= CITA_MAX_PALABRAS
+        v = verificar_citas(
+            SalidaModelo.model_validate(salida(("Afirmación.", [id_], cita))), [corpus[id_]]
+        )
+        assert not v.descartes and len(v.afirmaciones) == 1
+
+
+def _d(motivo, cita="x"):
+    return Descarte("t", ["art-1"], cita, motivo)
+
+
+def test_nota_de_reintento_segun_el_motivo_dominante():
+    larga = " ".join(f"p{i}" for i in range(95))
+    n = nota_reintento_cita([_d("longitud", larga), _d("longitud", "a b c d e f g h")])
+    assert "95 palabras" in n and f"el máximo es {CITA_MAX_PALABRAS}" in n
+    e = nota_reintento_cita([_d("elision"), _d("no_coincide"), _d("elision")])
+    assert "UN solo tramo" in e and "divídela en dos afirmaciones" in e
+    c = nota_reintento_cita([_d("no_coincide")])
+    assert "sin cambiar ni una palabra" in c
+    # sin motivo reconocible (p. ej. ambigua): nota genérica
+    assert nota_reintento_cita([_d("ambigua")]) == NOTA_REINTENTO_CITA
 
 
 @requiere_corpus

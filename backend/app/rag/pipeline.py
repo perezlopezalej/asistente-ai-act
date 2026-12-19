@@ -12,7 +12,7 @@ from app.rag.contexto import construir_contexto
 from app.rag.enriquecimiento import OpcionesEnriquecimiento, complementar
 from app.rag.esquema import ESQUEMA_SALIDA, SalidaInvalida, SalidaModelo, parsear_salida
 from app.rag.multiconsulta import combinar
-from app.rag.prompt import NOTA_REINTENTO_CITA, SYSTEM_PROMPT, mensaje_usuario
+from app.rag.prompt import SYSTEM_PROMPT, mensaje_usuario, nota_reintento_cita
 from app.rag.recuperacion import Buscador, Fragmento, Recuperacion
 from app.rag.reescritura import Reescritor, Reformulacion
 from app.rag.verificacion import Descarte, Verificacion, verificar_citas
@@ -160,7 +160,11 @@ class Pipeline:
         if verificacion.vaciada_por_cita and consumo.llamadas_llm < INTENTOS_LLM:
             reintento_por_cita = True
             log.info("todas las citas literales fallaron: se reintenta una vez con aviso")
-            otra = self._generar(f"{usuario}\n\n{NOTA_REINTENTO_CITA}", consumo, abstener=True)
+            otra = self._generar(
+                f"{usuario}\n\n{nota_reintento_cita(verificacion.descartes)}",
+                consumo,
+                abstener=True,
+            )
             if otra is not None:
                 salida, verificacion = otra, verificar_citas(otra, contexto.fragmentos)
 
