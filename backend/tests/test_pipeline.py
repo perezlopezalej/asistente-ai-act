@@ -5,10 +5,10 @@ from app.llm import FakeLLM, LLMCuotaError, LLMError, LLMTruncadoError
 from app.rag.esquema import ESQUEMA_SALIDA
 from app.rag.fake import FakeBuscador
 from app.rag.pipeline import ConfigRag, Pipeline
-from app.rag.prompt import SYSTEM_PROMPT
+from app.rag.prompt import NOTA_REINTENTO_CITA, SYSTEM_PROMPT
 from app.rag.recuperacion import Recuperacion
 from app.schemas import AVISO_LEGAL, MENSAJE_SIN_INFORMACION
-from tests.helpers import frag, recuperacion_basica, salida
+from tests.helpers import CITA, frag, recuperacion_basica, salida
 
 CFG = ConfigRag(umbral_similitud=0.60, k_articulos=5, k_considerandos=2)
 
@@ -198,5 +198,92 @@ def test_barrera_2_se_informa_con_el_contexto_que_vio_el_modelo():
 
     assert r.respuesta.estado == "sin_informacion"
     assert r.barrera == 2
+    assert r.causa_barrera2 == "modelo"
     assert [f.id for f in r.contexto] == ["art-5-ap-1", "art-6-ap-1", "rct-27"]
     assert r.consumo.llamadas_llm == 1
+
+
+# --- cita literal: reintento y causa de la barrera 2 ---
+
+MALA = "esta frase no aparece en ningún fragmento"
+
+
+def test_respuesta_lleva_la_cita_literal_del_texto_de_la_bd():
+    r = _pipeline(FakeLLM([salida(("Se prohíbe X.", ["art-5-ap-1"]))]))[0].responder("x")
+    a = r.respuesta.afirmaciones[0]
+    assert a.cita_literal.texto == CITA and a.cita_literal.cita == 1
+    assert r.reintento_por_cita is False and r.causa_barrera2 is None
+
+
+def test_todas_las_citas_fallan_reintenta_con_aviso_y_acierta():
+    llm = FakeLLM(
+        [salida(("Mal citada.", ["art-5-ap-1"], MALA)), salida(("Bien.", ["art-5-ap-1"]))]
+    )
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 2
+    assert NOTA_REINTENTO_CITA not in llm.llamadas[0]["usuario"]
+    assert llm.llamadas[1]["usuario"].endswith(NOTA_REINTENTO_CITA)
+    assert r.respuesta.estado == "respondida" and r.reintento_por_cita
+    assert [a.texto for a in r.respuesta.afirmaciones] == ["Bien."]
+    assert r.afirmaciones_descartadas == 0  # se informa de la salida que se usó
+    assert r.consumo.llamadas_llm == 2 and r.consumo.tokens_entrada == 200
+
+
+def test_reintento_por_cita_que_vuelve_a_fallar_abstiene_por_cita():
+    llm = FakeLLM([salida(("A.", ["art-5-ap-1"], MALA)), salida(("B.", ["art-5-ap-1"], MALA))])
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 2
+    assert r.respuesta.estado == "sin_informacion" and r.barrera == 2
+    assert r.causa_barrera2 == "cita" and r.reintento_por_cita
+    assert [d.motivo for d in r.descartes] == ["no_coincide"]
+
+
+def test_reintento_por_cita_con_json_invalido_abstiene_sin_error():
+    llm = FakeLLM([salida(("A.", ["art-5-ap-1"], MALA)), "esto no es json"])
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 2
+    assert r.respuesta.estado == "sin_informacion" and r.causa_barrera2 == "cita"
+
+
+def test_reintento_por_cita_en_el_que_el_modelo_se_abstiene():
+    llm = FakeLLM([salida(("A.", ["art-5-ap-1"], MALA)), salida(sin_informacion=True)])
+    r = _pipeline(llm)[0].responder("x")
+    assert r.respuesta.estado == "sin_informacion" and r.causa_barrera2 == "modelo"
+
+
+def test_sin_reintento_por_cita_si_ya_se_gasto_en_json_invalido():
+    # El límite de 2 llamadas es compartido: JSON inválido + citas fallidas = abstención.
+    llm = FakeLLM(["basura", salida(("A.", ["art-5-ap-1"], MALA)), salida(("B.", ["art-5-ap-1"]))])
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 2
+    assert r.respuesta.estado == "sin_informacion" and r.causa_barrera2 == "cita"
+    assert r.reintento_por_cita is False
+
+
+def test_sin_reintento_si_alguna_afirmacion_pasa():
+    llm = FakeLLM([salida(("Mala.", ["art-5-ap-1"], MALA), ("Buena.", ["art-6-ap-1"]))])
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 1
+    assert [a.texto for a in r.respuesta.afirmaciones] == ["Buena."]
+    assert r.afirmaciones_descartadas == 1 and r.descartes[0].motivo == "no_coincide"
+
+
+def test_sin_reintento_si_se_vacia_por_ids():
+    llm = FakeLLM([salida(("Inventada.", ["art-999"])), salida(("Bien.", ["art-5-ap-1"]))])
+    r = _pipeline(llm)[0].responder("x")
+    assert len(llm.llamadas) == 1
+    assert r.causa_barrera2 == "verificacion" and not r.reintento_por_cita
+
+
+def test_correccion_de_id_llega_a_la_respuesta():
+    rec = Recuperacion(
+        citables=[
+            frag("art-5-ap-1", similitud=0.82, texto="Se prohíben las prácticas de manipulación."),
+            frag("art-6-ap-1", similitud=0.70),  # contiene CITA
+        ]
+    )
+    llm = FakeLLM([salida(("X.", ["art-5-ap-1"]))])
+    r = _pipeline(llm, rec)[0].responder("x")
+    assert r.ids_corregidos == 1
+    assert [c.id for c in r.respuesta.citas] == ["art-5-ap-1", "art-6-ap-1"]
+    assert r.respuesta.afirmaciones[0].cita_literal.cita == 2

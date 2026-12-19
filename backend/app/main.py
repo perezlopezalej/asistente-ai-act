@@ -75,8 +75,9 @@ def preguntar(
     # No se registra el texto de la pregunta (puede contener datos personales), solo su longitud.
     log.info(
         "req=%s pregunta_len=%d estado=%s latencia_ms=%d similitud_max=%.3f "
-        "afirmaciones_descartadas=%d ids_descartados=%d llamadas_llm=%d "
-        "tokens_ent=%s tokens_sal=%s neuronas=%s reescritura=%s",
+        "afirmaciones_descartadas=%d ids_descartados=%d ids_corregidos=%d reintento_cita=%s "
+        "causa_barrera2=%s llamadas_llm=%d tokens_ent=%s tokens_sal=%s neuronas=%s "
+        "reescritura=%s",
         req_id,
         len(entrada.pregunta),
         resultado.respuesta.estado,
@@ -84,6 +85,9 @@ def preguntar(
         meta.similitud_max,
         resultado.afirmaciones_descartadas,
         resultado.ids_descartados,
+        resultado.ids_corregidos,
+        resultado.reintento_por_cita,
+        resultado.causa_barrera2 or "-",
         consumo.llamadas_llm,
         _fmt(consumo.tokens_entrada),
         _fmt(consumo.tokens_salida),

@@ -2,10 +2,13 @@
 
 from app.rag.recuperacion import Fragmento, Recuperacion
 
+# Texto por defecto de los fragmentos falsos y una cita literal válida dentro de él (6+ palabras):
+# así las salidas falsas del LLM pasan la verificación de `cita_literal` sin repetirla en cada test.
+TEXTO = "Los proveedores de sistemas de IA de alto riesgo adoptarán las medidas necesarias."
+CITA = "sistemas de IA de alto riesgo adoptarán"
 
-def frag(
-    id_: str, tipo: str = "articulo", similitud: float = 0.8, texto: str = "Texto."
-) -> Fragmento:
+
+def frag(id_: str, tipo: str = "articulo", similitud: float = 0.8, texto: str = TEXTO) -> Fragmento:
     return Fragmento(
         id=id_,
         tipo=tipo,
@@ -23,10 +26,15 @@ def recuperacion_basica() -> Recuperacion:
     )
 
 
-def salida(*afirmaciones: tuple[str, list[str]], sin_informacion: bool = False) -> dict:
+def salida(*afirmaciones: tuple, sin_informacion: bool = False) -> dict:
+    """Salida del modelo. Cada afirmación es `(texto, ids)` (cita literal = `CITA`) o
+    `(texto, ids, cita_literal)`."""
     return {
         "sin_informacion": sin_informacion,
-        "afirmaciones": [{"texto": t, "fragmentos": f} for t, f in afirmaciones],
+        "afirmaciones": [
+            {"texto": a[0], "fragmentos": a[1], "cita_literal": a[2] if len(a) > 2 else CITA}
+            for a in afirmaciones
+        ],
     }
 
 

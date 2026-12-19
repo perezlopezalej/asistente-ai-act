@@ -19,8 +19,11 @@ ESQUEMA_SALIDA: dict[str, Any] = {
                 "properties": {
                     "texto": {"type": "string"},
                     "fragmentos": {"type": "array", "items": {"type": "string"}},
+                    # Sin minLength/maxLength: no consta que el decodificador guiado de Workers
+                    # AI los aplique; la longitud se valida en `verificacion.py`.
+                    "cita_literal": {"type": "string"},
                 },
-                "required": ["texto", "fragmentos"],
+                "required": ["texto", "fragmentos", "cita_literal"],
                 "additionalProperties": False,
             },
         },
@@ -35,6 +38,9 @@ class Afirmacion(BaseModel):
 
     texto: str = Field(min_length=1)
     fragmentos: list[str]
+    # Obligatoria en el esquema que se envía, pero con valor por defecto aquí: si el modelo la
+    # omite se descarta ESA afirmación (motivo `sin_cita`), no toda la salida.
+    cita_literal: str = ""
 
 
 class SalidaModelo(BaseModel):

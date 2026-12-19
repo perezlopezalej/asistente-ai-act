@@ -51,9 +51,17 @@ class PreguntaIn(BaseModel):
         return limpiar_pregunta(v) if isinstance(v, str) else v
 
 
+class CitaLiteralOut(BaseModel):
+    # Tramo del texto del fragmento tal como está en la base de datos (no la cadena del modelo).
+    texto: str
+    cita: int  # `n` del fragmento del que sale (está en `citas` de la afirmación)
+
+
 class AfirmacionOut(BaseModel):
     texto: str
     citas: list[int]
+    # Prueba que la evidencia existe en el fragmento, NO que la afirmación la parafrasee fielmente.
+    cita_literal: CitaLiteralOut
 
 
 class CitaOut(BaseModel):

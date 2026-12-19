@@ -49,6 +49,14 @@ bloques de código, con exactamente esta forma:
 Si no puedes responder: {"sin_informacion": true, "afirmaciones": []}
 """
 
+# Se añade al mensaje de usuario en el único reintento que se hace cuando la verificación
+# descarta TODAS las afirmaciones por la cita literal (texto fijo, nunca derivado del modelo).
+NOTA_REINTENTO_CITA = """\
+AVISO DEL SISTEMA: en tu respuesta anterior ninguna cita_literal aparecía tal cual en los
+fragmentos. Copia cada cita_literal carácter por carácter de un fragmento de tipo "articulo" o
+"anexo" que cites: de 6 a 40 palabras seguidas, sin resumir, sin cambiar palabras y sin puntos
+suspensivos. Si ningún fragmento respalda la respuesta, devuelve sin_informacion=true."""
+
 # Cualquier "<" que abra una de nuestras etiquetas delimitadoras (con o sin "/", mayúsculas,
 # espacios...) se sustituye por "‹": así el texto no puede cerrar ni abrir el delimitador.
 _ETIQUETAS = re.compile(r"<(\s*/?\s*(?:pregunta|fragmentos?)\b)", re.IGNORECASE)

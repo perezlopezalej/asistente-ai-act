@@ -44,7 +44,14 @@ def test_respuesta_respondida_tiene_el_contrato_completo(cliente):
     assert set(cuerpo) == CLAVES_RESPUESTA
     assert cuerpo["estado"] == "respondida"
     assert cuerpo["mensaje"] is None
-    assert cuerpo["afirmaciones"] == [{"texto": "Se prohíbe X.", "citas": [1]}]
+    assert cuerpo["afirmaciones"] == [
+        {
+            "texto": "Se prohíbe X.",
+            "citas": [1],
+            # El tramo sale del texto del fragmento (BD), con su `n` en `citas`.
+            "cita_literal": {"texto": "sistemas de IA de alto riesgo adoptarán", "cita": 1},
+        }
+    ]
     assert cuerpo["citas"] == [
         {
             "n": 1,
@@ -167,6 +174,9 @@ def test_el_log_no_contiene_el_texto_de_la_pregunta(cliente, caplog):
         "similitud_max=",
         "afirmaciones_descartadas=0",
         "ids_descartados=0",
+        "ids_corregidos=0",
+        "reintento_cita=False",
+        "causa_barrera2=-",
         "tokens_ent=100",
         "tokens_sal=50",
         "neuronas=",

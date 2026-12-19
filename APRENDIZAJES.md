@@ -91,3 +91,11 @@
 - **¿Por qué `uv sync --locked` en el CI?** Falla si `pyproject.toml` y `uv.lock` no coinciden, así que nadie puede subir un mínimo sin regenerar el lock. Con `uv sync` a secas el CI lo arreglaría en silencio y ocultaría el desajuste.
 - **Los avisos de deprecación se leen, no se silencian.** Con httpx 0.29 el `TestClient` de Starlette pedía `httpx2`; bastó añadirlo al grupo `dev` (solo lo usa el test), sin tocar el código de la app.
 - **Comprueba la versión mayor de una Action en su repositorio oficial** (`gh api repos/actions/checkout/releases/latest`), no de memoria: subir `checkout` a v7 elimina el aviso de Node.js 20.
+
+## 11. Verificación determinista de citas literales (fase 4e-1, chuleta de entrevista)
+
+- **¿Una cita verificada demuestra que la afirmación es fiel?** No. Prueba que la evidencia existe en el fragmento, no que la paráfrasis la respete: se puede citar «podrá mostrar» y afirmar «debe poder». Por qué importa: el % de citas verificadas no se presenta nunca como «fidelidad»; esa solo la mide el etiquetado humano.
+- **¿Cómo comparar sin aceptar paráfrasis?** Se compara la secuencia contigua de palabras normalizadas (NFKC, casefold, sin caracteres de formato; la puntuación solo separa) y se conservan las tildes. Por qué importa: una coma o unas comillas distintas no hacen fallar la cita, pero un verbo cambiado («podrán» → «deberán») sí, y no hay ningún umbral difuso que ajustar.
+- **¿Qué se enseña al usuario, la cita del modelo o el texto oficial?** El tramo del texto de la base de datos, localizado gracias a un mapeo de posiciones normalizadas a originales. Por qué importa: lo que se lee como cita del Reglamento siempre es texto oficial, aunque el modelo cambie comillas o espacios.
+- **Obligatoria en el JSON schema, opcional en Pydantic.** Si el modelo omite el campo se descarta esa afirmación, no toda la salida. Por qué importa: un fallo parcial no gasta el reintento ni tumba la respuesta.
+- **Los reintentos comparten presupuesto.** El reintento por citas fallidas usa el mismo límite de 2 llamadas que el de JSON inválido. Por qué importa: el coste máximo por pregunta no cambia al añadir otra causa de reintento.

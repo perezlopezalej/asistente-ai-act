@@ -13,7 +13,7 @@ from app.rag.fake import FakeBuscador
 from app.rag.pipeline import ConfigRag, Pipeline
 from app.rag.prompt import SYSTEM_PROMPT
 from app.rag.recuperacion import Recuperacion
-from tests.helpers import cargar_script_evals, frag, recuperacion_basica, salida
+from tests.helpers import TEXTO, cargar_script_evals, frag, recuperacion_basica, salida
 
 er = cargar_script_evals("eval_respuestas")
 
@@ -404,7 +404,7 @@ def test_ejecutar_guarda_bruto_contexto_barreras_y_consumo(tmp_path):
     bruto = e["g-001"]["textos_brutos"][0]  # texto BRUTO del modelo, sin parsear
     assert bruto.startswith('{"sin_informacion": false') and '"fragmentos": ["art-5-ap-1"]' in bruto
     assert [c["id"] for c in e["g-001"]["contexto"]] == ["art-5-ap-1", "art-6-ap-1", "rct-27"]
-    assert e["g-001"]["contexto"][0]["texto"] == "Texto." and e["g-001"]["contexto"][0]["origen"]
+    assert e["g-001"]["contexto"][0]["texto"] == TEXTO and e["g-001"]["contexto"][0]["origen"]
     assert e["g-001"]["llamadas_llm"] == 1 and e["g-001"]["neuronas"] == pytest.approx(
         6.59, abs=0.01
     )

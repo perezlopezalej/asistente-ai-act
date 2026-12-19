@@ -12,7 +12,22 @@ def test_esquema_pelado_coincide_con_el_modelo_pydantic():
     assert set(ESQUEMA_SALIDA["properties"]) == set(generado["properties"])
     assert set(ESQUEMA_SALIDA["required"]) == set(generado["required"])
     item = ESQUEMA_SALIDA["properties"]["afirmaciones"]["items"]
-    assert set(item["required"]) == set(generado["$defs"]["Afirmacion"]["required"])
+    afirmacion = generado["$defs"]["Afirmacion"]
+    assert set(item["properties"]) == set(afirmacion["properties"])
+    # `cita_literal` es obligatoria en el esquema que se envía, pero tiene valor por defecto en
+    # Pydantic: si el modelo la omite se descarta esa afirmación, no toda la salida.
+    assert set(item["required"]) == set(afirmacion["required"]) | {"cita_literal"}
+
+
+def test_esquema_pelado_exige_cita_literal_sin_limites_de_longitud():
+    item = ESQUEMA_SALIDA["properties"]["afirmaciones"]["items"]
+    assert item["properties"]["cita_literal"] == {"type": "string"}
+    assert "cita_literal" in item["required"]
+
+
+def test_cita_literal_ausente_no_invalida_la_salida():
+    s = parsear_salida(json.dumps(VALIDA))
+    assert s.afirmaciones[0].cita_literal == ""
 
 
 def test_esquema_pelado_no_lleva_envoltorio_openai():

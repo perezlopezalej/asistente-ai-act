@@ -24,7 +24,7 @@ def definicion(n: int, termino: str) -> Fragmento:
         tipo="articulo",
         cita=f"Artículo 3, punto {n}",
         url_fuente="u",
-        texto=f"«{termino}»: definición.",
+        texto=f"«{termino}»: definición del término a efectos del presente Reglamento.",
         similitud=0.0,
         numero="3",
     )
@@ -101,7 +101,8 @@ def test_pipeline_con_glosario_envia_la_definicion_y_permite_citarla(monkeypatch
     monkeypatch.setattr(enriquecimiento, "corpus_por_defecto", lambda: CORPUS)
     monkeypatch.setattr(enriquecimiento, "glosario_por_defecto", lambda: GLOSARIO)
     cfg = ConfigRag(umbral_similitud=0.6, enriquecimiento=OpcionesEnriquecimiento(glosario=True))
-    llm = FakeLLM([salida(("Un operador es X.", ["art-3-ap-3"]))])
+    cita = "«operador»: definición del término a efectos"
+    llm = FakeLLM([salida(("Un operador es X.", ["art-3-ap-3"], cita))])
     rec = Recuperacion(citables=[frag("art-5-ap-1", similitud=0.8)])
     p = Pipeline(FakeEmbedder(dimensiones=8), FakeBuscador(rec), llm, cfg)
 

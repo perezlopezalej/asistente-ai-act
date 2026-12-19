@@ -12,10 +12,10 @@ from app.rag.contexto import construir_contexto
 from app.rag.enriquecimiento import OpcionesEnriquecimiento, complementar
 from app.rag.esquema import ESQUEMA_SALIDA, SalidaInvalida, SalidaModelo, parsear_salida
 from app.rag.multiconsulta import combinar
-from app.rag.prompt import SYSTEM_PROMPT, mensaje_usuario
+from app.rag.prompt import NOTA_REINTENTO_CITA, SYSTEM_PROMPT, mensaje_usuario
 from app.rag.recuperacion import Buscador, Fragmento, Recuperacion
 from app.rag.reescritura import Reescritor, Reformulacion
-from app.rag.verificacion import verificar_citas
+from app.rag.verificacion import Descarte, Verificacion, verificar_citas
 from app.schemas import (
     MENSAJE_SIN_INFORMACION,
     MetaOut,
@@ -24,7 +24,9 @@ from app.schemas import (
 
 log = logging.getLogger(__name__)
 
-INTENTOS_LLM = 2  # 1 petición + 1 reintento si la salida no es válida
+# 1 petición + 1 reintento, compartido: si la salida no es JSON válido, o si es válida pero la
+# verificación descarta TODAS sus afirmaciones por la cita literal. Nunca más de 2 llamadas.
+INTENTOS_LLM = 2
 
 
 @dataclass
@@ -70,6 +72,13 @@ class ResultadoPipeline:
     consumo: Consumo
     afirmaciones_descartadas: int = 0
     ids_descartados: int = 0
+    ids_corregidos: int = 0
+    # Para las evaluaciones (nunca en la API): afirmaciones descartadas con su motivo, de la
+    # salida que se usó (la del reintento, si lo hubo); si hubo reintento por cita, y la causa
+    # de la abstención en la barrera 2: "modelo" | "cita" | "verificacion".
+    descartes: list[Descarte] = field(default_factory=list)
+    reintento_por_cita: bool = False
+    causa_barrera2: str | None = None
     # Solo con reescritura activa y si la barrera 1 dejó pasar la pregunta (uso interno: logs
     # y scripts; las reformulaciones nunca se devuelven en la API).
     reescritura: Reformulacion | None = None
@@ -77,6 +86,12 @@ class ResultadoPipeline:
     # enviaron al modelo (con su `origen`) y la barrera que abstuvo (1, 2) o None si respondió.
     contexto: list[Fragmento] = field(default_factory=list)
     barrera: int | None = None
+
+
+def _causa_barrera2(salida: SalidaModelo, verificacion: Verificacion) -> str:
+    if salida.sin_informacion:
+        return "modelo"
+    return "cita" if verificacion.vaciada_por_cita else "verificacion"
 
 
 class Pipeline:
@@ -136,12 +151,22 @@ class Pipeline:
         if contexto.omitidos:
             log.info("contexto: %d fragmentos no cupieron en el presupuesto", contexto.omitidos)
 
-        salida, consumo = self._generar(mensaje_usuario(contexto.texto, pregunta))
+        usuario = mensaje_usuario(contexto.texto, pregunta)
+        consumo = Consumo()
+        salida = self._generar(usuario, consumo)
         # Solo se aceptan ids de los fragmentos que realmente se enviaron al modelo.
         verificacion = verificar_citas(salida, contexto.fragmentos)
+        reintento_por_cita = False
+        if verificacion.vaciada_por_cita and consumo.llamadas_llm < INTENTOS_LLM:
+            reintento_por_cita = True
+            log.info("todas las citas literales fallaron: se reintenta una vez con aviso")
+            otra = self._generar(f"{usuario}\n\n{NOTA_REINTENTO_CITA}", consumo, abstener=True)
+            if otra is not None:
+                salida, verificacion = otra, verificar_citas(otra, contexto.fragmentos)
 
         if verificacion.vacia:
             resultado = self._abstencion(inicio, similitud_max, consumo, barrera=2)
+            resultado.causa_barrera2 = _causa_barrera2(salida, verificacion)
         else:
             respuesta = RespuestaOut(
                 estado="respondida",
@@ -152,6 +177,9 @@ class Pipeline:
             resultado = ResultadoPipeline(respuesta, consumo)
         resultado.afirmaciones_descartadas = verificacion.afirmaciones_descartadas
         resultado.ids_descartados = verificacion.ids_descartados
+        resultado.ids_corregidos = verificacion.ids_corregidos
+        resultado.descartes = list(verificacion.descartes)
+        resultado.reintento_por_cita = reintento_por_cita
         resultado.reescritura = reescritura
         resultado.contexto = list(contexto.fragmentos)
         return resultado
@@ -186,9 +214,13 @@ class Pipeline:
             cfg.reescritura_reserva_original,
         )
 
-    def _generar(self, usuario: str) -> tuple[SalidaModelo, Consumo]:
-        consumo = Consumo()
-        for intento in range(1, INTENTOS_LLM + 1):
+    def _generar(
+        self, usuario: str, consumo: Consumo, abstener: bool = False
+    ) -> SalidaModelo | None:
+        """Llama al LLM hasta obtener una salida válida, sin pasar de `INTENTOS_LLM` llamadas en
+        total (cuenta las de `consumo`). Si se agotan: `LLMError`, o None con `abstener` (el
+        reintento por cita, que ya tiene una salida válida previa a la que volver)."""
+        while consumo.llamadas_llm < INTENTOS_LLM:
             r = self._llm.generar(SYSTEM_PROMPT, usuario, ESQUEMA_SALIDA)  # LLMError sube tal cual
             consumo.llamadas_llm += 1
             if r.tokens_entrada is not None:
@@ -199,12 +231,17 @@ class Pipeline:
                 self._llm.model, consumo.tokens_entrada, consumo.tokens_salida
             )
             try:
-                return parsear_salida(r.texto), consumo
+                return parsear_salida(r.texto)
             except SalidaInvalida as e:
                 # Se registra solo el motivo y la longitud: nunca el contenido de la salida.
                 log.warning(
-                    "salida inválida del modelo (intento %d): %s (len=%d)", intento, e, len(r.texto)
+                    "salida inválida del modelo (intento %d): %s (len=%d)",
+                    consumo.llamadas_llm,
+                    e,
+                    len(r.texto),
                 )
+        if abstener:
+            return None
         raise LLMError(f"El modelo no devolvió una salida válida tras {INTENTOS_LLM} intentos")
 
     def _meta(self, inicio: float, similitud_max: float) -> MetaOut:

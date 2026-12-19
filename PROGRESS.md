@@ -9,7 +9,10 @@
   - [x] 4c — Mejoras de búsqueda: A+B+C activadas por defecto, k_articulos=5; esenciales en contexto 0,483 → 0,655 (ver [ADR 004](docs/decisiones/004-mejoras-de-busqueda.md))
   - [x] 4c-E — Reescritura de consultas: descartada (global igual, hit/recall de coloquiales empeoran; ver ADR 004). Flag apagado
   - [x] 4d — Evaluación de respuestas: abstención 8/8, injustas 1/29, cita esencial 26/28, 0 fugas; fundamentación a mano 7 sí / 9 parcial / 4 no; juez Gemma no validado (ver ADR 005)
-  - [ ] 4e — Fidelidad del generador: «puede»→«debe», condiciones omitidas, alcance ampliado, conclusiones no respaldadas
+  - [ ] 4e — Fidelidad del generador: «puede»→«debe», condiciones omitidas, alcance ampliado, conclusiones no respaldadas (plan: [docs/plan-4e.md](docs/plan-4e.md))
+    - [x] 4e-1 — `cita_literal` obligatoria (6–40 palabras), verificación determinista por secuencia de palabras normalizadas (tildes estrictas), tramo devuelto desde la BD, corrección de id si la cita está en un único fragmento enviado, descarte con motivo y un reintento compartido con el de JSON inválido (máx. 2 llamadas); API con `cita_literal {texto, cita}`. Sin ejecución contra Cloudflare. Ojo: cita verificada ≠ afirmación fiel
+    - [ ] 4e-2 — Prompt con reglas de fidelidad y ejemplos fuera del golden
+    - [ ] 4e-3 — Métricas, `linea_base_4d.json`, `--comparar`, `afirmaciones_4e.md`, README
 - [x] Herramientas de Claude Code (rama `chore/herramientas-claude-code`): skill `cerrar-subfase`, reglas deny de `.claude/settings.json` (scripts con red, `RUN_INTEGRATION`, volcado del entorno, edición de `.env`), sección de seguridad en CLAUDE.md; `.env.example` editable
 - [x] Puesta al día de dependencias y CI (antes de 4e): fastapi 0.168.3, httpx 0.29.0, lxml 6.2.1; `httpx2` en dev para el `TestClient`; CI con `uv sync --locked` y `actions/checkout@v7`
 - [ ] Fase 5
