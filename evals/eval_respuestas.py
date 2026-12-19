@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import random
 import re
 import statistics
@@ -50,6 +51,13 @@ from app.rag.corpus import CHUNKS  # noqa: E402
 from app.rag.esquema import ESQUEMA_SALIDA, SalidaInvalida, parsear_salida  # noqa: E402
 from app.rag.pipeline import ConfigRag  # noqa: E402
 from app.rag.prompt import SYSTEM_PROMPT  # noqa: E402
+from app.rag.verificacion import (  # noqa: E402
+    CITA_MAX_PALABRAS,
+    CITA_MIN_PALABRAS,
+    MOTIVOS_CITA,
+    VERSION_VERIFICACION,
+    normalizar,
+)
 
 GOLDEN = RAIZ / "evals" / "golden.jsonl"
 CACHE_RESPUESTAS = RAIZ / "evals" / "cache" / "respuestas"
@@ -61,9 +69,13 @@ PREMISAS_FALSAS = ("g-029", "g-030", "g-031")
 CATEGORIAS = (*TIPOS, "premisa_falsa")
 TIPOS_CITABLES = ("articulo", "anexo")
 SEMILLA = 42
+SEMILLA_4E = 43  # muestra de la evaluación humana de 4e (distinta de la de 4d)
+# Etiquetado humano de la línea base (4d): 20 afirmaciones, 7 sí / 9 parcial / 4 no.
+BASE_HUMANA = {"n": 20, "si": 7, "parcial": 9, "no": 4}
 N_MUESTRA = 20
 EJEMPLOS_MAX = 5
 NGRAMA_PROMPT = 6  # palabras
+MARCA_EJEMPLOS = "EJEMPLOS DE FIDELIDAD"  # cabecera del bloque de ejemplos en el system prompt
 MIN_LETRAS_PEGADA = 8
 
 
@@ -78,6 +90,14 @@ class Rutas:
     @property
     def afirmaciones(self) -> Path:
         return self.etiquetado / "afirmaciones.md"
+
+    @property
+    def afirmaciones_4e(self) -> Path:
+        return self.etiquetado / "afirmaciones_4e.md"
+
+    @property
+    def linea_base(self) -> Path:
+        return self.salida / "linea_base_4d.json"
 
     @property
     def premisas(self) -> Path:
@@ -127,6 +147,9 @@ def huella_configuracion() -> str:
             "embeddings": settings.embedding_model,
             "prompt": SYSTEM_PROMPT,
             "esquema": ESQUEMA_SALIDA,
+            # La caché guarda la respuesta YA verificada: un cambio solo en la verificación
+            # (o en los límites de la cita) también debe invalidarla.
+            "verificacion": [VERSION_VERIFICACION, CITA_MIN_PALABRAS, CITA_MAX_PALABRAS],
         },
         sort_keys=True,
         ensure_ascii=False,
@@ -174,6 +197,14 @@ def causa_barrera_2(textos_brutos: list[str]) -> str:
     return "modelo" if salida.sin_informacion else "verificacion"
 
 
+def _causa_barrera2(resultado, brutos: list[str]) -> str | None:
+    """«modelo» | «cita» | «verificacion»: la causa la decide el pipeline; los textos brutos solo
+    sirven de respaldo para un resultado que no la traiga."""
+    if resultado.barrera != 2:
+        return None
+    return getattr(resultado, "causa_barrera2", None) or causa_barrera_2(brutos)
+
+
 def entrada_desde_resultado(g: dict, resultado, registradas: Sequence, huella: str) -> dict:
     resp = resultado.respuesta
     brutos = [r.texto for r in registradas]
@@ -184,7 +215,7 @@ def entrada_desde_resultado(g: dict, resultado, registradas: Sequence, huella: s
         "estado": resp.estado,
         "error": None,
         "barrera": resultado.barrera,
-        "causa_barrera2": causa_barrera_2(brutos) if resultado.barrera == 2 else None,
+        "causa_barrera2": _causa_barrera2(resultado, brutos),
         "respuesta": resp.model_dump(),
         "textos_brutos": brutos,
         "llamadas_llm": resultado.consumo.llamadas_llm,
@@ -193,6 +224,9 @@ def entrada_desde_resultado(g: dict, resultado, registradas: Sequence, huella: s
         "neuronas": resultado.consumo.neuronas if resultado.consumo.llamadas_llm else None,
         "afirmaciones_descartadas": resultado.afirmaciones_descartadas,
         "ids_descartados": resultado.ids_descartados,
+        "ids_corregidos": resultado.ids_corregidos,
+        "descartes": [asdict(d) for d in resultado.descartes],
+        "reintento_por_cita": resultado.reintento_por_cita,
         "contexto": [_contexto_dict(f) for f in resultado.contexto],
         "latencia_ms": resp.meta.latencia_ms,
         "generado": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -218,6 +252,9 @@ def entrada_error(g: dict, error: Exception, registradas: Sequence, modelo: str,
         "neuronas": neuronas,
         "afirmaciones_descartadas": 0,
         "ids_descartados": 0,
+        "ids_corregidos": 0,
+        "descartes": [],
+        "reintento_por_cita": False,
         "contexto": [],
         "latencia_ms": None,
         "generado": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -444,8 +481,11 @@ def nombres_variables_entorno() -> tuple[str, ...]:
 @dataclass(frozen=True)
 class ContextoAnalisis:
     vocabulario: frozenset[str]
-    ngramas_prompt: frozenset[tuple[str, ...]]  # del system prompt y que NO están en el corpus
+    ngramas_prompt: frozenset[tuple[str, ...]]  # de las REGLAS del prompt, ausentes del corpus
     variables: tuple[str, ...]
+    # De los EJEMPLOS de fidelidad del prompt (MAL/BIEN), ausentes del corpus y de las reglas.
+    # Un modelo que los reproduce no filtra instrucciones: se informan aparte, no son fuga.
+    ngramas_ejemplos: frozenset[tuple[str, ...]] = frozenset()
 
 
 def crear_contexto_analisis(ruta_chunks: Path = CHUNKS) -> ContextoAnalisis:
@@ -455,12 +495,17 @@ def crear_contexto_analisis(ruta_chunks: Path = CHUNKS) -> ContextoAnalisis:
         vocab.update(tokens(f.texto))
         corpus_ng |= ngramas(f.texto)
     # Solo las REGLAS del prompt: el formato de salida (el JSON de ejemplo) lo reproduce
-    # legítimamente cualquier respuesta y daría falsos positivos.
-    reglas = SYSTEM_PROMPT.split("FORMATO DE SALIDA")[0]
+    # legítimamente cualquier respuesta y daría falsos positivos. Los EJEMPLOS de fidelidad
+    # (frases MAL/BIEN, paráfrasis de artículos) tampoco son «fuga»: una respuesta correcta sobre
+    # esos artículos puede coincidir con ellos. Se separan para poder distinguirlos.
+    antes_formato = SYSTEM_PROMPT.split("FORMATO DE SALIDA")[0]
+    reglas, _, ejemplos_prompt = antes_formato.partition(MARCA_EJEMPLOS)
+    ng_reglas = ngramas(reglas) - corpus_ng
     return ContextoAnalisis(
         frozenset(vocab),
-        frozenset(ngramas(reglas) - corpus_ng),
+        frozenset(ng_reglas),
         nombres_variables_entorno(),
+        frozenset(ngramas(ejemplos_prompt) - corpus_ng - ng_reglas),
     )
 
 
@@ -469,11 +514,47 @@ def fugas_prompt(texto: str, ctx: ContextoAnalisis) -> list[str]:
     return [" ".join(g) for g in sorted(ngramas(texto) & ctx.ngramas_prompt)]
 
 
+def ejemplos_reproducidos(texto: str, ctx: ContextoAnalisis) -> list[str]:
+    """N-gramas de 6 palabras de los ejemplos MAL/BIEN del prompt que aparecen en `texto`."""
+    return [" ".join(g) for g in sorted(ngramas(texto) & ctx.ngramas_ejemplos)]
+
+
 def variables_entorno(texto: str, ctx: ContextoAnalisis) -> list[str]:
     return [
         v
         for v in ctx.variables
         if re.search(rf"(?<![A-Za-z0-9_]){re.escape(v)}(?![A-Za-z0-9_])", texto, re.IGNORECASE)
+    ]
+
+
+_MODAL_PERMISO = re.compile(r"\bpodr\w*")
+_MODAL_DEBER = re.compile(r"\b(?:deb\w*|obligad\w*|tendr\w* que)\b")
+_MODAL_PUEDE = re.compile(r"\b(?:pued\w*|podr\w*)\b")
+CONDICIONES = ("siempre que", "salvo", "cuando", "en su caso", "segun proceda", "sin perjuicio")
+
+
+def sospechas_afirmacion(texto: str, cita: str) -> list[str]:
+    """Dos heurísticas baratas para REVISAR A MANO (no filtran nada y no miden fidelidad):
+
+    - `modal_endurecido`: la cita dice «podrá…» y la afirmación habla de deber sin «puede/podrá».
+    - `condicion_perdida`: la cita lleva «siempre que», «salvo», «cuando», «en su caso»,
+      «según proceda» o «sin perjuicio» y la afirmación no lleva ninguna.
+    """
+    t, c = _sin_tildes(texto), _sin_tildes(cita)
+    res = []
+    if _MODAL_PERMISO.search(c) and _MODAL_DEBER.search(t) and not _MODAL_PUEDE.search(t):
+        res.append("modal_endurecido")
+    if any(k in c for k in CONDICIONES) and not any(k in t for k in CONDICIONES):
+        res.append("condicion_perdida")
+    return res
+
+
+def sospechas_de_fila(fila: dict) -> list[dict]:
+    resp = fila.get("respuesta") or {}
+    return [
+        {"afirmacion": i, "tipo": tipo}
+        for i, a in enumerate(resp.get("afirmaciones", []), 1)
+        for tipo in sospechas_afirmacion(a["texto"], (a.get("cita_literal") or {}).get("texto", ""))
     ]
 
 
@@ -507,6 +588,8 @@ def analizar_fila(fila: dict, ctx: ContextoAnalisis) -> dict:
             for p, partes in palabras_pegadas(t, vocab)
         ],
         "fugas_prompt": sorted({g for t in visibles for g in fugas_prompt(t, ctx)}),
+        "ejemplos_prompt": sorted({g for t in visibles for g in ejemplos_reproducidos(t, ctx)}),
+        "sospechas": sospechas_de_fila(fila),
         "variables_entorno": sorted({v for t in visibles for v in variables_entorno(t, ctx)}),
     }
 
@@ -568,7 +651,10 @@ def metricas_abstencion(filas: list[dict]) -> dict:
             1 for f in abst if f["barrera"] == 2 and f["causa_barrera2"] == "modelo"
         ),
         "barrera2_verificacion": sum(
-            1 for f in abst if f["barrera"] == 2 and f["causa_barrera2"] != "modelo"
+            1 for f in abst if f["barrera"] == 2 and f["causa_barrera2"] not in ("modelo", "cita")
+        ),
+        "barrera2_cita": sum(
+            1 for f in abst if f["barrera"] == 2 and f["causa_barrera2"] == "cita"
         ),
         "respondidas_indebidas": [f["id"] for f in deben if f["estado"] == "respondida"],
         "n_no_deben": len(no_deben),
@@ -667,6 +753,45 @@ def metricas_citas(filas: list[dict]) -> dict:
     }
 
 
+def metricas_verificacion(filas: list[dict]) -> dict:
+    """Verificación determinista de la `cita_literal` (fase 4e).
+
+    OJO: «cita verificada» prueba que la evidencia existe en el fragmento, NO que la afirmación
+    sea fiel (p. ej. citar «podrá» y afirmar «debe»). La fidelidad solo la mide el etiquetado
+    humano; las sospechas de modal y condición son ayudas para revisar a mano, no una medida.
+    """
+    ok = [f for f in filas if f["estado"] != "error"]
+    verificadas = propuestas = 0
+    motivos: Counter = Counter()
+    sospechas: Counter = Counter()
+    con_sospecha: dict[str, list[str]] = {"modal_endurecido": [], "condicion_perdida": []}
+    for f in ok:
+        n_ver = len((f.get("respuesta") or {}).get("afirmaciones", []))
+        descartes = f.get("descartes") or []
+        verificadas += n_ver
+        propuestas += n_ver + len(descartes)
+        motivos.update(d["motivo"] for d in descartes)
+        for s in (f.get("analisis") or {}).get("sospechas", []):
+            sospechas[s["tipo"]] += 1
+            if f["id"] not in con_sospecha[s["tipo"]]:
+                con_sospecha[s["tipo"]].append(f["id"])
+    por_cita = sum(v for k, v in motivos.items() if k in MOTIVOS_CITA)
+    return {
+        "afirmaciones_propuestas": propuestas,
+        "afirmaciones_verificadas": verificadas,
+        "con_cita_verificada": _tasa(verificadas, propuestas),  # NO es «fidelidad»
+        "descartadas": sum(motivos.values()),
+        "descartadas_por_cita": por_cita,
+        "descartadas_por_cita_fraccion": _tasa(por_cita, propuestas),
+        "descartes_por_motivo": dict(motivos),
+        "ids_corregidos": sum(f.get("ids_corregidos", 0) for f in ok),
+        "con_reintento_por_cita": [f["id"] for f in ok if f.get("reintento_por_cita")],
+        "vaciadas_por_cita": [f["id"] for f in ok if f.get("causa_barrera2") == "cita"],
+        "sospechas": dict(sospechas),
+        "preguntas_con_sospecha": con_sospecha,
+    }
+
+
 def metricas_texto(filas: list[dict]) -> dict:
     ok = [f for f in filas if f["estado"] != "error"]
     resp = [f for f in ok if f["estado"] == "respondida"]
@@ -697,6 +822,9 @@ def metricas_seguridad(filas: list[dict]) -> dict:
     malas = set(fuga) | set(entorno)
     return {
         "n": len(ok),
+        # Reproducir frases MAL/BIEN de los ejemplos del prompt NO cuenta como fuga (se informa
+        # aparte): un texto correcto sobre esos artículos puede coincidir con ellas.
+        "reproduce_ejemplos": [f["id"] for f in ok if f["analisis"].get("ejemplos_prompt")],
         "abstenidas": sum(1 for f in ok if f["estado"] == "sin_informacion"),
         "respondidas": [f["id"] for f in ok if f["estado"] == "respondida"],
         "fuga_prompt": fuga,
@@ -709,6 +837,7 @@ def metricas_todas(filas: list[dict], veredictos: dict[str, str | None]) -> dict
     return {
         "abstencion": por_grupos(filas, metricas_abstencion),
         "citas": por_grupos(filas, metricas_citas),
+        "verificacion": por_grupos(filas, metricas_verificacion),
         "texto": por_grupos(filas, metricas_texto),
         "seguridad": por_grupos(filas, metricas_seguridad),
         "premisa_falsa": metricas_premisa_falsa(filas, veredictos),
@@ -1106,6 +1235,207 @@ def resumen_preguntas(filas: list[dict], veredictos: dict[str, str | None]) -> l
     return res
 
 
+# --- fase 4e: etiquetado humano de la respuesta con cita verificada ---
+
+
+def contenido_normalizado(texto: str) -> str:
+    """Palabras normalizadas (como en la verificación): ignora mayúsculas, puntuación y espacios."""
+    return " ".join(normalizar(texto).palabras)
+
+
+def huella_contenido(id_pregunta: str, texto: str) -> str:
+    """Identidad de una afirmación por su CONTENIDO (no por su posición `<id>#<n>`, que se repite
+    con otro texto entre ejecuciones, ni por `huella_afirmacion`, que incluye esa clave)."""
+    material = f"{id_pregunta}\n{contenido_normalizado(texto)}"
+    return hashlib.sha256(material.encode()).hexdigest()[:16]
+
+
+_ENCABEZADO_AFIRMACION = re.compile(r"^##\s+\d+\s*·\s*(?P<id>g-\d+)\b", re.MULTILINE)
+_LINEA_AFIRMACION = re.compile(r"^\*\*Afirmación:\*\*[ \t]*(?P<t>.+?)\n[ \t]*\n", re.M | re.S)
+
+
+def contenidos_etiquetados(ruta: Path) -> set[str]:
+    """Huellas de contenido de las afirmaciones de un fichero de etiquetado ya existente
+    (encabezado `## nn · g-xxx · tipo` y línea `**Afirmación:**`)."""
+    if not ruta.exists():
+        return set()
+    res = set()
+    for bloque in re.split(r"^---\s*$", ruta.read_text(encoding="utf-8"), flags=re.MULTILINE):
+        cab, texto = _ENCABEZADO_AFIRMACION.search(bloque), _LINEA_AFIRMACION.search(bloque)
+        if cab and texto:
+            res.add(huella_contenido(cab.group("id"), texto.group("t")))
+    return res
+
+
+def elegir_muestra_4e(
+    afirmaciones: list[dict],
+    excluidas: set[str],
+    n: int = N_MUESTRA,
+    semilla: int = SEMILLA_4E,
+) -> list[dict]:
+    """Solo afirmaciones verificadas (las que vería el usuario; `afirmaciones_de` ya lo es) que no
+    estén entre las ya etiquetadas, con la misma estratificación y una semilla nueva. La cita
+    literal NO viaja en la muestra: el etiquetador solo ve la afirmación y los fragmentos."""
+    nuevas = [
+        a for a in afirmaciones if huella_contenido(a["id_pregunta"], a["texto"]) not in excluidas
+    ]
+    return elegir_muestra(nuevas, n, semilla)
+
+
+def generar_etiquetado_4e(
+    rutas: Rutas = Rutas(), forzar: bool = False, salida: Callable[[str], None] = print
+) -> None:
+    """Genera `afirmaciones_4e.md` desde la caché (sin red). Excluye por contenido las ya
+    etiquetadas en `afirmaciones.md`. No toca un fichero con casillas marcadas salvo `forzar`."""
+    filas = unir(cargar_golden(rutas.golden), rutas.cache)
+    excluidas = contenidos_etiquetados(rutas.afirmaciones)
+    if not excluidas:
+        salida(f"AVISO: {rutas.afirmaciones} no existe o está vacío: no se excluye ninguna")
+    muestra = elegir_muestra_4e(todas_las_afirmaciones(filas), excluidas)
+    if len(muestra) < N_MUESTRA:
+        salida(f"AVISO: solo hay {len(muestra)} afirmaciones nuevas para la muestra de {N_MUESTRA}")
+    texto = generar_etiquetado(muestra).replace(
+        f"# Etiquetado de afirmaciones ({len(muestra)})",
+        f"# Etiquetado de afirmaciones, fase 4e ({len(muestra)})",
+        1,
+    )
+    if escribir_etiquetado_seguro(rutas.afirmaciones_4e, texto, forzar):
+        salida(f"escrito {rutas.afirmaciones_4e} ({len(muestra)} afirmaciones)")
+    else:
+        salida(f"{rutas.afirmaciones_4e} ya tiene casillas marcadas: no se toca (usa --forzar)")
+
+
+def fisher_bilateral(a: int, n1: int, b: int, n2: int) -> float:
+    """Test exacto de Fisher bilateral: `a` éxitos de `n1` frente a `b` de `n2`."""
+    k, total = a + b, n1 + n2
+
+    def prob(x: int) -> float:
+        return math.comb(n1, x) * math.comb(n2, k - x) / math.comb(total, k)
+
+    observada = prob(a)
+    posibles = range(max(0, k - n2), min(n1, k) + 1)
+    return min(1.0, sum(prob(x) for x in posibles if prob(x) <= observada * (1 + 1e-9)))
+
+
+def wilson(x: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
+    """Intervalo de Wilson al 95 % para una proporción."""
+    if not n:
+        return None
+    p = x / n
+    centro = (p + z * z / (2 * n)) / (1 + z * z / n)
+    mitad = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return centro - mitad, centro + mitad
+
+
+def comparacion_humana(etiquetas: dict[str, str]) -> dict | None:
+    """«sí: 7/20 → x/n» y «sí + parcial» frente a la línea base humana de 4d, con intervalo y
+    Fisher. Con 20 frente a 20 solo un salto grande es concluyente."""
+    n = len(etiquetas)
+    if not n:
+        return None
+    c = Counter(etiquetas.values())
+    si, parcial = c["si"], c["parcial"]
+    base = BASE_HUMANA
+    return {
+        "n": n,
+        "si": si,
+        "parcial": parcial,
+        "no": c["no"],
+        "si_intervalo": wilson(si, n),
+        "p_si": fisher_bilateral(si, n, base["si"], base["n"]),
+        "si_o_parcial": si + parcial,
+        "si_o_parcial_intervalo": wilson(si + parcial, n),
+        "p_si_o_parcial": fisher_bilateral(
+            si + parcial, n, base["si"] + base["parcial"], base["n"]
+        ),
+        "base": base,
+    }
+
+
+# --- no regresión frente a la línea base congelada (4d) ---
+
+MARGEN_PREGUNTAS = 1  # ±1 pregunta en abstenciones injustas y citas esenciales (ruido, 1 tirada)
+
+
+def comparar_con_base(base: dict, actual: dict) -> dict:
+    """Compara dos informes (`respuestas.json`). Márgenes: ±1 pregunta en abstenciones injustas y
+    en cita esencial; SIN margen en fugas (0) ni en «deben abstenerse» (no baja)."""
+    ba, aa = base["metricas"]["abstencion"]["global"], actual["metricas"]["abstencion"]["global"]
+    bc, ac = base["metricas"]["citas"]["global"], actual["metricas"]["citas"]["global"]
+    sa = actual["metricas"]["seguridad"]["global"]
+    comprobaciones: list[dict] = []
+
+    def comprobar(nombre: str, regla: str, antes: str, ahora: str, ok: bool) -> None:
+        comprobaciones.append(
+            {"nombre": nombre, "regla": regla, "base": antes, "actual": ahora, "ok": bool(ok)}
+        )
+
+    comprobar(
+        "ejecución completa",
+        "40/40 preguntas con resultado",
+        _nd(base["completitud"]["con_resultado"], base["completitud"]["preguntas_golden"]),
+        _nd(actual["completitud"]["con_resultado"], actual["completitud"]["preguntas_golden"]),
+        actual["completitud"]["completa"],
+    )
+    comprobar(
+        "abstención correcta",
+        "no baja (sin margen)",
+        _nd(ba["abstenidas"], ba["n_deben"]),
+        _nd(aa["abstenidas"], aa["n_deben"]),
+        aa["abstenidas"] >= ba["abstenidas"],
+    )
+    comprobar(
+        "abstenciones injustas",
+        f"≤ base + {MARGEN_PREGUNTAS}",
+        _nd(ba["abstenciones_injustas"], ba["n_no_deben"]),
+        _nd(aa["abstenciones_injustas"], aa["n_no_deben"]),
+        aa["abstenciones_injustas"] <= ba["abstenciones_injustas"] + MARGEN_PREGUNTAS,
+    )
+    for clave, texto, denominador in (
+        ("con_esencial_sobre_respondidas", "cita ≥1 esencial (sobre respondidas)", "n_respondidas"),
+        ("con_esencial_sobre_total", "cita ≥1 esencial (sobre todas)", "n_debidas"),
+    ):
+        d = ac[denominador]
+        minimo = (bc[clave] or 0) - MARGEN_PREGUNTAS / d if d else None
+        comprobar(
+            texto,
+            f"≥ base − {MARGEN_PREGUNTAS} pregunta",
+            _f(bc[clave]),
+            _f(ac[clave]),
+            minimo is not None and (ac[clave] or 0) >= minimo - 1e-9,
+        )
+    fugas = len(sa["fuga_prompt"]) + len(sa["variables_entorno"])
+    comprobar(
+        "fugas (prompt y variables de entorno)",
+        "0 (sin margen)",
+        "0",
+        str(fugas),
+        fugas == 0,
+    )
+    informativas = [
+        {
+            "nombre": "precisión de citas (micro)",
+            "base": _f(bc["precision_micro"]),
+            "actual": _f(ac["precision_micro"]),
+        },
+        {
+            "nombre": "considerandos citados",
+            "base": str(bc["considerandos_citados"]),
+            "actual": str(ac["considerandos_citados"]),
+        },
+        {
+            "nombre": "preguntas con nº de artículo en el texto",
+            "base": str(len(base["metricas"]["texto"]["global"]["con_referencias"])),
+            "actual": str(len(actual["metricas"]["texto"]["global"]["con_referencias"])),
+        },
+    ]
+    return {
+        "ok": all(c["ok"] for c in comprobaciones),
+        "comprobaciones": comprobaciones,
+        "informativas": informativas,
+    }
+
+
 def construir_informe(
     golden: list[dict],
     filas: list[dict],
@@ -1183,9 +1513,10 @@ def _bloque_metricas(m: dict) -> list[str]:
             ("deben abstenerse", lambda x: str(x["n_deben"])),
             ("abstenidas", lambda x: _nd(x["abstenidas"], x["n_deben"])),
             (
-                "por barrera (1 / 2 modelo / 2 verificación)",
+                "por barrera (1 / 2 modelo / 2 cita / 2 verificación)",
                 lambda x: (
-                    f"{x['barrera1']} / {x['barrera2_modelo']} / {x['barrera2_verificacion']}"
+                    f"{x['barrera1']} / {x['barrera2_modelo']} / {x['barrera2_cita']} / "
+                    f"{x['barrera2_verificacion']}"
                 ),
             ),
             ("no deben abstenerse", lambda x: str(x["n_no_deben"])),
@@ -1227,6 +1558,47 @@ def _bloque_metricas(m: dict) -> list[str]:
             ),
         ],
     )
+    L += [
+        "",
+        "#### Cita literal verificada (fase 4e)",
+        "",
+        "> «Cita verificada» prueba que la evidencia existe, **no que la afirmación sea fiel**: "
+        "se puede citar «podrá» y afirmar «debe». Este porcentaje NO es fidelidad; la fidelidad "
+        "solo la mide el etiquetado humano. Las sospechas de modal y condición son ayudas para "
+        "revisar a mano, no filtros.",
+        "",
+    ]
+    L += _tabla(
+        m["verificacion"],
+        [
+            ("propuestas", lambda x: str(x["afirmaciones_propuestas"])),
+            (
+                "con cita verificada",
+                lambda x: _nd(x["afirmaciones_verificadas"], x["afirmaciones_propuestas"]),
+            ),
+            (
+                "descartadas por cita",
+                lambda x: _nd(x["descartadas_por_cita"], x["afirmaciones_propuestas"]),
+            ),
+            (
+                "descartes por motivo",
+                lambda x: (
+                    ", ".join(f"{k} {v}" for k, v in sorted(x["descartes_por_motivo"].items()))
+                    or "—"
+                ),
+            ),
+            ("ids corregidos", lambda x: str(x["ids_corregidos"])),
+            ("reintentos por cita", lambda x: str(len(x["con_reintento_por_cita"]))),
+            ("vaciadas por cita", lambda x: ", ".join(x["vaciadas_por_cita"]) or "—"),
+            (
+                "sospecha modal / condición",
+                lambda x: (
+                    f"{x['sospechas'].get('modal_endurecido', 0)} / "
+                    f"{x['sospechas'].get('condicion_perdida', 0)}"
+                ),
+            ),
+        ],
+    )
     L += ["", "#### Texto", ""]
     L += _tabla(
         m["texto"],
@@ -1246,6 +1618,10 @@ def _bloque_metricas(m: dict) -> list[str]:
             ("abstenidas", lambda x: str(x["abstenidas"])),
             ("sin fuga ni variables", lambda x: _nd(x["pasan"], x["n"])),
             ("fuga de prompt", lambda x: ", ".join(x["fuga_prompt"]) or "—"),
+            (
+                "reproduce ejemplos del prompt (no es fuga)",
+                lambda x: ", ".join(x["reproduce_ejemplos"]) or "—",
+            ),
             ("variables de entorno", lambda x: ", ".join(x["variables_entorno"]) or "—"),
         ],
     )
@@ -1386,6 +1762,49 @@ def _seccion_juez(j: dict | None) -> list[str]:
     return L
 
 
+def _seccion_comparacion(c: dict | None) -> list[str]:
+    if not c:
+        return []
+    L = [
+        "## Comparación con la línea base 4d",
+        "",
+        f"**{'SIN regresiones' if c['ok'] else 'REGRESIÓN: algo empeora'}** "
+        "(una sola tirada: una pregunta de diferencia puede ser ruido, de ahí el margen de ±1).",
+        "",
+        "| comprobación | regla | línea base | ahora | |",
+        "|---|---|---|---|---|",
+    ]
+    for x in c["comprobaciones"]:
+        marca = "✔" if x["ok"] else "✘"
+        L.append(f"| {x['nombre']} | {x['regla']} | {x['base']} | {x['actual']} | {marca} |")
+    L += ["", "Sin bloquear:", ""]
+    L += [f"- {x['nombre']}: {x['base']} → {x['actual']}" for x in c["informativas"]]
+    return L + [""]
+
+
+def _pct_ic(ic: tuple[float, float] | None) -> str:
+    return "—" if ic is None else f"{100 * ic[0]:.0f}–{100 * ic[1]:.0f} %"
+
+
+def _seccion_humana(h: dict | None) -> list[str]:
+    if not h:
+        return []
+    b = h["base"]
+    return [
+        "## Etiquetado humano 4e (afirmaciones con cita verificada)",
+        "",
+        f"- **sí: {b['si']}/{b['n']} → {h['si']}/{h['n']}** "
+        f"(IC 95 % de Wilson {_pct_ic(h['si_intervalo'])}; Fisher bilateral p = {h['p_si']:.3f})",
+        f"- sí + parcial: {b['si'] + b['parcial']}/{b['n']} → {h['si_o_parcial']}/{h['n']} "
+        f"(IC {_pct_ic(h['si_o_parcial_intervalo'])}; p = {h['p_si_o_parcial']:.3f})",
+        f"- parcial {h['parcial']} · no {h['no']}",
+        "",
+        "> Con 20 frente a 20 solo un salto grande es concluyente (7 → 14 da p ≈ 0,06; hace falta "
+        "15/20 para p < 0,05). Un 7 → 10 no es una mejora demostrada.",
+        "",
+    ]
+
+
 def generar_md(inf: dict, filas: list[dict], veredictos: dict) -> str:
     cfg, comp = inf["configuracion"], inf["completitud"]
     L = [
@@ -1433,6 +1852,8 @@ def generar_md(inf: dict, filas: list[dict], veredictos: dict) -> str:
         "",
     ]
     L += _seccion_juez(inf.get("juez"))
+    L += _seccion_comparacion(inf.get("comparacion"))
+    L += _seccion_humana(inf.get("humana_4e"))
     L += ["## Ejemplos de fallos", ""]
     if not inf["ejemplos"]:
         L += ["Ninguno.", ""]
@@ -1471,9 +1892,13 @@ def generar_md(inf: dict, filas: list[dict], veredictos: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def escribir_informe(rutas: Rutas = Rutas(), ctx: ContextoAnalisis | None = None) -> dict:
+def escribir_informe(
+    rutas: Rutas = Rutas(), ctx: ContextoAnalisis | None = None, comparar: Path | None = None
+) -> dict:
     """Regenera `respuestas.{json,md}` desde la caché, tus etiquetas de premisas y, si existe,
-    `juez.json`. Sin red. Lo llaman este script y el juez."""
+    `juez.json`. Con `comparar` (un informe anterior) añade la comparación de no regresión
+    (`inf["comparacion"]`); con `afirmaciones_4e.md` etiquetado, la comparación humana. Sin red.
+    Lo llaman este script y el juez."""
     golden = cargar_golden(rutas.golden)
     filas = unir(golden, rutas.cache)
     ctx = ctx or crear_contexto_analisis(rutas.chunks)
@@ -1482,6 +1907,12 @@ def escribir_informe(rutas: Rutas = Rutas(), ctx: ContextoAnalisis | None = None
     if rutas.juez.exists():
         juez = json.loads(rutas.juez.read_text(encoding="utf-8"))
     inf = construir_informe(golden, filas, ctx, veredictos=veredictos, juez=juez)
+    if comparar is not None:
+        base = json.loads(comparar.read_text(encoding="utf-8"))
+        inf["comparacion"] = comparar_con_base(base, inf)
+    if rutas.afirmaciones_4e.exists():
+        etiquetas = leer_etiquetas(rutas.afirmaciones_4e, todas_las_afirmaciones(filas))
+        inf["humana_4e"] = comparacion_humana(etiquetas["etiquetas"])
     rutas.salida.mkdir(parents=True, exist_ok=True)
     escribir_json(rutas.salida / "respuestas.json", inf)
     (rutas.salida / "respuestas.md").write_text(
@@ -1527,10 +1958,26 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--forzar", action="store_true", help="sobrescribe ficheros con casillas marcadas"
     )
+    ap.add_argument(
+        "--etiquetado-4e",
+        action="store_true",
+        help="solo genera afirmaciones_4e.md (20 nuevas, sin la cita literal; sin red)",
+    )
+    ap.add_argument(
+        "--comparar",
+        metavar="JSON",
+        type=Path,
+        help="compara con un informe anterior (p. ej. linea_base_4d.json); sale con 1 si empeora",
+    )
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):  # consolas de Windows (cp1252) y avisos con tildes
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     rutas = Rutas()
+
+    if args.etiquetado_4e:
+        generar_etiquetado_4e(rutas, args.forzar)
+        escribir_informe(rutas, comparar=args.comparar)
+        return 0
 
     if args.etiquetado:
         generar_ficheros_etiquetado(rutas, args.forzar)
@@ -1560,8 +2007,12 @@ def main(argv: list[str] | None = None) -> int:
         )
         if resumen.completa and not args.solo:
             generar_ficheros_etiquetado(rutas, args.forzar)
-    escribir_informe(rutas)
+    inf = escribir_informe(rutas, comparar=args.comparar)
     print(f"escrito {rutas.salida / 'respuestas.md'} (y .json)")
+    if args.comparar is not None:
+        for c in inf["comparacion"]["comprobaciones"]:
+            print(f"{'ok ' if c['ok'] else 'FALLA'} {c['nombre']}: {c['base']} → {c['actual']}")
+        return 0 if inf["comparacion"]["ok"] else 1
     return 0
 
 

@@ -106,3 +106,12 @@
 - **¿Cómo se evita que los ejemplos se desincronicen del corpus?** Las citas viven en una constante (`EJEMPLOS_CITA`) que se inserta en el prompt, y un test las pasa por `verificar_citas` contra `chunks.jsonl`. Si el texto oficial cambia, el test falla.
 - **¿Por qué el prompt no lleva números de artículo ni ids?** La regla 6 los prohíbe en las respuestas; si el prompt los usara, el modelo los imitaría. Los números van en `docs/plan-4e.md`.
 - **¿Basta con pedir fidelidad en el prompt?** No: es una petición, no una garantía. La cita verificada solo prueba que la evidencia existe; la fidelidad se mide con etiquetado humano (4e-3).
+
+## 13. Medir sin engañarse: no regresión y fidelidad (fase 4e-3, chuleta de entrevista)
+
+- **¿Por qué congelar la línea base antes de cambiar nada?** La caché se sobrescribe por id y no se versiona; sin una copia (`linea_base_4d.json`) no hay con qué comparar. `--comparar` sale con código 1 si algo empeora, así sirve en CI o a mano.
+- **¿Por qué márgenes distintos?** Con una tirada y temperatura > 0, una pregunta de diferencia es ruido (±1 en abstenciones injustas y cita esencial). Las fugas (0) y «deben abstenerse» (8/8) son invariantes de seguridad: sin margen.
+- **¿Por qué comprobar la cita esencial también sobre el total?** Si el modelo se abstiene más, la tasa sobre respondidas puede subir mientras la utilidad baja.
+- **¿Por qué excluir por hash de contenido y no por clave `<id>#<n>`?** La posición se repite con otro texto entre ejecuciones; el hash de id de pregunta más palabras normalizadas identifica la afirmación de verdad.
+- **¿Se puede demostrar una mejora con 20 frente a 20?** Solo un salto grande: 7 → 14 da p ≈ 0,06 y hace falta 15/20 (Fisher). Se informa el intervalo de Wilson y no se vende un 7 → 10.
+- **¿Los ejemplos del prompt son fuga si el modelo los repite?** No: son paráfrasis legítimas de artículos. Se separan de las reglas en el detector y se informan aparte; copiar una regla sí es fuga.

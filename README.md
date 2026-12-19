@@ -98,7 +98,8 @@ Golden de 40 preguntas, una sola tirada (temperatura > 0). Detalle y limitacione
 - **Funciona:** la búsqueda mejoró (esenciales en contexto 0,48 → 0,66); abstención correcta 8/8, abstenciones injustas 1/29, cita al menos un artículo esencial en 26/28 y 0 fugas del prompt.
 - **No funciona del todo:** medido a mano en 20 afirmaciones, solo 7 están plenamente respaldadas por el texto citado (9 parciales, 4 no): el modelo convierte «puede» en «debe», omite condiciones o amplía el alcance. Que la cita exista no garantiza que respalde la frase.
 - **Sin validar:** el juez LLM (Gemma 4 26B) casi nunca dice «no» (kappa ≈ 0), así que no se usa como métrica.
-- **Pendiente:** mejorar la fidelidad del generador y añadir el AI Omnibus (Reglamento 2026/1744) al corpus antes de desplegar.
+- **Fase 4e (fidelidad del generador):** cada afirmación lleva una `cita_literal` (de 6 a 40 palabras) que se comprueba, sin LLM, contra el texto de un fragmento citable; si no aparece tal cual, la afirmación se descarta. **Una cita verificada prueba que la evidencia existe, no que la afirmación sea fiel**: se puede citar «podrán» y afirmar «deben». Por eso el porcentaje de citas verificadas nunca se presenta como «fidelidad»: la fidelidad solo la mide el etiquetado humano (`evals/etiquetado/afirmaciones_4e.md`, comparado con el 7/20 de la línea base), y las alertas de modal endurecido y condición perdida son ayudas para revisar a mano. La no regresión se comprueba con `eval_respuestas.py --comparar evals/resultados/linea_base_4d.json`.
+- **Pendiente:** ejecutar la evaluación de 4e (la ejecuta el usuario: consume neuronas de Cloudflare), medir la fidelidad a mano y añadir el AI Omnibus (Reglamento 2026/1744) al corpus antes de desplegar.
 
 ## Estado
 Fase 2 (ingesta, embeddings y Neon) completada; fase 3 (generación con citas y `POST /preguntar`) implementada, pendiente de la primera ejecución real. Ver [PROGRESS.md](PROGRESS.md).
