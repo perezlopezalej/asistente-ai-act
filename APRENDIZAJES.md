@@ -78,3 +78,10 @@
 - **Los modelos de una API gestionada se retiran.** Una sola variable de configuración para el modelo, fallar rápido con un 410 claro y revisar el changelog del proveedor antes de tocar nada.
 - **Un juez LLM sin calibrar puede dar una tasa alta y falsa.** Aquí dijo «sí» a casi todo: acuerdo 7/19 y kappa ≈ 0 aunque la exactitud no sea 0, porque kappa descuenta el acuerdo por azar. Calibra con etiquetas humanas antes de fiarte.
 - **Etiquetar a mano enseña más del sistema que cualquier métrica.** 20 afirmaciones revelaron los tipos de error («puede»→«debe», condiciones omitidas…) que ningún número agregado mostraba.
+
+## 9. Herramientas de Claude Code (chuleta de entrevista)
+
+- **Un patrón deny demasiado amplio bloquea lo legítimo.** `Read(./backend/.env.*)` también impedía `.env.example`; se sustituyó por variantes concretas (`.env.local`, `.env.production`...). Enumera lo que quieres bloquear en vez de usar comodines.
+- **Bloquea por nombre de script, no por intención.** Una regla `*buscar.py*` bloquea también `--help`: es coherente (el agente no ejecuta esos scripts) y las ejecuciones con red las lanza el usuario.
+- **Separa lo que llama a servicios externos de lo que es local.** `ingest.py` y `extraer_remisiones.py` solo usan el parser y el corpus, así que no hace falta bloquearlos.
+- **Una skill de cierre fija el proceso:** verificar (tests, lint, auditoría), revisar el diff, documentar y *proponer* git sin ejecutarlo; las acciones difíciles de revertir las confirma el usuario.
