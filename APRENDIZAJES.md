@@ -69,3 +69,12 @@
 - **Una métrica agregada puede esconder empeoramientos.** La reescritura de consultas (E) dejó la métrica principal igual (0,655 = 0,655) y los coloquiales en 0,40 = 0,40, pero el hit de los coloquiales bajó de 0,90 a 0,80 y el recall de 0,468 a 0,403. Además de la métrica principal, mirar métricas secundarias (hit, recall, MRR) y el detalle por pregunta (qué entra y qué sale de cada contexto), sobre todo en los grupos pequeños.
 - **La fusión por similitud máxima es sensible a similitudes infladas.** Las reformulaciones del LLM traían coletillas genéricas («según el Reglamento (UE) 2024/1689») que subían la similitud de artículos genéricos; con máximo por fragmento y k fijo, estos desplazaron a los específicos. Al fusionar varias búsquedas, la similitud de consultas distintas no es comparable: probar fusión por posición (RRF) o reservar puestos a la consulta original. Y, ante un resultado negativo, validar el remedio con preguntas nuevas, no reajustarlo contra el golden.
 
+
+## 8. Evaluación y mantenimiento (fase 4, chuleta de entrevista)
+
+- **Un test que depende del entorno de la máquina no es fiable.** `Settings(_env_file=None)` sigue leyendo variables de entorno del sistema; fija cada configuración explícitamente en el test.
+- **Proteger el `.env` no basta** si los secretos están cargados como variables de entorno en la terminal del agente: siguen siendo legibles.
+- **Confirma la causa antes de arreglar.** El 410 de «modelo retirado» no era lo que sospechábamos; se comprobó primero y luego se tocó el código.
+- **Los modelos de una API gestionada se retiran.** Una sola variable de configuración para el modelo, fallar rápido con un 410 claro y revisar el changelog del proveedor antes de tocar nada.
+- **Un juez LLM sin calibrar puede dar una tasa alta y falsa.** Aquí dijo «sí» a casi todo: acuerdo 7/19 y kappa ≈ 0 aunque la exactitud no sea 0, porque kappa descuenta el acuerdo por azar. Calibra con etiquetas humanas antes de fiarte.
+- **Etiquetar a mano enseña más del sistema que cualquier métrica.** 20 afirmaciones revelaron los tipos de error («puede»→«debe», condiciones omitidas…) que ningún número agregado mostraba.

@@ -93,6 +93,12 @@ ESQUEMA_REESCRITURA: dict[str, Any] = {
 # Sube al cambiar cómo se limpian las reformulaciones: invalida la caché del eval.
 VERSION_LIMPIEZA = 2
 NO_THINK = "/no_think"  # interruptor de Qwen3 para desactivar el razonamiento
+
+
+def usa_no_think(modelo: str) -> bool:
+    return "qwen" in modelo.casefold()
+
+
 LONGITUD_MIN = 8
 LONGITUD_MAX = 300
 MAX_REFORMULACIONES = 3
@@ -180,11 +186,12 @@ class Reescritor:
         self,
         llm: LLM,
         *,
-        no_think: bool = True,
+        no_think: bool | None = None,
         max_reformulaciones: int = MAX_REFORMULACIONES,
     ) -> None:
         self._llm = llm
-        self._no_think = no_think
+        # «/no_think» es un interruptor de Qwen3: con otros modelos sería texto basura.
+        self._no_think = usa_no_think(llm.model) if no_think is None else no_think
         self._max = max_reformulaciones
 
     @property

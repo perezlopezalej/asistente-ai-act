@@ -47,13 +47,11 @@ class Settings(BaseSettings):
     # Reglamento y se busca también con las reformulaciones. Apagada hasta medirla.
     # Las reformulaciones solo sirven para buscar: nunca llegan al modelo que responde.
     busqueda_reescritura: bool = False
-    reescritura_model: str = "@cf/qwen/qwen3-30b-a3b-fp8"  # alternativa: @cf/openai/gpt-oss-20b
+    reescritura_model: str = "@cf/google/gemma-4-26b-a4b-it"  # Qwen3-30b retirado (410)
     reescritura_max_tokens: int = 300
     reescritura_max_reformulaciones: int = 3
     # Qwen3 no recibe `reasoning_effort` (None = no se envía); gpt-oss-20b sí ("low").
     reescritura_reasoning_effort: str | None = None
-    # Añade «/no_think» (interruptor de Qwen3) al mensaje; ponlo en false con gpt-oss.
-    reescritura_no_think: bool = True
     # Puestos (de k_articulos) reservados a la búsqueda original al combinar (0 = sin reserva).
     reescritura_reserva_original: int = 0
 

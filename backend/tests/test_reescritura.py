@@ -21,6 +21,7 @@ from app.rag.reescritura import (
     Reescritor,
     Reformulacion,
     parsear_reformulaciones,
+    usa_no_think,
     validar_reformulaciones,
 )
 from app.schemas import MENSAJE_SIN_INFORMACION
@@ -165,6 +166,17 @@ def test_sin_no_think_el_mensaje_no_lleva_el_interruptor():
     r, llm = _reescritor([{"reformulaciones": [R1]}], no_think=False)
     r.reformular(PREGUNTA)
     assert "/no_think" not in llm.llamadas[0]["usuario"]
+
+
+def test_no_think_solo_con_qwen_independientemente_del_resto():
+    gemma = "@cf/google/gemma-4-26b-a4b-it"
+    assert usa_no_think(QWEN) and not usa_no_think(gemma)
+    llm = FakeLLM([{"reformulaciones": [R1]}], model=gemma)
+    Reescritor(llm).reformular(PREGUNTA)
+    assert "/no_think" not in llm.llamadas[0]["usuario"]
+    r, llm2 = _reescritor([{"reformulaciones": [R1]}])  # Qwen: lo lleva
+    r.reformular(PREGUNTA)
+    assert llm2.llamadas[0]["usuario"].endswith("/no_think")
 
 
 def test_etiquetas_en_la_pregunta_no_escapan_del_delimitador():
@@ -456,6 +468,6 @@ def test_settings_por_defecto_dejan_la_reescritura_apagada():
 
     s = Settings(_env_file=None)
     assert s.busqueda_reescritura is False
-    assert s.reescritura_model == QWEN
+    assert s.reescritura_model == "@cf/google/gemma-4-26b-a4b-it"
     assert s.reescritura_reserva_original == 0 and s.glosario_reformulaciones_max == 1
-    assert s.reescritura_reasoning_effort is None and s.reescritura_no_think is True
+    assert s.reescritura_reasoning_effort is None

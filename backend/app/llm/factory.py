@@ -57,7 +57,6 @@ def crear_reescritor():
 
     return Reescritor(
         crear_llm_reescritura(),
-        no_think=settings.reescritura_no_think,
         max_reformulaciones=settings.reescritura_max_reformulaciones,
     )
 

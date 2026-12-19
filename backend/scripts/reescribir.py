@@ -61,7 +61,7 @@ def main() -> None:
     print(f"Modelo: {reescritor.model}")
     print(
         f"reasoning_effort: {settings.reescritura_reasoning_effort or '(no se envía)'}"
-        f" · /no_think: {'sí' if settings.reescritura_no_think else 'no'}"
+        f" · /no_think: {'sí' if reescritor._no_think else 'no'}"
         f" · max_tokens: {settings.reescritura_max_tokens}"
     )
     print(f"Mensaje de usuario enviado:\n{reescritor.mensaje(pregunta)}\n")
