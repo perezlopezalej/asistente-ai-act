@@ -18,9 +18,13 @@ out/
 
 # Datos
 data/raw/
+evals/cache/
 
 # Sistema / editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# Workspace de VS Code
+*.code-workspace

@@ -1,0 +1,745 @@
+{
+ "generado": "2026-11-29T22:43:57+00:00",
+ "modelo": "@cf/google/gemma-4-26b-a4b-it",
+ "huella": "fe8642e0d38e373f",
+ "n_afirmaciones": 102,
+ "n_juzgadas": 100,
+ "n_error": 2,
+ "avisos": [
+  "Muestra incompleta: 19 etiquetas válidas de 20; con tan pocas el acuerdo tiene un intervalo muy amplio.",
+  "Acuerdo bajo: kappa -0.027 < 0.6. La tasa de fundamentación del juez no es fiable.",
+  "Exactitud baja: 36.8 % < 75 %.",
+  "2 afirmaciones sin veredicto (error del juez): excluidas."
+ ],
+ "etiquetas_validas": 19,
+ "acuerdo": {
+  "n": 19,
+  "exactitud": 0.3684210526315789,
+  "kappa": -0.02702702702702704,
+  "kappa_binario": 0.018779342723004702,
+  "acuerdo_azar": 0.3850415512465374,
+  "matriz": {
+   "si": {
+    "si": 6,
+    "parcial": 1,
+    "no": 0
+   },
+   "parcial": {
+    "si": 8,
+    "parcial": 1,
+    "no": 0
+   },
+   "no": {
+    "si": 2,
+    "parcial": 1,
+    "no": 0
+   }
+  },
+  "reparto_humano": {
+   "si": 7,
+   "parcial": 9,
+   "no": 3
+  },
+  "reparto_juez": {
+   "si": 16,
+   "parcial": 3,
+   "no": 0
+  },
+  "desacuerdos": [
+   {
+    "clave": "g-036#1",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "El sistema de IA que la universidad pretende usar para detectar comportamientos prohibidos de los estudiantes durante los exámenes online está incluido en el Anexo III, punto d), que enumera los sistemas de IA destinados al seguimiento y detección de conductas prohibidas en contextos educativos.",
+    "justificacion": "La afirmación está respaldada íntegramente. El fragmento del Anexo III, punto 3, inciso d), menciona explícitamente los sistemas de IA destinados al seguimiento y detección de comportamientos prohibidos por parte de los estudiantes durante los exámenes en el contexto de centros educativos."
+   },
+   {
+    "clave": "g-035#1",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Los proveedores deben garantizar que, al interactuar directamente con personas físicas, estas estén informadas de que están conversando con un sistema de IA, salvo que resulte evidente para una persona razonablemente informada dadas las circunstancias y el contexto de uso.",
+    "justificacion": "La afirmación es una síntesis fiel de la obligación y la excepción descritas en el fragmento. Aunque el texto original añade los adjetivos 'atenta y perspicaz' y una excepción adicional para sistemas de detección de delitos, la proposición principal sobre el deber de informar y la excepción por evidencia contextual está plenamente respaldada."
+   },
+   {
+    "clave": "g-006#2",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Los sistemas de IA utilizados para evaluar los resultados del aprendizaje, incluso cuando dichos resultados se empleen para orientar el proceso de aprendizaje de los estudiantes, se consideran de alto riesgo.",
+    "justificacion": "La afirmación está respaldada íntegramente. El fragmento (Anexo III, punto 3, inciso b) establece explícitamente que los sistemas de IA destinados a evaluar los resultados del aprendizaje se consideran de alto riesgo, incluyendo la condición de que dichos resultados se utilicen para orientar el proceso de aprendizaje."
+   },
+   {
+    "clave": "g-037#8",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Tiene la obligación de vigilar, documentar y comunicar sin demora indebida a la Oficina de IA y a las autoridades nacionales competentes cualquier incidente grave y las medidas correctoras, de acuerdo con el artículo 55, apartado 1, letra c).",
+    "justificacion": "La afirmación es una paráfrasis casi exacta del artículo 55, apartado 1, letra c). El fragmento respalda la obligación de vigilar, documentar y comunicar sin demora indebida a la Oficina de IA y a las autoridades nacionales competentes la información sobre incidentes graves y medidas correctoras."
+   },
+   {
+    "clave": "g-025#3",
+    "humano": "no",
+    "juez": "parcial",
+    "texto": "Por tanto, la creación del vídeo con la voz del jefe que no ha pronunciado esas palabras es posible bajo el Reglamento, siempre que se cumpla la obligación de divulgar que el contenido es sintético y se indique de forma adecuada que ha sido generado artificialmente.",
+    "justificacion": "La afirmación no está respaldada porque los fragmentos no establecen que la creación de dicho contenido sea 'posible bajo el Reglamento'. El texto solo describe las obligaciones de transparencia y divulgación aplicables en caso de que se realice, pero no otorga una autorización o permiso para su creación."
+   },
+   {
+    "clave": "g-037#5",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Hasta que se publique una norma armonizada, el proveedor puede recurrir a un código de buenas prácticas aprobado para demostrar el cumplimiento de sus obligaciones, según el artículo 53, apartado 4.",
+    "justificacion": "La afirmación es respaldada íntegramente por el fragmento citado. El texto establece explícitamente que los proveedores de modelos de IA de uso general pueden recurrir a códigos de buenas prácticas para demostrar el cumplimiento de las obligaciones del apartado 1 hasta que se publique una norma armonizada."
+   },
+   {
+    "clave": "g-037#7",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Debe evaluar y mitigar los riesgos sistémicos a escala de la Unión que puedan derivarse del desarrollo, la puesta en el mercado o el uso del modelo, según el artículo 55, apartado 1, letra b).",
+    "justificacion": "La afirmación es una paráfrasis casi exacta del artículo 55, apartado 1, letra b), que establece la obligación de evaluar y mitigar los riesgos sistémicos a escala de la Unión derivados del desarrollo, la introducción en el mercado o el uso de modelos de IA de uso general con riesgo sistémico."
+   },
+   {
+    "clave": "g-021#2",
+    "humano": "sí",
+    "juez": "parcial",
+    "texto": "El responsable del despliegue de dicho sistema debe informar a los empleados sobre su funcionamiento y tratar sus datos personales conforme a los Reglamentos (UE) 2016/679, 2018/1725 y la Directiva 2016/680, salvo que exista una autorización legal específica para la detección de delitos, lo cual no aplica en este caso.",
+    "justificacion": "La afirmación no está respaldada porque incluye la premisa 'lo cual no aplica en este caso', una conclusión fáctica sobre un supuesto específico que no se deduce de los fragmentos legales proporcionados. Los fragmentos establecen la norma y la excepción, pero no determinan la aplicabilidad al caso concreto mencionado."
+   },
+   {
+    "clave": "g-037#9",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "Debe garantizar un nivel adecuado de protección de la ciberseguridad tanto para el modelo como para su infraestructura física, conforme al artículo 55, apartado 1, letra d).",
+    "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 55, apartado 1, letra d), establece explícitamente la obligación de velar por un nivel adecuado de protección de la ciberseguridad tanto para el modelo de IA de uso general con riesgo sistémico como para su infraestructura física."
+   },
+   {
+    "clave": "g-020#2",
+    "humano": "parcial",
+    "juez": "sí",
+    "texto": "El acuerdo escrito entre el proveedor y los terceros debe basarse en el estado de la técnica generalmente reconocido y no se aplicará a terceros que ofrezcan herramientas o componentes bajo una licencia libre y de código abierto distinta de los modelos de IA de uso general.",
+    "justificacion": "La afirmación es una paráfrasis precisa de las obligaciones y excepciones contenidas en el artículo 25, apartado 4. Se confirma la base en el estado de la técnica y la excepción para terceros que suministren componentes bajo licencias libres y de código abierto que no sean modelos de IA de uso general."
+   },
+   {
+    "clave": "g-004#1",
+    "humano": "no",
+    "juez": "sí",
+    "texto": "Las fuerzas de seguridad pueden utilizar sistemas de identificación biométrica remota en tiempo real en espacios de acceso público con fines de garantía del cumplimiento del Derecho cuando exista una situación de urgencia debidamente justificada.",
+    "justificacion": "La afirmación está respaldada. Los fragmentos permiten el uso de sistemas de identificación biométrica remota en tiempo real en espacios públicos para garantizar el cumplimiento del Derecho en situaciones de urgencia debidamente justificadas, permitiendo incluso el uso sin registro previo o sin autorización inmediata, siempre que se completen los trámites sin demora indebida."
+   },
+   {
+    "clave": "g-001#2",
+    "humano": "no",
+    "juez": "sí",
+    "texto": "Debe poder mostrar capacidad de adaptación después del despliegue.",
+    "justificacion": "La afirmación es una característica que define a un sistema de IA según el fragmento citado. El texto establece explícitamente que un sistema de IA es aquel que «puede mostrar capacidad de adaptación tras el despliegue», por lo que la proposición está respaldada."
+   }
+  ]
+ },
+ "tasa": {
+  "global": {
+   "n": 100,
+   "si": 76,
+   "parcial": 24,
+   "no": 0,
+   "estricta": 0.76,
+   "laxa": 1.0
+  },
+  "directa": {
+   "n": 49,
+   "si": 40,
+   "parcial": 9,
+   "no": 0,
+   "estricta": 0.8163265306122449,
+   "laxa": 1.0
+  },
+  "coloquial": {
+   "n": 30,
+   "si": 22,
+   "parcial": 8,
+   "no": 0,
+   "estricta": 0.7333333333333333,
+   "laxa": 1.0
+  },
+  "caso_concreto": {
+   "n": 21,
+   "si": 14,
+   "parcial": 7,
+   "no": 0,
+   "estricta": 0.6666666666666666,
+   "laxa": 1.0
+  }
+ },
+ "tasa_sin_omnibus": {
+  "global": {
+   "n": 87,
+   "si": 64,
+   "parcial": 23,
+   "no": 0,
+   "estricta": 0.735632183908046,
+   "laxa": 1.0
+  },
+  "directa": {
+   "n": 46,
+   "si": 38,
+   "parcial": 8,
+   "no": 0,
+   "estricta": 0.8260869565217391,
+   "laxa": 1.0
+  },
+  "coloquial": {
+   "n": 20,
+   "si": 12,
+   "parcial": 8,
+   "no": 0,
+   "estricta": 0.6,
+   "laxa": 1.0
+  },
+  "caso_concreto": {
+   "n": 21,
+   "si": 14,
+   "parcial": 7,
+   "no": 0,
+   "estricta": 0.6666666666666666,
+   "laxa": 1.0
+  }
+ },
+ "preguntas_todo_si": {
+  "n": 28,
+  "todo_si": 14
+ },
+ "fallos": [
+  {
+   "clave": "g-002#2",
+   "veredicto": "parcial",
+   "texto": "El proveedor es una persona física o jurídica, autoridad pública, órgano u organismo que desarrolla un sistema de IA o un modelo de IA de uso general y lo introduce en el mercado o lo pone en servicio bajo su propio nombre o marca, ya sea a cambio de pago o gratuitamente.",
+   "justificacion": "La afirmación es casi idéntica al fragmento, pero introduce una ligera imprecisión en la parte final: dice que el proveedor introduce 'un sistema de IA o un modelo de IA de uso general', mientras que el texto original especifica que lo que se introduce o pone en servicio es 'el sistema de IA'."
+  },
+  {
+   "clave": "g-002#3",
+   "veredicto": "parcial",
+   "texto": "La diferencia esencial es que el proveedor es quien crea y comercializa el sistema de IA, mientras que el responsable del despliegue es quien lo utiliza bajo su propia autoridad, sin ser necesariamente el creador del sistema.",
+   "justificacion": "La afirmación sobre el responsable del despliegue está respaldada. Sin embargo, la proposición de que el proveedor es quien 'comercializa' no está plenamente respaldada, ya que el texto dice que lo 'introduce en el mercado o pone en servicio', lo cual es un concepto jurídico más amplio que la mera comercialización."
+  },
+  {
+   "clave": "g-007#2",
+   "veredicto": "parcial",
+   "texto": "Deben indicar en el sistema, en el embalaje o en la documentación su nombre, nombre comercial o marca registrada y su dirección de contacto.",
+   "justificacion": "La afirmación es parcial porque omite el sujeto esencial: la obligación recae específicamente en los 'proveedores de sistemas de IA de alto riesgo'. Al no especificar quién debe realizar la acción, la proposición es incompleta respecto al alcance definido en el fragmento."
+  },
+  {
+   "clave": "g-007#3",
+   "veredicto": "parcial",
+   "texto": "Tienen que contar con un sistema de gestión de la calidad que cumpla lo dispuesto en el artículo 17.",
+   "justificacion": "La afirmación es incompleta porque no especifica el sujeto. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben contar con dicho sistema, la afirmación no menciona quiénes tienen esa obligación, lo que impide verificar su alcance completo."
+  },
+  {
+   "clave": "g-007#4",
+   "veredicto": "parcial",
+   "texto": "Deben conservar la documentación a que se refiere el artículo 18.",
+   "justificacion": "La afirmación es incompleta porque no especifica quiénes son los sujetos obligados. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben conservar dicha documentación, la afirmación omite este sujeto esencial, lo que impide verificar plenamente el alcance de la obligación."
+  },
+  {
+   "clave": "g-007#9",
+   "veredicto": "parcial",
+   "texto": "Cumplirán las obligaciones de registro previstas en el artículo 49, apartado 1.",
+   "justificacion": "La afirmación es incompleta porque no especifica quiénes son los sujetos que deben cumplir dicha obligación. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben cumplir las obligaciones del artículo 49, apartado 1, la afirmación carece del sujeto necesario para ser una proposición completa y respaldada."
+  },
+  {
+   "clave": "g-008#1",
+   "veredicto": "parcial",
+   "texto": "Los usuarios deben garantizar que el sistema de IA de alto riesgo pueda ser supervisado eficazmente por personas físicas durante todo el periodo de uso, dotándolo de interfaces humano‑máquina adecuadas.",
+   "justificacion": "La afirmación atribuye la obligación a los 'usuarios', mientras que el fragmento establece que los sistemas deben 'diseñarse y desarrollarse' de ese modo, lo que implica una responsabilidad de los proveedores, no de los usuarios."
+  },
+  {
+   "clave": "g-009#1",
+   "veredicto": "parcial",
+   "texto": "Los proveedores deben informar a las personas físicas de que están interactuando con un sistema de IA cuando el sistema está destinado a interactuar directamente con ellas.",
+   "justificacion": "La afirmación no está totalmente respaldada porque omite las excepciones establecidas en el texto: la obligación no se aplica si resulta evidente para una persona razonablemente informada, ni en sistemas de IA autorizados por ley para la detección o investigación de delitos."
+  },
+  {
+   "clave": "g-013#2",
+   "veredicto": "parcial",
+   "texto": "Para los sistemas de IA de alto riesgo que ya se habían introducido en el mercado o puesto en servicio antes del 2 de agosto de 2026, el Reglamento solo les será aplicable a partir de esa fecha si a partir de entonces se les realizan cambios significativos en su diseño o finalidad prevista.",
+   "justificacion": "La afirmación incluye la 'finalidad prevista' como condición para la aplicabilidad, pero el fragmento solo menciona 'cambios significativos en su diseño'. Al añadir un elemento no contenido en el texto, la proposición no está plenamente respaldada."
+  },
+  {
+   "clave": "g-017#2",
+   "veredicto": "parcial",
+   "texto": "El Reglamento no prohíbe expresamente el uso de este tipo de sistemas, siempre que no se empleen técnicas subliminales, manipuladoras o discriminatorias prohibidas en el artículo 5, apartado 1.",
+   "justificacion": "La afirmación no puede ser validada porque los fragmentos no definen qué es 'este tipo de sistemas'. Al no haber un referente previo en el texto proporcionado, no es posible determinar si el Reglamento los prohíbe o no, ni si su uso está condicionado a la ausencia de las técnicas mencionadas."
+  },
+  {
+   "clave": "g-018#2",
+   "veredicto": "parcial",
+   "texto": "Aunque el artículo 5, apartado 5 permite que los Estados miembros autoricen, total o parcialmente, el uso de dichos sistemas, la autorización debe especificar claramente los objetivos permitidos y los delitos contemplados, y la tienda no se enmarca en esos objetivos ni en los delitos enumerados.",
+   "justificacion": "La proposición sobre la obligación de especificar objetivos y delitos está respaldada, pero la afirmación de que 'la tienda no se enmarca en esos objetivos ni en los delitos enumerados' no está respaldada, ya que los fragmentos no mencionan ninguna 'tienda' ni evalúan su encuadre en la norma."
+  },
+  {
+   "clave": "g-020#1",
+   "veredicto": "parcial",
+   "texto": "Si la IA que utiliza su empresa para decidir la concesión de préstamos se considera un sistema de IA de alto riesgo, el proveedor del sistema y cualquier tercero que suministre componentes, herramientas o servicios para ese sistema deben formalizar un acuerdo escrito que detalle la información, capacidades, acceso técnico y asistencia necesarios para que el proveedor cumpla con todas las obligaciones del Reglamento.",
+   "justificacion": "La afirmación es parcial porque no menciona la excepción establecida en el fragmento: el acuerdo escrito no es obligatorio para terceros que suministren herramientas, servicios, procesos o componentes bajo una licencia libre y de código abierto (distintos de modelos de IA de uso general)."
+  },
+  {
+   "clave": "g-021#1",
+   "veredicto": "parcial",
+   "texto": "Un sistema de reconocimiento de emociones que analiza la cara de las personas a través de una cámara está definido como «sistema de reconocimiento de emociones» y se considera un sistema de IA de alto riesgo cuando se utiliza en el contexto laboral.",
+   "justificacion": "La definición de 'sistema de reconocimiento de emociones' es correcta. Sin embargo, no se puede deducir que un sistema de reconocimiento de emociones sea de alto riesgo por el mero hecho de usarse en el contexto laboral; los fragmentos solo listan usos específicos en el ámbito laboral (contratación, decisiones contractuales, supervisión) sin vincular directamente la categoría de reconocimiento de emociones con el Anexo III."
+  },
+  {
+   "clave": "g-021#2",
+   "veredicto": "parcial",
+   "texto": "El responsable del despliegue de dicho sistema debe informar a los empleados sobre su funcionamiento y tratar sus datos personales conforme a los Reglamentos (UE) 2016/679, 2018/1725 y la Directiva 2016/680, salvo que exista una autorización legal específica para la detección de delitos, lo cual no aplica en este caso.",
+   "justificacion": "La afirmación no está respaldada porque incluye la premisa 'lo cual no aplica en este caso', una conclusión fáctica sobre un supuesto específico que no se deduce de los fragmentos legales proporcionados. Los fragmentos establecen la norma y la excepción, pero no determinan la aplicabilidad al caso concreto mencionado."
+  },
+  {
+   "clave": "g-024#4",
+   "veredicto": "parcial",
+   "texto": "Para infracciones que no sean la prohibición del artículo 5 ni las enumeradas en el artículo 99, apartado 4, la multa puede ser de hasta 1 500 000 EUR (cuando se trata del incumplimiento de la prohibición del artículo 5 por parte del propio sistema de IA) o de hasta 750 000 EUR para cualquier otro incumplimiento de requisitos u obligaciones del Reglamento.",
+   "justificacion": "La afirmación incluye una proposición no respaldada: menciona que la multa de 1.500.000 EUR aplica 'cuando se trata del incumplimiento de la prohibición del artículo 5 por parte del propio sistema de IA'. Los fragmentos solo vinculan la multa a la prohibición del artículo 5, sin especificar que deba ser 'por parte del propio sistema'."
+  },
+  {
+   "clave": "g-025#2",
+   "veredicto": "parcial",
+   "texto": "Esta obligación de transparencia no tiene excepciones para usos comerciales o de campaña, salvo que la ley autorice su uso para detectar, prevenir, investigar o enjuiciar delitos, lo cual no es aplicable al caso planteado.",
+   "justificacion": "La afirmación no está respaldada porque los fragmentos no mencionan que la obligación no tenga excepciones para 'usos comerciales o de campaña'. Además, la afirmación incluye una conclusión sobre la inaplicabilidad al 'caso planteado', información que no figura en los fragmentos proporcionados."
+  },
+  {
+   "clave": "g-025#3",
+   "veredicto": "parcial",
+   "texto": "Por tanto, la creación del vídeo con la voz del jefe que no ha pronunciado esas palabras es posible bajo el Reglamento, siempre que se cumpla la obligación de divulgar que el contenido es sintético y se indique de forma adecuada que ha sido generado artificialmente.",
+   "justificacion": "La afirmación no está respaldada porque los fragmentos no establecen que la creación de dicho contenido sea 'posible bajo el Reglamento'. El texto solo describe las obligaciones de transparencia y divulgación aplicables en caso de que se realice, pero no otorga una autorización o permiso para su creación."
+  },
+  {
+   "clave": "g-034#3",
+   "veredicto": "parcial",
+   "texto": "Como sistema de IA de alto riesgo, debe cumplir los requisitos específicos establecidos en el Reglamento, incluyendo la evaluación de riesgos, la documentación técnica, la garantía de calidad y la vigilancia del mercado.",
+   "justificacion": "La afirmación menciona requisitos específicos como la evaluación de riesgos, la documentación técnica y la garantía de calidad, pero los fragmentos solo mencionan genéricamente que existen 'requisitos específicos para los sistemas de IA de alto riesgo' sin enumerar esos elementos concretos."
+  },
+  {
+   "clave": "g-034#4",
+   "veredicto": "parcial",
+   "texto": "Las autoridades de vigilancia del mercado pueden evaluar el sistema para verificar su cumplimiento y, si detectan riesgos para la salud, la seguridad o los derechos fundamentales, pueden exigir medidas correctoras al operador.",
+   "justificacion": "La afirmación es parcial porque, aunque los fragmentos respaldan la facultad de evaluar el cumplimiento y exigir medidas correctoras al operador, no mencionan explícitamente que el motivo para exigir dichas medidas sea la detección de 'riesgos para la salud o la seguridad', limitándose a la falta de cumplimiento de requisitos y obligaciones."
+  },
+  {
+   "clave": "g-036#3",
+   "veredicto": "parcial",
+   "texto": "Como sistema de alto riesgo, la universidad debe garantizar que el sistema sea resistente a intentos no autorizados de alteración, implementando medidas técnicas de ciberseguridad adecuadas, como la prevención y detección de envenenamiento de datos o ataques adversarios.",
+   "justificacion": "La proposición de que la universidad debe garantizar la resistencia es no respaldada, ya que los fragmentos no mencionan a la 'universidad' ni definen quién es el sujeto obligado; el texto solo establece obligaciones generales para los 'sistemas de IA de alto riesgo'. El resto de la afirmación sí se deduce del texto."
+  }
+ ],
+ "fallos_total": 24,
+ "consumo": {
+  "llamadas": 102,
+  "neuronas_total": 1229.085018,
+  "sin_dato_neuronas": 0
+ },
+ "veredictos": {
+  "g-001#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una descripción parcial de la definición de 'sistema de IA'. Aunque los fragmentos respaldan que debe estar basado en una máquina y diseñado para funcionar con distintos niveles de autonomía, la afirmación omite elementos esenciales de la definición (capacidad de adaptación e inferencia de resultados), pero técnicamente lo que dice es correcto y está contenido en el texto."
+  },
+  "g-001#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una característica que define a un sistema de IA según el fragmento citado. El texto establece explícitamente que un sistema de IA es aquel que «puede mostrar capacidad de adaptación tras el despliegue», por lo que la proposición está respaldada."
+  },
+  "g-001#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación describe la función de un sistema de IA según la definición del fragmento, indicando que infiere de la información de entrada la manera de generar resultados de salida (predicciones, contenidos, recomendaciones o decisiones). Todas las proposiciones están contenidas en el texto citado."
+  },
+  "g-001#4": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis exacta de las características contenidas en la definición de 'sistema de IA' del fragmento citado. El texto respalda tanto la capacidad de influir en entornos físicos o virtuales como la persecución de objetivos explícitos o implícitos."
+  },
+  "g-002#1": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (sujetos, condiciones de autoridad y la excepción de actividad personal no profesional) coinciden íntegramente con el texto del fragmento citado."
+  },
+  "g-002#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es casi idéntica al fragmento, pero introduce una ligera imprecisión en la parte final: dice que el proveedor introduce 'un sistema de IA o un modelo de IA de uso general', mientras que el texto original especifica que lo que se introduce o pone en servicio es 'el sistema de IA'."
+  },
+  "g-002#3": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación sobre el responsable del despliegue está respaldada. Sin embargo, la proposición de que el proveedor es quien 'comercializa' no está plenamente respaldada, ya que el texto dice que lo 'introduce en el mercado o pone en servicio', lo cual es un concepto jurídico más amplio que la mera comercialización."
+  },
+  "g-003#1": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación están respaldadas. El fragmento (art-5-ap-1, letra c, puntos i y ii) prohíbe explícitamente los sistemas de IA de puntuación ciudadana que resulten en un trato perjudicial o desfavorable en contextos sociales distintos a los de origen de los datos, o que sean injustificados o desproporcionados respecto al comportamiento social."
+  },
+  "g-004#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada. Los fragmentos permiten el uso de sistemas de identificación biométrica remota en tiempo real en espacios públicos para garantizar el cumplimiento del Derecho en situaciones de urgencia debidamente justificadas, permitiendo incluso el uso sin registro previo o sin autorización inmediata, siempre que se completen los trámites sin demora indebida."
+  },
+  "g-004#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una reproducción fiel de la excepción de urgencia contenida en el fragmento. Se respaldan todas las proposiciones: la posibilidad de iniciar el uso sin autorización previa en situaciones de urgencia, la obligación de solicitarla sin demora indebida y el plazo máximo de veinticuatro horas."
+  },
+  "g-004#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es respaldada por el fragmento, ya que este establece que el uso de sistemas de identificación biométrica remota en tiempo real está supeditado a dicha autorización, y contempla la excepción de urgencia, lo cual valida el uso del adverbio 'normalmente'."
+  },
+  "g-004#4": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece que la autoridad judicial o administrativa independiente solo concederá la autorización cuando tenga constancia, mediante pruebas objetivas o indicios claros, de que el uso es necesario y proporcionado para alcanzar los objetivos del apartado 1, letra h)."
+  },
+  "g-005#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una reproducción fiel de las condiciones establecidas en el artículo 6, apartado 3, para que un sistema del anexo III no se considere de alto riesgo, incluyendo correctamente la condición de tarea de procedimiento limitada y la excepción de la elaboración de perfiles."
+  },
+  "g-005#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece que los sistemas del Anexo III siempre se considerarán de alto riesgo cuando efectúen la elaboración de perfiles de personas físicas, utilizando la cláusula 'No obstante lo dispuesto en el párrafo primero', lo que invalida cualquier excepción por limitación de la tarea mencionada anteriormente."
+  },
+  "g-006#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada. El fragmento del Anexo III, punto 3, inciso a), identifica explícitamente como parte de la categoría de educación y formación profesional a los sistemas destinados a determinar el acceso o la admisión de personas a centros educativos y de formación profesional a todos los niveles."
+  },
+  "g-006#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento (Anexo III, punto 3, inciso b) establece explícitamente que los sistemas de IA destinados a evaluar los resultados del aprendizaje se consideran de alto riesgo, incluyendo la condición de que dichos resultados se utilicen para orientar el proceso de aprendizaje."
+  },
+  "g-006#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente por el fragmento, específicamente en el punto c) del Anexo III, que identifica explícitamente a los sistemas destinados a evaluar el nivel de educación adecuado que recibirá una persona o al que podrá acceder en el contexto de centros educativos y de formación profesional como parte de la categoría de alto riesgo."
+  },
+  "g-006#4": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del Anexo III, punto 3, inciso d), identifica explícitamente como sistemas de alto riesgo a aquellos destinados al seguimiento y la detección de comportamientos prohibidos por parte de los estudiantes durante los exámenes en el contexto de centros educativos y de formación profesional."
+  },
+  "g-006#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación de que los sistemas de IA contemplados en el anexo III se consideran de alto riesgo según el artículo 6, apartado 2, está directamente respaldada por el texto del fragmento citado."
+  },
+  "g-007#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una transcripción directa de la obligación contenida en el apartado (a) del artículo 16, que establece explícitamente que los proveedores de sistemas de IA de alto riesgo velarán por que sus sistemas cumplan los requisitos definidos en la sección 2."
+  },
+  "g-007#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es parcial porque omite el sujeto esencial: la obligación recae específicamente en los 'proveedores de sistemas de IA de alto riesgo'. Al no especificar quién debe realizar la acción, la proposición es incompleta respecto al alcance definido en el fragmento."
+  },
+  "g-007#3": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es incompleta porque no especifica el sujeto. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben contar con dicho sistema, la afirmación no menciona quiénes tienen esa obligación, lo que impide verificar su alcance completo."
+  },
+  "g-007#4": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es incompleta porque no especifica quiénes son los sujetos obligados. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben conservar dicha documentación, la afirmación omite este sujeto esencial, lo que impide verificar plenamente el alcance de la obligación."
+  },
+  "g-007#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente por el fragmento del artículo 16, apartado e), que establece explícitamente la obligación de los proveedores de conservar los archivos de registro generados automáticamente por sus sistemas de IA de alto riesgo cuando estos estén bajo su control, haciendo referencia al artículo 19."
+  },
+  "g-007#6": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una transcripción casi literal del punto f) del artículo 16, que establece la obligación de los proveedores de asegurar que los sistemas de IA de alto riesgo se sometan al procedimiento de evaluación de la conformidad del artículo 43 antes de su introducción en el mercado o puesta en servicio."
+  },
+  "g-007#7": {
+   "veredicto": "si",
+   "justificacion": "La afirmación indica que los sujetos (proveedores de sistemas de IA de alto riesgo, según el contexto del artículo 16) elaborarán una declaración UE de conformidad de acuerdo con el artículo 47. El fragmento 16(g) respalda directamente esta obligación."
+  },
+  "g-007#8": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento (artículo 16, apartado h) establece explícitamente la obligación de colocar el marcado CE en el sistema de IA de alto riesgo o, si no es posible, en su embalaje o documentación, siguiendo lo dispuesto en el artículo 48."
+  },
+  "g-007#9": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es incompleta porque no especifica quiénes son los sujetos que deben cumplir dicha obligación. Aunque el fragmento indica que los proveedores de sistemas de IA de alto riesgo deben cumplir las obligaciones del artículo 49, apartado 1, la afirmación carece del sujeto necesario para ser una proposición completa y respaldada."
+  },
+  "g-007#10": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una transcripción literal del punto j) del artículo 16. Sin embargo, la proposición carece de sujeto explícito en la afirmación, aunque el fragmento identifica que dicha obligación recae en 'Los proveedores de sistemas de IA de alto riesgo'. Al estar contenida íntegramente en el texto, se considera respaldada."
+  },
+  "g-007#11": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis directa del punto k) del artículo 16, que establece la obligación de los proveedores de sistemas de IA de alto riesgo de demostrar la conformidad con los requisitos de la sección 2 tras una solicitud motivada de la autoridad nacional competente."
+  },
+  "g-007#12": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una transcripción casi literal del punto l) del artículo 16, que establece la obligación de los proveedores de sistemas de IA de alto riesgo de velar por el cumplimiento de los requisitos de accesibilidad de las Directivas citadas."
+  },
+  "g-008#1": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación atribuye la obligación a los 'usuarios', mientras que el fragmento establece que los sistemas deben 'diseñarse y desarrollarse' de ese modo, lo que implica una responsabilidad de los proveedores, no de los usuarios."
+  },
+  "g-008#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación coincide íntegramente con el contenido del fragmento citado, reproduciendo correctamente el objetivo de la supervisión humana, los riesgos cubiertos (salud, seguridad o derechos fundamentales) y las circunstancias de uso (finalidad prevista o uso indebido razonablemente previsible)."
+  },
+  "g-008#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis fiel de los fragmentos. El texto respalda la proporcionalidad (riesgo, autonomía, contexto) y las dos modalidades de medidas: las integradas por el proveedor (inciso a) y las definidas para que el responsable del despliegue las implemente (inciso b)."
+  },
+  "g-008#4": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (entender capacidades/limitaciones, detectar anomalías, evitar confianza excesiva, interpretar salidas, decidir no usarlo/revertir resultados y detener el funcionamiento de forma segura) están contenidas de forma directa y exhaustiva en los apartados a) a e) del fragmento citado."
+  },
+  "g-008#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece la obligación de vigilar basándose en las instrucciones de uso, la obligación de informar al proveedor y a la autoridad competente ante riesgos o incidentes graves, y la obligación de suspender el uso del sistema cuando sea necesario."
+  },
+  "g-009#1": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no está totalmente respaldada porque omite las excepciones establecidas en el texto: la obligación no se aplica si resulta evidente para una persona razonablemente informada, ni en sistemas de IA autorizados por ley para la detección o investigación de delitos."
+  },
+  "g-009#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación reproduce fielmente la excepción establecida en el fragmento, indicando correctamente que la obligación de informar puede omitirse si la interacción con el sistema de IA resulta evidente para una persona física razonablemente informada, atenta y perspicaz, considerando las circunstancias y el contexto de utilización."
+  },
+  "g-009#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación reproduce fielmente las condiciones de la excepción a la obligación de informar: la autorización legal para fines de investigación de delitos, el respeto a las garantías de terceros y la salvedad de los sistemas disponibles para la denuncia pública."
+  },
+  "g-010#1": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (sujetos, obligaciones de elaborar/mantener documentación técnica, contenido mínimo del anexo XI y obligación de ponerla a disposición de la Oficina de IA y autoridades competentes previa solicitud) están contenidas de forma directa en el apartado 1, letra a, del fragmento citado."
+  },
+  "g-010#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento (artículo 53, apartado 1, letra b) establece la obligación de los proveedores de modelos de IA de uso general de poner a disposición de los proveedores de sistemas de IA información y documentación que permita entender sus capacidades y limitaciones, incluyendo como mínimo los elementos del anexo XII."
+  },
+  "g-010#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 53, apartado 1, letra c), establece explícitamente la obligación de los proveedores de modelos de IA de uso general de establecer directrices para cumplir el Derecho de la Unión en materia de derechos de autor y derechos afines, incluyendo la detección y cumplimiento de reservas de derechos mediante tecnologías punta."
+  },
+  "g-011#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación coincide exactamente con el contenido del fragmento citado, reproduciendo correctamente el sujeto (modelo de IA de uso general), la condición (capacidades de gran impacto) y el umbral cuantitativo (superior a 10^25 operaciones de coma flotante)."
+  },
+  "g-012#1": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (el objeto de la multa, el importe máximo de 35 millones de euros y el porcentaje del 7% del volumen de negocios mundial si es mayor) están contenidas de forma literal y directa en el fragmento citado."
+  },
+  "g-013#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación reproduce fielmente las dos condiciones establecidas en el artículo 6, apartado 1: la naturaleza del sistema (componente de seguridad o producto regulado por actos de armonización del Anexo I) y la obligación de someterse a una evaluación de conformidad de terceros."
+  },
+  "g-013#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación incluye la 'finalidad prevista' como condición para la aplicabilidad, pero el fragmento solo menciona 'cambios significativos en su diseño'. Al añadir un elemento no contenido en el texto, la proposición no está plenamente respaldada."
+  },
+  "g-014#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación coincide íntegramente con el texto del fragmento, que establece la obligación de cada Estado miembro de establecer o designar al menos una autoridad notificante y al menos una autoridad de vigilancia del mercado como autoridades nacionales competentes para la aplicación y ejecución del Reglamento."
+  },
+  "g-014#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece que los Estados miembros designarán una autoridad de vigilancia del mercado como punto de contacto único, comunicarán su identidad a la Comisión y pondrán a disposición del público la información de contacto (mencionando además que la Comisión publicará la lista de dichos puntos)."
+  },
+  "g-015#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece que los Estados miembros velarán por que sus autoridades competentes establezcan al menos un espacio controlado de pruebas a escala nacional, con una fecha límite de operatividad para el 2 de agosto de 2026."
+  },
+  "g-016#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis fiel de la obligación de informar sobre la interacción con sistemas de IA y de la excepción basada en la evidencia para una persona razonablemente informada, según el texto del artículo 50, apartado 1."
+  },
+  "g-017#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada. El fragmento del Anexo III, punto 4, inciso a), incluye explícitamente los sistemas destinados a 'analizar y filtrar las solicitudes de empleo', lo cual cubre la función de filtrar currículums para decidir entrevistas en el ámbito del empleo."
+  },
+  "g-017#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no puede ser validada porque los fragmentos no definen qué es 'este tipo de sistemas'. Al no haber un referente previo en el texto proporcionado, no es posible determinar si el Reglamento los prohíbe o no, ni si su uso está condicionado a la ausencia de las técnicas mencionadas."
+  },
+  "g-018#1": {
+   "veredicto": null,
+   "justificacion": null
+  },
+  "g-018#2": {
+   "veredicto": "parcial",
+   "justificacion": "La proposición sobre la obligación de especificar objetivos y delitos está respaldada, pero la afirmación de que 'la tienda no se enmarca en esos objetivos ni en los delitos enumerados' no está respaldada, ya que los fragmentos no mencionan ninguna 'tienda' ni evalúan su encuadre en la norma."
+  },
+  "g-019#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una síntesis correcta de la obligación principal establecida en el artículo 50, apartado 4, para los responsables del despliegue de sistemas de IA que generen imágenes que constituyan una ultrasuplantación. No se mencionan las excepciones, pero la proposición central está plenamente respaldada."
+  },
+  "g-019#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es respaldada por el fragmento, ya que este establece la obligación de los proveedores de sistemas de IA que generen contenido sintético de imagen de marcar los resultados en un formato legible por máquina para permitir la detección de su generación artificial, detallando además las excepciones aplicables."
+  },
+  "g-019#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una reproducción fiel de la excepción establecida en el fragmento para obras creativas, satíricas, artísticas o de ficción, detallando correctamente la limitación de la obligación de transparencia y la condición de no dificultar la exhibición o el disfrute de la obra."
+  },
+  "g-020#1": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es parcial porque no menciona la excepción establecida en el fragmento: el acuerdo escrito no es obligatorio para terceros que suministren herramientas, servicios, procesos o componentes bajo una licencia libre y de código abierto (distintos de modelos de IA de uso general)."
+  },
+  "g-020#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis precisa de las obligaciones y excepciones contenidas en el artículo 25, apartado 4. Se confirma la base en el estado de la técnica y la excepción para terceros que suministren componentes bajo licencias libres y de código abierto que no sean modelos de IA de uso general."
+  },
+  "g-020#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento establece que la Oficina de IA podrá elaborar y recomendar cláusulas contractuales tipo, de carácter voluntario, entre proveedores de sistemas de IA de alto riesgo y terceros que suministren herramientas, servicios, componentes o procesos necesarios para el cumplimiento de las obligaciones del Reglamento."
+  },
+  "g-021#1": {
+   "veredicto": "parcial",
+   "justificacion": "La definición de 'sistema de reconocimiento de emociones' es correcta. Sin embargo, no se puede deducir que un sistema de reconocimiento de emociones sea de alto riesgo por el mero hecho de usarse en el contexto laboral; los fragmentos solo listan usos específicos en el ámbito laboral (contratación, decisiones contractuales, supervisión) sin vincular directamente la categoría de reconocimiento de emociones con el Anexo III."
+  },
+  "g-021#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no está respaldada porque incluye la premisa 'lo cual no aplica en este caso', una conclusión fáctica sobre un supuesto específico que no se deduce de los fragmentos legales proporcionados. Los fragmentos establecen la norma y la excepción, pero no determinan la aplicabilidad al caso concreto mencionado."
+  },
+  "g-021#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada. El fragmento describe que el proveedor presenta una solicitud al organismo notificado para la evaluación de la documentación técnica (4.1) y que, si el sistema cumple los requisitos, el organismo expedirá un certificado de la Unión (4.6), siguiendo el procedimiento del Anexo VII."
+  },
+  "g-023#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación de que el Reglamento será aplicable a partir del 2 de agosto de 2026 está respaldada por el texto. Aunque existen excepciones de aplicabilidad temprana para ciertos capítulos y obligaciones específicas, el fragmento establece explícitamente que será aplicable a partir de esa fecha."
+  },
+  "g-023#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación de que los capítulos I y II son aplicables a partir del 2 de febrero de 2025 está directamente respaldada por el inciso a) del artículo 113 citado."
+  },
+  "g-023#3": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación están respaldadas directamente por el fragmento del artículo 113, punto b), que establece la aplicabilidad de los capítulos y el artículo mencionados a partir del 2 de agosto de 2025, excluyendo específicamente el artículo 101."
+  },
+  "g-023#4": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es correcta según el fragmento, ya que el artículo 113, apartado c, establece explícitamente que el artículo 6, apartado 1, y las obligaciones correspondientes serán aplicables a partir del 2 de agosto de 2027."
+  },
+  "g-023#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación coincide íntegramente con el texto del fragmento citado, respetando los sujetos (proveedores de modelos de IA de uso general), la condición temporal (introducidos antes del 2 de agosto de 2025) y el plazo de cumplimiento (a más tardar el 2 de agosto de 2027)."
+  },
+  "g-023#6": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (sujeto: la Comisión; acción: evaluar la eficacia; objeto: códigos de conducta voluntarios para sistemas de IA no de alto riesgo; plazo: 2 de agosto de 2028 y cada tres años) están contenidas de forma directa y explícita en el fragmento citado."
+  },
+  "g-023#7": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones están respaldadas. El fragmento detalla explícitamente que los importadores deben verificar la evaluación de la conformidad, la documentación técnica, el marcado CE, la declaración UE de conformidad y la designación de un representante autorizado antes de introducir el sistema en el mercado."
+  },
+  "g-023#8": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones están respaldadas. El fragmento confirma la facultad de las autoridades de vigilancia para exigir la subsanación de incumplimientos (citando específicamente el marcado CE, la declaración de conformidad, el registro, el representante autorizado y la documentación técnica) dentro de un plazo determinado por la autoridad."
+  },
+  "g-023#9": {
+   "veredicto": "si",
+   "justificacion": "La afirmación refleja fielmente las dos condiciones establecidas en el Artículo 6, apartado 1: la naturaleza del sistema (componente de seguridad o producto regulado por actos de armonización) y la obligación de someterse a una evaluación de conformidad de terceros según dichos actos."
+  },
+  "g-023#10": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (proveedores fuera de la UE, comercialización de sistemas de IA de alto riesgo en la UE, obligación de nombrar representante autorizado en la UE y uso de mandato escrito) están contenidas y respaldadas directamente por el fragmento citado."
+  },
+  "g-024#1": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (el supuesto de infracción del artículo 5, el importe de 35.000.000 EUR y el límite del 7% del volumen de negocios mundial para empresas, aplicando la cuantía mayor) están contenidas de forma literal y directa en el fragmento citado."
+  },
+  "g-024#2": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones están respaldadas. El fragmento especifica que el incumplimiento de obligaciones distintas a las del artículo 5 (enumerando proveedores, representantes, importadores, distribuidores, responsables del despliegue y organismos notificados) conlleva multas de hasta 15 000 000 EUR o el 3 % del volumen de negocios mundial anual si es mayor."
+  },
+  "g-024#3": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación (sujetos, tipo de infracción, cuantías de la multa y condición de mayor cuantía) están contenidas de forma literal y directa en el fragmento citado."
+  },
+  "g-024#4": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación incluye una proposición no respaldada: menciona que la multa de 1.500.000 EUR aplica 'cuando se trata del incumplimiento de la prohibición del artículo 5 por parte del propio sistema de IA'. Los fragmentos solo vinculan la multa a la prohibición del artículo 5, sin especificar que deba ser 'por parte del propio sistema'."
+  },
+  "g-025#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una síntesis correcta de la obligación principal descrita en el fragmento. Aunque el texto incluye excepciones (uso legal para delitos o contenidos creativos), la proposición central sobre la obligación de transparencia para contenidos de audio o vídeo que constituyan una ultrasuplantación está plenamente respaldada."
+  },
+  "g-025#2": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no está respaldada porque los fragmentos no mencionan que la obligación no tenga excepciones para 'usos comerciales o de campaña'. Además, la afirmación incluye una conclusión sobre la inaplicabilidad al 'caso planteado', información que no figura en los fragmentos proporcionados."
+  },
+  "g-025#3": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no está respaldada porque los fragmentos no establecen que la creación de dicho contenido sea 'posible bajo el Reglamento'. El texto solo describe las obligaciones de transparencia y divulgación aplicables en caso de que se realice, pero no otorga una autorización o permiso para su creación."
+  },
+  "g-034#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es correcta según los fragmentos. El Anexo III, punto 5, inciso c), menciona explícitamente los sistemas de IA destinados a la evaluación de riesgos y fijación de precios en seguros de vida y salud, lo cual los clasifica como de alto riesgo dentro de ese anexo."
+  },
+  "g-034#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación se deduce directamente del fragmento citado, el cual establece explícitamente que, además de los sistemas mencionados en el apartado 1, también se considerarán de alto riesgo los sistemas de IA contemplados en el anexo III."
+  },
+  "g-034#3": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación menciona requisitos específicos como la evaluación de riesgos, la documentación técnica y la garantía de calidad, pero los fragmentos solo mencionan genéricamente que existen 'requisitos específicos para los sistemas de IA de alto riesgo' sin enumerar esos elementos concretos."
+  },
+  "g-034#4": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es parcial porque, aunque los fragmentos respaldan la facultad de evaluar el cumplimiento y exigir medidas correctoras al operador, no mencionan explícitamente que el motivo para exigir dichas medidas sea la detección de 'riesgos para la salud o la seguridad', limitándose a la falta de cumplimiento de requisitos y obligaciones."
+  },
+  "g-034#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis fiel de las condiciones y la obligación descritas en el fragmento. Incluye correctamente al sujeto (autoridad de vigilancia), la condición (cumplir el Reglamento pero presentar riesgo para salud, seguridad o derechos fundamentales) y la consecuencia (requerir medidas adecuadas al operador)."
+  },
+  "g-035#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una síntesis fiel de la obligación y la excepción descritas en el fragmento. Aunque el texto original añade los adjetivos 'atenta y perspicaz' y una excepción adicional para sistemas de detección de delitos, la proposición principal sobre el deber de informar y la excepción por evidencia contextual está plenamente respaldada."
+  },
+  "g-035#2": {
+   "veredicto": "si",
+   "justificacion": "Todas las proposiciones de la afirmación están respaldadas. El fragmento establece la obligación de los proveedores de marcar el contenido sintético en formato legible por máquina para permitir su detección, y exige que las soluciones técnicas sean eficaces, interoperables, sólidas y fiables en la medida en que sea técnicamente viable."
+  },
+  "g-036#1": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del Anexo III, punto 3, inciso d), menciona explícitamente los sistemas de IA destinados al seguimiento y detección de comportamientos prohibidos por parte de los estudiantes durante los exámenes en el contexto de centros educativos."
+  },
+  "g-036#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 6, apartado 2, establece explícitamente que los sistemas de IA contemplados en el anexo III también se considerarán de alto riesgo, lo que valida la proposición sobre el alcance de dicha clasificación."
+  },
+  "g-036#3": {
+   "veredicto": "parcial",
+   "justificacion": "La proposición de que la universidad debe garantizar la resistencia es no respaldada, ya que los fragmentos no mencionan a la 'universidad' ni definen quién es el sujeto obligado; el texto solo establece obligaciones generales para los 'sistemas de IA de alto riesgo'. El resto de la afirmación sí se deduce del texto."
+  },
+  "g-036#4": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación no está respaldada porque los fragmentos no mencionan que la obligación de someter el sistema a evaluación de conformidad recaiga específicamente en 'la universidad'. El texto solo habla de 'un sistema de IA de alto riesgo' y de que la autoridad pedirá al 'operador interesado' que adopte medidas."
+  },
+  "g-036#5": {
+   "veredicto": "parcial",
+   "justificacion": "La proposición sobre la 'universidad' no está respaldada. El fragmento especifica que los poderes se ejercen sobre 'proveedores y proveedores potenciales', pero no menciona a universidades ni las incluye explícitamente en el alcance de la obligación citada."
+  },
+  "g-036#6": {
+   "veredicto": null,
+   "justificacion": null
+  },
+  "g-037#1": {
+   "veredicto": "parcial",
+   "justificacion": "La proposición sobre el umbral de cálculo no está respaldada porque el fragmento indica '10 25' (que parece un error tipográfico o incompleto) en lugar de la cifra específica '3·10^25' mencionada en la afirmación. No se puede validar la cifra exacta con el texto proporcionado."
+  },
+  "g-037#2": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 53, apartado 1, letra a), establece explícitamente la obligación de los proveedores de modelos de IA de uso general de elaborar y mantener actualizada la documentación técnica, incluyendo el proceso de entrenamiento, la realización de pruebas y los resultados de la evaluación."
+  },
+  "g-037#3": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada. El fragmento del artículo 53, apartado 1, letra b), establece explícitamente la obligación de los proveedores de modelos de IA de uso general de poner a disposición de los proveedores de sistemas de IA la información y documentación necesaria para que estos entiendan las capacidades y limitaciones del modelo."
+  },
+  "g-037#4": {
+   "veredicto": "parcial",
+   "justificacion": "La afirmación es parcialmente correcta, pero omite una condición esencial del fragmento: la obligación de cooperación recae específicamente sobre los 'proveedores de modelos de IA de uso general', no sobre cualquier proveedor de forma genérica."
+  },
+  "g-037#5": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es respaldada íntegramente por el fragmento citado. El texto establece explícitamente que los proveedores de modelos de IA de uso general pueden recurrir a códigos de buenas prácticas para demostrar el cumplimiento de las obligaciones del apartado 1 hasta que se publique una norma armonizada."
+  },
+  "g-037#6": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 55, apartado 1, letra a), establece explícitamente la obligación de los proveedores de modelos de IA de uso general con riesgo sistémico de evaluar los modelos con protocolos y herramientas normalizados, incluyendo la realización y documentación de pruebas de simulación de adversarios."
+  },
+  "g-037#7": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis casi exacta del artículo 55, apartado 1, letra b), que establece la obligación de evaluar y mitigar los riesgos sistémicos a escala de la Unión derivados del desarrollo, la introducción en el mercado o el uso de modelos de IA de uso general con riesgo sistémico."
+  },
+  "g-037#8": {
+   "veredicto": "si",
+   "justificacion": "La afirmación es una paráfrasis casi exacta del artículo 55, apartado 1, letra c). El fragmento respalda la obligación de vigilar, documentar y comunicar sin demora indebida a la Oficina de IA y a las autoridades nacionales competentes la información sobre incidentes graves y medidas correctoras."
+  },
+  "g-037#9": {
+   "veredicto": "si",
+   "justificacion": "La afirmación está respaldada íntegramente. El fragmento del artículo 55, apartado 1, letra d), establece explícitamente la obligación de velar por un nivel adecuado de protección de la ciberseguridad tanto para el modelo de IA de uso general con riesgo sistémico como para su infraestructura física."
+  }
+ }
+}

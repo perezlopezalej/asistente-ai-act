@@ -7,14 +7,11 @@ from typing import Annotated
 import psycopg
 from fastapi import Depends, FastAPI, Header, HTTPException, Response
 
-from app.config import settings
 from app.db import DatabaseError
 from app.embeddings.base import EmbeddingCuotaError, EmbeddingError
-from app.embeddings.factory import crear_embedder
 from app.llm.base import LLMCuotaError, LLMError
-from app.llm.factory import crear_llm
+from app.rag.factory import crear_pipeline
 from app.rag.pipeline import Pipeline
-from app.rag.recuperacion import BuscadorPostgres
 from app.schemas import PreguntaIn, RespuestaOut
 
 if not logging.getLogger().handlers:
@@ -36,16 +33,19 @@ def health() -> dict[str, str]:
 
 @lru_cache
 def get_pipeline() -> Pipeline:
-    if not (settings.cloudflare_account_id and settings.cloudflare_api_token):
-        raise RuntimeError("Configuración incompleta: faltan credenciales de Cloudflare")
-    if not settings.database_url:
-        raise RuntimeError("Configuración incompleta: falta DATABASE_URL")
-    # Pocos reintentos en el embedder: una petición web no debe esperar ~30 s.
-    return Pipeline(crear_embedder(max_retries=2), BuscadorPostgres(), crear_llm())
+    return crear_pipeline()
 
 
 def _fmt(valor: object) -> str:
     return "n/d" if valor is None else str(valor)
+
+
+def _resumen_reescritura(r) -> str:
+    """Solo cifras (nº de reformulaciones, neuronas, ms, error): nunca el texto."""
+    if r is None:
+        return "off"
+    neuronas = "n/d" if r.neuronas is None else f"{r.neuronas:.2f}"
+    return f"n={len(r.textos)},neuronas={neuronas},ms={r.latencia_ms},error={r.error or 'no'}"
 
 
 @app.post("/preguntar", response_model=RespuestaOut)
@@ -76,7 +76,7 @@ def preguntar(
     log.info(
         "req=%s pregunta_len=%d estado=%s latencia_ms=%d similitud_max=%.3f "
         "afirmaciones_descartadas=%d ids_descartados=%d llamadas_llm=%d "
-        "tokens_ent=%s tokens_sal=%s neuronas=%s",
+        "tokens_ent=%s tokens_sal=%s neuronas=%s reescritura=%s",
         req_id,
         len(entrada.pregunta),
         resultado.respuesta.estado,
@@ -88,5 +88,6 @@ def preguntar(
         _fmt(consumo.tokens_entrada),
         _fmt(consumo.tokens_salida),
         "n/d" if consumo.neuronas is None else f"{consumo.neuronas:.1f}",
+        _resumen_reescritura(resultado.reescritura),
     )
     return resultado.respuesta

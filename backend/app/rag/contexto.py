@@ -32,15 +32,19 @@ def formatear_fragmento(f: Fragmento, texto: str | None = None) -> str:
 def construir_contexto(
     citables: list[Fragmento], considerandos: list[Fragmento], presupuesto: int
 ) -> Contexto:
-    """Artículos/anexos primero y considerandos después, cada grupo por similitud descendente.
+    """Recuperados (artículos/anexos) por similitud, luego los añadidos (glosario, remisiones;
+    son citables pero sin similitud propia, en su orden de entrada) y por último los
+    considerandos por similitud.
 
     Se añaden por orden hasta agotar `presupuesto` caracteres. Un fragmento que no cabe se
     salta (se prueba con los siguientes) y nunca se corta a la mitad, salvo el primero de
     todos si él solo supera el presupuesto: entonces se incluye truncado y se avisa.
     """
-    ordenados = sorted(citables, key=lambda f: -f.similitud) + sorted(
-        considerandos, key=lambda f: -f.similitud
+    recuperados = sorted(
+        (f for f in citables if f.origen == "busqueda"), key=lambda f: -f.similitud
     )
+    anadidos = [f for f in citables if f.origen != "busqueda"]
+    ordenados = recuperados + anadidos + sorted(considerandos, key=lambda f: -f.similitud)
     bloques: list[str] = []
     incluidos: list[Fragmento] = []
     usado = 0

@@ -1,0 +1,6756 @@
+{
+ "politica": {
+  "origen_de_las_reglas": "Referencias explícitas del texto del Reglamento extraídas automáticamente; cada arista lleva la frase literal. Ninguna regla se deriva de preguntas o fallos del golden.",
+  "adelante": "Si el fragmento X está recuperado, se añaden los destinos que X cita y que resuelven a un único fragmento (máx. 5 por X).",
+  "atras": "Si X está recuperado, se añade un fragmento S que cita X (o su anexo/artículo entero) y cuyas únicas referencias externas son a la unidad (artículo/anexo) de X; entre los candidatos, el de texto más corto. Heurística, no regla del texto."
+ },
+ "aristas": [
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículo 6, apartado 1",
+   "destinos": [
+    "art-6-ap-1"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-102"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-103"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-104"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-105"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-106"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-107"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-108"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículos 102 a 109",
+   "destinos": [
+    "art-109"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículo 112",
+   "destinos": [
+    "art-112-ap-1",
+    "art-112-ap-2",
+    "art-112-ap-3",
+    "art-112-ap-4",
+    "art-112-ap-5",
+    "art-112-ap-6",
+    "art-112-ap-7",
+    "art-112-ap-8",
+    "art-112-ap-9",
+    "art-112-ap-10",
+    "art-112-ap-11",
+    "art-112-ap-12",
+    "art-112-ap-13"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "artículo 57",
+   "destinos": [
+    "art-57-ap-1",
+    "art-57-ap-2",
+    "art-57-ap-3",
+    "art-57-ap-4",
+    "art-57-ap-5",
+    "art-57-ap-6",
+    "art-57-ap-7",
+    "art-57-ap-8",
+    "art-57-ap-9",
+    "art-57-ap-10",
+    "art-57-ap-11",
+    "art-57-ap-12",
+    "art-57-ap-13",
+    "art-57-ap-14",
+    "art-57-ap-15",
+    "art-57-ap-16",
+    "art-57-ap-17"
+   ]
+  },
+  {
+   "origen": "art-2-ap-2",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-2-ap-4",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-2-ap-1"
+   ]
+  },
+  {
+   "origen": "art-2-ap-7",
+   "frase": "artículo 10, apartado 5",
+   "destinos": [
+    "art-10-ap-5"
+   ]
+  },
+  {
+   "origen": "art-2-ap-7",
+   "frase": "artículo 59",
+   "destinos": [
+    "art-59-ap-1",
+    "art-59-ap-2",
+    "art-59-ap-3"
+   ]
+  },
+  {
+   "origen": "art-2-ap-12",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-2-ap-12",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-3-ap-27",
+   "frase": "artículo 2, punto 1",
+   "destinos": [
+    "art-2-ap-1"
+   ]
+  },
+  {
+   "origen": "art-3-ap-57",
+   "frase": "artículo 57 o 60",
+   "destinos": [
+    "art-57-ap-1",
+    "art-57-ap-2",
+    "art-57-ap-3",
+    "art-57-ap-4",
+    "art-57-ap-5",
+    "art-57-ap-6",
+    "art-57-ap-7",
+    "art-57-ap-8",
+    "art-57-ap-9",
+    "art-57-ap-10",
+    "art-57-ap-11",
+    "art-57-ap-12",
+    "art-57-ap-13",
+    "art-57-ap-14",
+    "art-57-ap-15",
+    "art-57-ap-16",
+    "art-57-ap-17"
+   ]
+  },
+  {
+   "origen": "art-3-ap-57",
+   "frase": "artículo 57 o 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-5-ap-1",
+   "frase": "anexo II",
+   "destinos": [
+    "anx-II"
+   ]
+  },
+  {
+   "origen": "art-5-ap-2",
+   "frase": "artículo 27",
+   "destinos": [
+    "art-27-ap-1",
+    "art-27-ap-2",
+    "art-27-ap-3",
+    "art-27-ap-4",
+    "art-27-ap-5"
+   ]
+  },
+  {
+   "origen": "art-5-ap-2",
+   "frase": "artículo 49",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-5-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-5-ap-1"
+   ]
+  },
+  {
+   "origen": "art-5-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-5-ap-1"
+   ]
+  },
+  {
+   "origen": "art-5-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-5-ap-2"
+   ]
+  },
+  {
+   "origen": "art-5-ap-3",
+   "frase": "apartado 5",
+   "destinos": [
+    "art-5-ap-5"
+   ]
+  },
+  {
+   "origen": "art-5-ap-4",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-5-ap-3"
+   ]
+  },
+  {
+   "origen": "art-5-ap-4",
+   "frase": "apartado 5",
+   "destinos": [
+    "art-5-ap-5"
+   ]
+  },
+  {
+   "origen": "art-5-ap-4",
+   "frase": "apartado 6",
+   "destinos": [
+    "art-5-ap-6"
+   ]
+  },
+  {
+   "origen": "art-5-ap-5",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-5-ap-1"
+   ]
+  },
+  {
+   "origen": "art-5-ap-5",
+   "frase": "apartados 2 y 3",
+   "destinos": [
+    "art-5-ap-2"
+   ]
+  },
+  {
+   "origen": "art-5-ap-5",
+   "frase": "apartados 2 y 3",
+   "destinos": [
+    "art-5-ap-3"
+   ]
+  },
+  {
+   "origen": "art-5-ap-5",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-5-ap-3"
+   ]
+  },
+  {
+   "origen": "art-5-ap-6",
+   "frase": "apartado 4",
+   "destinos": [
+    "art-5-ap-4"
+   ]
+  },
+  {
+   "origen": "art-5-ap-6",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-5-ap-3"
+   ]
+  },
+  {
+   "origen": "art-5-ap-7",
+   "frase": "apartado 6",
+   "destinos": [
+    "art-5-ap-6"
+   ]
+  },
+  {
+   "origen": "art-6-ap-1",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-6-ap-2",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-6-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-6-ap-1"
+   ]
+  },
+  {
+   "origen": "art-6-ap-3",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-6-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-6-ap-2"
+   ]
+  },
+  {
+   "origen": "art-6-ap-4",
+   "frase": "artículo 49, apartado 2",
+   "destinos": [
+    "art-49-ap-2"
+   ]
+  },
+  {
+   "origen": "art-6-ap-4",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-6-ap-5",
+   "frase": "artículo 96",
+   "destinos": [
+    "art-96-ap-1",
+    "art-96-ap-2"
+   ]
+  },
+  {
+   "origen": "art-6-ap-6",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-6-ap-6",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-6-ap-6",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-6-ap-7",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-6-ap-7",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-6-ap-8",
+   "frase": "artículo 7, apartado 1",
+   "destinos": [
+    "art-7-ap-1"
+   ]
+  },
+  {
+   "origen": "art-6-ap-8",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-6-ap-8",
+   "frase": "apartados 6 y 7 del presente art",
+   "destinos": [
+    "art-6-ap-6"
+   ]
+  },
+  {
+   "origen": "art-6-ap-8",
+   "frase": "apartados 6 y 7 del presente art",
+   "destinos": [
+    "art-6-ap-7"
+   ]
+  },
+  {
+   "origen": "art-7-ap-1",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-7-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-7-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-7-ap-1"
+   ]
+  },
+  {
+   "origen": "art-7-ap-3",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-7-ap-3",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-7-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-7-ap-2"
+   ]
+  },
+  {
+   "origen": "art-8-ap-1",
+   "frase": "artículo 9",
+   "destinos": [
+    "art-9-ap-1",
+    "art-9-ap-2",
+    "art-9-ap-3",
+    "art-9-ap-4",
+    "art-9-ap-5",
+    "art-9-ap-6",
+    "art-9-ap-7",
+    "art-9-ap-8",
+    "art-9-ap-9",
+    "art-9-ap-10"
+   ]
+  },
+  {
+   "origen": "art-8-ap-2",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-8-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-8-ap-1"
+   ]
+  },
+  {
+   "origen": "art-9-ap-2",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "art-9-ap-4",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-9-ap-2"
+   ]
+  },
+  {
+   "origen": "art-9-ap-5",
+   "frase": "artículo 13",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-9-ap-5",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-9-ap-2"
+   ]
+  },
+  {
+   "origen": "art-9-ap-7",
+   "frase": "artículo 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-1"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-2"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-3"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-4"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-5"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-6"
+   ]
+  },
+  {
+   "origen": "art-9-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-9-ap-7"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-1"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-2"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-3"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-4"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-5"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-6"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-7"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-8"
+   ]
+  },
+  {
+   "origen": "art-9-ap-10",
+   "frase": "apartados 1 a 9",
+   "destinos": [
+    "art-9-ap-9"
+   ]
+  },
+  {
+   "origen": "art-10-ap-1",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-2"
+   ]
+  },
+  {
+   "origen": "art-10-ap-1",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-3"
+   ]
+  },
+  {
+   "origen": "art-10-ap-1",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-4"
+   ]
+  },
+  {
+   "origen": "art-10-ap-1",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-5"
+   ]
+  },
+  {
+   "origen": "art-10-ap-5",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-10-ap-2"
+   ]
+  },
+  {
+   "origen": "art-10-ap-6",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-2"
+   ]
+  },
+  {
+   "origen": "art-10-ap-6",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-3"
+   ]
+  },
+  {
+   "origen": "art-10-ap-6",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-4"
+   ]
+  },
+  {
+   "origen": "art-10-ap-6",
+   "frase": "apartados 2 a 5",
+   "destinos": [
+    "art-10-ap-5"
+   ]
+  },
+  {
+   "origen": "art-11-ap-1",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-11-ap-2",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-11-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-11-ap-1"
+   ]
+  },
+  {
+   "origen": "art-11-ap-3",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-11-ap-3",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-12-ap-2",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-12-ap-2",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "art-12-ap-2",
+   "frase": "artículo 26, apartado 5",
+   "destinos": [
+    "art-26-ap-5"
+   ]
+  },
+  {
+   "origen": "art-12-ap-3",
+   "frase": "artículo 14, apartado 5",
+   "destinos": [
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "art-12-ap-3",
+   "frase": "anexo III, punto 1",
+   "destinos": [
+    "anx-III-p-1"
+   ]
+  },
+  {
+   "origen": "art-13-ap-3",
+   "frase": "artículo 15",
+   "destinos": [
+    "art-15-ap-1",
+    "art-15-ap-2",
+    "art-15-ap-3",
+    "art-15-ap-4",
+    "art-15-ap-5"
+   ]
+  },
+  {
+   "origen": "art-13-ap-3",
+   "frase": "artículo 9, apartado 2",
+   "destinos": [
+    "art-9-ap-2"
+   ]
+  },
+  {
+   "origen": "art-13-ap-3",
+   "frase": "artículo 14",
+   "destinos": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "art-13-ap-3",
+   "frase": "artículo 12",
+   "destinos": [
+    "art-12-ap-1",
+    "art-12-ap-2",
+    "art-12-ap-3"
+   ]
+  },
+  {
+   "origen": "art-14-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-14-ap-1"
+   ]
+  },
+  {
+   "origen": "art-14-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-14-ap-2"
+   ]
+  },
+  {
+   "origen": "art-14-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-14-ap-3"
+   ]
+  },
+  {
+   "origen": "art-14-ap-5",
+   "frase": "anexo III, punto 1",
+   "destinos": [
+    "anx-III-p-1"
+   ]
+  },
+  {
+   "origen": "art-14-ap-5",
+   "frase": "apartado 3 del presente art",
+   "destinos": [
+    "art-14-ap-3"
+   ]
+  },
+  {
+   "origen": "art-15-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-15-ap-1"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 18",
+   "destinos": [
+    "art-18-ap-1",
+    "art-18-ap-2",
+    "art-18-ap-3"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 19",
+   "destinos": [
+    "art-19-ap-1",
+    "art-19-ap-2"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 48",
+   "destinos": [
+    "art-48-ap-1",
+    "art-48-ap-2",
+    "art-48-ap-3",
+    "art-48-ap-4",
+    "art-48-ap-5"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 49, apartado 1",
+   "destinos": [
+    "art-49-ap-1"
+   ]
+  },
+  {
+   "origen": "art-16",
+   "frase": "artículo 20",
+   "destinos": [
+    "art-20-ap-1",
+    "art-20-ap-2"
+   ]
+  },
+  {
+   "origen": "art-17-ap-1",
+   "frase": "artículo 9",
+   "destinos": [
+    "art-9-ap-1",
+    "art-9-ap-2",
+    "art-9-ap-3",
+    "art-9-ap-4",
+    "art-9-ap-5",
+    "art-9-ap-6",
+    "art-9-ap-7",
+    "art-9-ap-8",
+    "art-9-ap-9",
+    "art-9-ap-10"
+   ]
+  },
+  {
+   "origen": "art-17-ap-1",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "art-17-ap-1",
+   "frase": "artículo 73",
+   "destinos": [
+    "art-73-ap-1",
+    "art-73-ap-2",
+    "art-73-ap-3",
+    "art-73-ap-4",
+    "art-73-ap-5",
+    "art-73-ap-6",
+    "art-73-ap-7",
+    "art-73-ap-8",
+    "art-73-ap-9",
+    "art-73-ap-10",
+    "art-73-ap-11"
+   ]
+  },
+  {
+   "origen": "art-17-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-17-ap-1"
+   ]
+  },
+  {
+   "origen": "art-17-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-17-ap-1"
+   ]
+  },
+  {
+   "origen": "art-17-ap-4",
+   "frase": "artículo 40",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-17-ap-4",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-17-ap-1"
+   ]
+  },
+  {
+   "origen": "art-18-ap-1",
+   "frase": "artículo 11",
+   "destinos": [
+    "art-11-ap-1",
+    "art-11-ap-2",
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-18-ap-1",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "art-18-ap-1",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-18-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-18-ap-1"
+   ]
+  },
+  {
+   "origen": "art-19-ap-1",
+   "frase": "artículo 12, apartado 1",
+   "destinos": [
+    "art-12-ap-1"
+   ]
+  },
+  {
+   "origen": "art-20-ap-2",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-20-ap-2",
+   "frase": "artículo 44",
+   "destinos": [
+    "art-44-ap-1",
+    "art-44-ap-2",
+    "art-44-ap-3"
+   ]
+  },
+  {
+   "origen": "art-21-ap-2",
+   "frase": "artículo 12, apartado 1",
+   "destinos": [
+    "art-12-ap-1"
+   ]
+  },
+  {
+   "origen": "art-21-ap-3",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "artículo 11",
+   "destinos": [
+    "art-11-ap-1",
+    "art-11-ap-2",
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "artículo 74, apartado 10",
+   "destinos": [
+    "art-74-ap-10"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "artículo 12, apartado 1",
+   "destinos": [
+    "art-12-ap-1"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "artículo 49, apartado 1",
+   "destinos": [
+    "art-49-ap-1"
+   ]
+  },
+  {
+   "origen": "art-22-ap-3",
+   "frase": "anexo VIII, sección A, punto 3",
+   "destinos": [
+    "anx-VIII-sec-A-p-3"
+   ]
+  },
+  {
+   "origen": "art-23-ap-1",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-23-ap-1",
+   "frase": "artículo 11",
+   "destinos": [
+    "art-11-ap-1",
+    "art-11-ap-2",
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-23-ap-1",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-23-ap-1",
+   "frase": "artículo 22, apartado 1",
+   "destinos": [
+    "art-22-ap-1"
+   ]
+  },
+  {
+   "origen": "art-23-ap-1",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-23-ap-2",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-23-ap-5",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-23-ap-6",
+   "frase": "apartado 5",
+   "destinos": [
+    "art-23-ap-5"
+   ]
+  },
+  {
+   "origen": "art-24-ap-1",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-24-ap-1",
+   "frase": "artículo 16",
+   "destinos": [
+    "art-16"
+   ]
+  },
+  {
+   "origen": "art-24-ap-1",
+   "frase": "artículo 23, apartado 3",
+   "destinos": [
+    "art-23-ap-3"
+   ]
+  },
+  {
+   "origen": "art-24-ap-2",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-24-ap-4",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-24-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-24-ap-1"
+   ]
+  },
+  {
+   "origen": "art-24-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-24-ap-2"
+   ]
+  },
+  {
+   "origen": "art-24-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-24-ap-3"
+   ]
+  },
+  {
+   "origen": "art-24-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-24-ap-4"
+   ]
+  },
+  {
+   "origen": "art-25-ap-1",
+   "frase": "artículo 16",
+   "destinos": [
+    "art-16"
+   ]
+  },
+  {
+   "origen": "art-25-ap-1",
+   "frase": "artículo 6",
+   "destinos": [
+    "art-6-ap-1",
+    "art-6-ap-2",
+    "art-6-ap-3",
+    "art-6-ap-4",
+    "art-6-ap-5",
+    "art-6-ap-6",
+    "art-6-ap-7",
+    "art-6-ap-8"
+   ]
+  },
+  {
+   "origen": "art-25-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-25-ap-1"
+   ]
+  },
+  {
+   "origen": "art-25-ap-3",
+   "frase": "artículo 16",
+   "destinos": [
+    "art-16"
+   ]
+  },
+  {
+   "origen": "art-25-ap-3",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-25-ap-5",
+   "frase": "apartados 2 y 3",
+   "destinos": [
+    "art-25-ap-2"
+   ]
+  },
+  {
+   "origen": "art-25-ap-5",
+   "frase": "apartados 2 y 3",
+   "destinos": [
+    "art-25-ap-3"
+   ]
+  },
+  {
+   "origen": "art-26-ap-1",
+   "frase": "apartados 3 y 6",
+   "destinos": [
+    "art-26-ap-3"
+   ]
+  },
+  {
+   "origen": "art-26-ap-1",
+   "frase": "apartados 3 y 6",
+   "destinos": [
+    "art-26-ap-6"
+   ]
+  },
+  {
+   "origen": "art-26-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-26-ap-1"
+   ]
+  },
+  {
+   "origen": "art-26-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-26-ap-2"
+   ]
+  },
+  {
+   "origen": "art-26-ap-4",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-26-ap-1"
+   ]
+  },
+  {
+   "origen": "art-26-ap-4",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-26-ap-2"
+   ]
+  },
+  {
+   "origen": "art-26-ap-5",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "art-26-ap-5",
+   "frase": "artículo 79, apartado 1",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-26-ap-5",
+   "frase": "artículo 73",
+   "destinos": [
+    "art-73-ap-1",
+    "art-73-ap-2",
+    "art-73-ap-3",
+    "art-73-ap-4",
+    "art-73-ap-5",
+    "art-73-ap-6",
+    "art-73-ap-7",
+    "art-73-ap-8",
+    "art-73-ap-9",
+    "art-73-ap-10",
+    "art-73-ap-11"
+   ]
+  },
+  {
+   "origen": "art-26-ap-8",
+   "frase": "artículo 49",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-26-ap-8",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-26-ap-9",
+   "frase": "artículo 13",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-26-ap-11",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-26-ap-11",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-27-ap-1",
+   "frase": "artículo 6, apartado 2",
+   "destinos": [
+    "art-6-ap-2"
+   ]
+  },
+  {
+   "origen": "art-27-ap-1",
+   "frase": "artículo 13",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-27-ap-1",
+   "frase": "anexo III, punto 2",
+   "destinos": [
+    "anx-III-p-2"
+   ]
+  },
+  {
+   "origen": "art-27-ap-1",
+   "frase": "anexo III, punto 5",
+   "destinos": [
+    "anx-III-p-5"
+   ]
+  },
+  {
+   "origen": "art-27-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-27-ap-1"
+   ]
+  },
+  {
+   "origen": "art-27-ap-3",
+   "frase": "artículo 46, apartado 1",
+   "destinos": [
+    "art-46-ap-1"
+   ]
+  },
+  {
+   "origen": "art-27-ap-3",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-27-ap-1"
+   ]
+  },
+  {
+   "origen": "art-27-ap-3",
+   "frase": "apartado 5 del presente art",
+   "destinos": [
+    "art-27-ap-5"
+   ]
+  },
+  {
+   "origen": "art-27-ap-4",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-27-ap-1"
+   ]
+  },
+  {
+   "origen": "art-28-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-28-ap-1"
+   ]
+  },
+  {
+   "origen": "art-28-ap-6",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-29-ap-2",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-29-ap-3",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-29-ap-4",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-29-ap-4",
+   "frase": "apartados 2 y 3 del presente art",
+   "destinos": [
+    "art-29-ap-2"
+   ]
+  },
+  {
+   "origen": "art-29-ap-4",
+   "frase": "apartados 2 y 3 del presente art",
+   "destinos": [
+    "art-29-ap-3"
+   ]
+  },
+  {
+   "origen": "art-30-ap-1",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-30-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-30-ap-1"
+   ]
+  },
+  {
+   "origen": "art-30-ap-3",
+   "frase": "artículo 29, apartado 2",
+   "destinos": [
+    "art-29-ap-2"
+   ]
+  },
+  {
+   "origen": "art-30-ap-3",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-30-ap-3",
+   "frase": "apartado 2 del presente art",
+   "destinos": [
+    "art-30-ap-2"
+   ]
+  },
+  {
+   "origen": "art-30-ap-4",
+   "frase": "artículo 29, apartado 2",
+   "destinos": [
+    "art-29-ap-2"
+   ]
+  },
+  {
+   "origen": "art-30-ap-4",
+   "frase": "artículo 29, apartado 3",
+   "destinos": [
+    "art-29-ap-3"
+   ]
+  },
+  {
+   "origen": "art-31-ap-7",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-31-ap-12",
+   "frase": "artículo 38",
+   "destinos": [
+    "art-38-ap-1",
+    "art-38-ap-2",
+    "art-38-ap-3"
+   ]
+  },
+  {
+   "origen": "art-32",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-33-ap-1",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-34-ap-1",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-34-ap-3",
+   "frase": "artículo 28",
+   "destinos": [
+    "art-28-ap-1",
+    "art-28-ap-2",
+    "art-28-ap-3",
+    "art-28-ap-4",
+    "art-28-ap-5",
+    "art-28-ap-6",
+    "art-28-ap-7"
+   ]
+  },
+  {
+   "origen": "art-36-ap-1",
+   "frase": "artículo 30, apartado 2",
+   "destinos": [
+    "art-30-ap-2"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "artículos 29 y 30",
+   "destinos": [
+    "art-29-ap-1",
+    "art-29-ap-2",
+    "art-29-ap-3",
+    "art-29-ap-4"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "artículos 29 y 30",
+   "destinos": [
+    "art-30-ap-1",
+    "art-30-ap-2",
+    "art-30-ap-3",
+    "art-30-ap-4",
+    "art-30-ap-5"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-3"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-4"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-5"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-6"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-7"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-8"
+   ]
+  },
+  {
+   "origen": "art-36-ap-2",
+   "frase": "apartados 3 a 9",
+   "destinos": [
+    "art-36-ap-9"
+   ]
+  },
+  {
+   "origen": "art-36-ap-4",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-37-ap-1",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-37-ap-3",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-37-ap-4",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-38-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-38-ap-1"
+   ]
+  },
+  {
+   "origen": "art-39",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-40-ap-2",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-41-ap-1",
+   "frase": "artículo 67",
+   "destinos": [
+    "art-67-ap-1",
+    "art-67-ap-2",
+    "art-67-ap-3",
+    "art-67-ap-4",
+    "art-67-ap-5",
+    "art-67-ap-6",
+    "art-67-ap-7",
+    "art-67-ap-8",
+    "art-67-ap-9",
+    "art-67-ap-10"
+   ]
+  },
+  {
+   "origen": "art-41-ap-1",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-41-ap-2",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-41-ap-1"
+   ]
+  },
+  {
+   "origen": "art-41-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-41-ap-1"
+   ]
+  },
+  {
+   "origen": "art-41-ap-4",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-41-ap-1"
+   ]
+  },
+  {
+   "origen": "art-41-ap-5",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-41-ap-1"
+   ]
+  },
+  {
+   "origen": "art-42-ap-1",
+   "frase": "artículo 10, apartado 4",
+   "destinos": [
+    "art-10-ap-4"
+   ]
+  },
+  {
+   "origen": "art-42-ap-2",
+   "frase": "artículo 15",
+   "destinos": [
+    "art-15-ap-1",
+    "art-15-ap-2",
+    "art-15-ap-3",
+    "art-15-ap-4",
+    "art-15-ap-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "artículo 40",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "artículo 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "artículo 74, apartado 8",
+   "destinos": [
+    "art-74-ap-8"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "anexo III, punto 1",
+   "destinos": [
+    "anx-III-p-1"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "anexo VI",
+   "destinos": [
+    "anx-VI"
+   ]
+  },
+  {
+   "origen": "art-43-ap-1",
+   "frase": "anexo VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-2",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-43-ap-2",
+   "frase": "anexo VI",
+   "destinos": [
+    "anx-VI"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "artículo 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "anexo VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "apartados 4, 5, 10 y 11",
+   "destinos": [
+    "art-43-ap-4"
+   ]
+  },
+  {
+   "origen": "art-43-ap-3",
+   "frase": "apartados 4, 5, 10 y 11",
+   "destinos": [
+    "art-43-ap-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-4",
+   "frase": "anexo IV, punto 2",
+   "destinos": [
+    "anx-IV-p-2"
+   ]
+  },
+  {
+   "origen": "art-43-ap-5",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-43-ap-5",
+   "frase": "anexos VI y VII",
+   "destinos": [
+    "anx-VI"
+   ]
+  },
+  {
+   "origen": "art-43-ap-5",
+   "frase": "anexos VI y VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "anexo VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "anexo VI",
+   "destinos": [
+    "anx-VI"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "apartados 1 y 2 del presente art",
+   "destinos": [
+    "art-43-ap-1"
+   ]
+  },
+  {
+   "origen": "art-43-ap-6",
+   "frase": "apartados 1 y 2 del presente art",
+   "destinos": [
+    "art-43-ap-2"
+   ]
+  },
+  {
+   "origen": "art-44-ap-1",
+   "frase": "anexo VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-44-ap-2",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-44-ap-2",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-45-ap-1",
+   "frase": "anexo VII",
+   "destinos": [
+    "anx-VII-p-1",
+    "anx-VII-p-2",
+    "anx-VII-p-3",
+    "anx-VII-p-4",
+    "anx-VII-p-5"
+   ]
+  },
+  {
+   "origen": "art-45-ap-4",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-46-ap-1",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-46-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-46-ap-1"
+   ]
+  },
+  {
+   "origen": "art-46-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-46-ap-1"
+   ]
+  },
+  {
+   "origen": "art-46-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-46-ap-1"
+   ]
+  },
+  {
+   "origen": "art-46-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-46-ap-2"
+   ]
+  },
+  {
+   "origen": "art-46-ap-4",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-46-ap-3"
+   ]
+  },
+  {
+   "origen": "art-46-ap-4",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-46-ap-1"
+   ]
+  },
+  {
+   "origen": "art-46-ap-5",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-46-ap-3"
+   ]
+  },
+  {
+   "origen": "art-46-ap-7",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-47-ap-2",
+   "frase": "anexo V",
+   "destinos": [
+    "anx-V-intro",
+    "anx-V-p-1",
+    "anx-V-p-2",
+    "anx-V-p-3",
+    "anx-V-p-4",
+    "anx-V-p-5",
+    "anx-V-p-6",
+    "anx-V-p-7",
+    "anx-V-p-8"
+   ]
+  },
+  {
+   "origen": "art-47-ap-5",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-47-ap-5",
+   "frase": "anexo V",
+   "destinos": [
+    "anx-V-intro",
+    "anx-V-p-1",
+    "anx-V-p-2",
+    "anx-V-p-3",
+    "anx-V-p-4",
+    "anx-V-p-5",
+    "anx-V-p-6",
+    "anx-V-p-7",
+    "anx-V-p-8"
+   ]
+  },
+  {
+   "origen": "art-48-ap-4",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-49-ap-1",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-49-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-49-ap-1",
+   "frase": "anexo III, punto 2",
+   "destinos": [
+    "anx-III-p-2"
+   ]
+  },
+  {
+   "origen": "art-49-ap-2",
+   "frase": "artículo 6, apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-49-ap-2",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-49-ap-3",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-49-ap-3",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-49-ap-3",
+   "frase": "anexo III, punto 2",
+   "destinos": [
+    "anx-III-p-2"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "artículo 74, apartado 8",
+   "destinos": [
+    "art-74-ap-8"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "anexo VIII, sección A",
+   "destinos": [
+    "anx-VIII-sec-A-intro",
+    "anx-VIII-sec-A-p-1",
+    "anx-VIII-sec-A-p-2",
+    "anx-VIII-sec-A-p-3",
+    "anx-VIII-sec-A-p-4",
+    "anx-VIII-sec-A-p-5",
+    "anx-VIII-sec-A-p-6",
+    "anx-VIII-sec-A-p-7",
+    "anx-VIII-sec-A-p-8",
+    "anx-VIII-sec-A-p-9",
+    "anx-VIII-sec-A-p-10",
+    "anx-VIII-sec-A-p-11",
+    "anx-VIII-sec-A-p-12",
+    "anx-VIII-sec-A-p-13"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "anexo VIII, sección B",
+   "destinos": [
+    "anx-VIII-sec-B-intro",
+    "anx-VIII-sec-B-p-1",
+    "anx-VIII-sec-B-p-2",
+    "anx-VIII-sec-B-p-3",
+    "anx-VIII-sec-B-p-4",
+    "anx-VIII-sec-B-p-5",
+    "anx-VIII-sec-B-p-6",
+    "anx-VIII-sec-B-p-7",
+    "anx-VIII-sec-B-p-8",
+    "anx-VIII-sec-B-p-9"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "anexo VIII, sección C",
+   "destinos": [
+    "anx-VIII-sec-C-intro",
+    "anx-VIII-sec-C-p-1",
+    "anx-VIII-sec-C-p-2",
+    "anx-VIII-sec-C-p-3",
+    "anx-VIII-sec-C-p-4",
+    "anx-VIII-sec-C-p-5"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "anexo IX",
+   "destinos": [
+    "anx-IX-intro",
+    "anx-IX-p-1",
+    "anx-IX-p-2",
+    "anx-IX-p-3",
+    "anx-IX-p-4",
+    "anx-IX-p-5"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "apartados 1, 2 y 3 del presente art",
+   "destinos": [
+    "art-49-ap-1"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "apartados 1, 2 y 3 del presente art",
+   "destinos": [
+    "art-49-ap-2"
+   ]
+  },
+  {
+   "origen": "art-49-ap-4",
+   "frase": "apartados 1, 2 y 3 del presente art",
+   "destinos": [
+    "art-49-ap-3"
+   ]
+  },
+  {
+   "origen": "art-49-ap-5",
+   "frase": "anexo III, punto 2",
+   "destinos": [
+    "anx-III-p-2"
+   ]
+  },
+  {
+   "origen": "art-50-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-1"
+   ]
+  },
+  {
+   "origen": "art-50-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-2"
+   ]
+  },
+  {
+   "origen": "art-50-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-3"
+   ]
+  },
+  {
+   "origen": "art-50-ap-5",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-4"
+   ]
+  },
+  {
+   "origen": "art-50-ap-6",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-1"
+   ]
+  },
+  {
+   "origen": "art-50-ap-6",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-2"
+   ]
+  },
+  {
+   "origen": "art-50-ap-6",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-3"
+   ]
+  },
+  {
+   "origen": "art-50-ap-6",
+   "frase": "apartados 1 a 4",
+   "destinos": [
+    "art-50-ap-4"
+   ]
+  },
+  {
+   "origen": "art-50-ap-7",
+   "frase": "artículo 56, apartado 6",
+   "destinos": [
+    "art-56-ap-6"
+   ]
+  },
+  {
+   "origen": "art-50-ap-7",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-51-ap-1",
+   "frase": "anexo XIII",
+   "destinos": [
+    "anx-XIII"
+   ]
+  },
+  {
+   "origen": "art-51-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-51-ap-1"
+   ]
+  },
+  {
+   "origen": "art-51-ap-3",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-51-ap-3",
+   "frase": "apartados 1 y 2 del presente art",
+   "destinos": [
+    "art-51-ap-1"
+   ]
+  },
+  {
+   "origen": "art-51-ap-3",
+   "frase": "apartados 1 y 2 del presente art",
+   "destinos": [
+    "art-51-ap-2"
+   ]
+  },
+  {
+   "origen": "art-52-ap-1",
+   "frase": "artículo 51, apartado 1",
+   "destinos": [
+    "art-51-ap-1"
+   ]
+  },
+  {
+   "origen": "art-52-ap-2",
+   "frase": "artículo 51, apartado 1",
+   "destinos": [
+    "art-51-ap-1"
+   ]
+  },
+  {
+   "origen": "art-52-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-52-ap-2"
+   ]
+  },
+  {
+   "origen": "art-52-ap-4",
+   "frase": "artículo 90, apartado 1",
+   "destinos": [
+    "art-90-ap-1"
+   ]
+  },
+  {
+   "origen": "art-52-ap-4",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-52-ap-4",
+   "frase": "anexo XIII",
+   "destinos": [
+    "anx-XIII"
+   ]
+  },
+  {
+   "origen": "art-52-ap-5",
+   "frase": "anexo XIII",
+   "destinos": [
+    "anx-XIII"
+   ]
+  },
+  {
+   "origen": "art-52-ap-5",
+   "frase": "apartado 4",
+   "destinos": [
+    "art-52-ap-4"
+   ]
+  },
+  {
+   "origen": "art-53-ap-1",
+   "frase": "anexo XI",
+   "destinos": [
+    "anx-XI-sec-1-intro",
+    "anx-XI-sec-1-p-1",
+    "anx-XI-sec-1-p-2",
+    "anx-XI-sec-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-1",
+   "frase": "anexo XII",
+   "destinos": [
+    "anx-XII-intro",
+    "anx-XII-p-1",
+    "anx-XII-p-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-53-ap-1"
+   ]
+  },
+  {
+   "origen": "art-53-ap-4",
+   "frase": "artículo 56",
+   "destinos": [
+    "art-56-ap-1",
+    "art-56-ap-2",
+    "art-56-ap-3",
+    "art-56-ap-4",
+    "art-56-ap-5",
+    "art-56-ap-6",
+    "art-56-ap-7",
+    "art-56-ap-8",
+    "art-56-ap-9"
+   ]
+  },
+  {
+   "origen": "art-53-ap-4",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-53-ap-1"
+   ]
+  },
+  {
+   "origen": "art-53-ap-5",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-53-ap-5",
+   "frase": "anexo XI",
+   "destinos": [
+    "anx-XI-sec-1-intro",
+    "anx-XI-sec-1-p-1",
+    "anx-XI-sec-1-p-2",
+    "anx-XI-sec-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-6",
+   "frase": "artículo 97, apartado 2",
+   "destinos": [
+    "art-97-ap-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-6",
+   "frase": "anexos XI y XII",
+   "destinos": [
+    "anx-XI-sec-1-intro",
+    "anx-XI-sec-1-p-1",
+    "anx-XI-sec-1-p-2",
+    "anx-XI-sec-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-6",
+   "frase": "anexos XI y XII",
+   "destinos": [
+    "anx-XII-intro",
+    "anx-XII-p-1",
+    "anx-XII-p-2"
+   ]
+  },
+  {
+   "origen": "art-53-ap-7",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-54-ap-3",
+   "frase": "artículo 53",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-54-ap-3",
+   "frase": "artículo 55",
+   "destinos": [
+    "art-55-ap-1",
+    "art-55-ap-2",
+    "art-55-ap-3"
+   ]
+  },
+  {
+   "origen": "art-54-ap-3",
+   "frase": "anexo XI",
+   "destinos": [
+    "anx-XI-sec-1-intro",
+    "anx-XI-sec-1-p-1",
+    "anx-XI-sec-1-p-2",
+    "anx-XI-sec-2"
+   ]
+  },
+  {
+   "origen": "art-55-ap-1",
+   "frase": "artículos 53 y 54",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-55-ap-1",
+   "frase": "artículos 53 y 54",
+   "destinos": [
+    "art-54-ap-1",
+    "art-54-ap-2",
+    "art-54-ap-3",
+    "art-54-ap-4",
+    "art-54-ap-5",
+    "art-54-ap-6"
+   ]
+  },
+  {
+   "origen": "art-55-ap-2",
+   "frase": "artículo 56",
+   "destinos": [
+    "art-56-ap-1",
+    "art-56-ap-2",
+    "art-56-ap-3",
+    "art-56-ap-4",
+    "art-56-ap-5",
+    "art-56-ap-6",
+    "art-56-ap-7",
+    "art-56-ap-8",
+    "art-56-ap-9"
+   ]
+  },
+  {
+   "origen": "art-55-ap-2",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-55-ap-1"
+   ]
+  },
+  {
+   "origen": "art-55-ap-3",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-56-ap-2",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-56-ap-2",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-55-ap-1",
+    "art-55-ap-2",
+    "art-55-ap-3"
+   ]
+  },
+  {
+   "origen": "art-56-ap-2",
+   "frase": "artículo 53, apartado 1",
+   "destinos": [
+    "art-53-ap-1"
+   ]
+  },
+  {
+   "origen": "art-56-ap-6",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-56-ap-6",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-55-ap-1",
+    "art-55-ap-2",
+    "art-55-ap-3"
+   ]
+  },
+  {
+   "origen": "art-56-ap-6",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-56-ap-7",
+   "frase": "artículo 53",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-55-ap-1",
+    "art-55-ap-2",
+    "art-55-ap-3"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "apartado 7",
+   "destinos": [
+    "art-56-ap-7"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "apartado 6 del presente art",
+   "destinos": [
+    "art-56-ap-6"
+   ]
+  },
+  {
+   "origen": "art-56-ap-9",
+   "frase": "apartado 2 del presente art",
+   "destinos": [
+    "art-56-ap-2"
+   ]
+  },
+  {
+   "origen": "art-57-ap-4",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-57-ap-1"
+   ]
+  },
+  {
+   "origen": "art-57-ap-4",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-57-ap-2"
+   ]
+  },
+  {
+   "origen": "art-57-ap-5",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-57-ap-1"
+   ]
+  },
+  {
+   "origen": "art-57-ap-8",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-57-ap-17",
+   "frase": "artículo 62, apartado 1",
+   "destinos": [
+    "art-62-ap-1"
+   ]
+  },
+  {
+   "origen": "art-58-ap-1",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-58-ap-2",
+   "frase": "artículo 95",
+   "destinos": [
+    "art-95-ap-1",
+    "art-95-ap-2",
+    "art-95-ap-3",
+    "art-95-ap-4"
+   ]
+  },
+  {
+   "origen": "art-58-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-58-ap-1"
+   ]
+  },
+  {
+   "origen": "art-59-ap-1",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-59-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-59-ap-1"
+   ]
+  },
+  {
+   "origen": "art-59-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-59-ap-1"
+   ]
+  },
+  {
+   "origen": "art-60-ap-1",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-60-ap-1",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-60-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-60-ap-1",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-60-ap-2",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "artículo 71, apartado 4",
+   "destinos": [
+    "art-71-ap-4"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "artículo 49, apartado 4",
+   "destinos": [
+    "art-49-ap-4"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "artículo 49, apartado 5",
+   "destinos": [
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "artículo 13",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "artículo 61",
+   "destinos": [
+    "art-61-ap-1",
+    "art-61-ap-2"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "anexo IX",
+   "destinos": [
+    "anx-IX-intro",
+    "anx-IX-p-1",
+    "anx-IX-p-2",
+    "anx-IX-p-3",
+    "anx-IX-p-4",
+    "anx-IX-p-5"
+   ]
+  },
+  {
+   "origen": "art-60-ap-4",
+   "frase": "anexo III, punto 2",
+   "destinos": [
+    "anx-III-p-2"
+   ]
+  },
+  {
+   "origen": "art-60-ap-6",
+   "frase": "artículo 75",
+   "destinos": [
+    "art-75-ap-1",
+    "art-75-ap-2",
+    "art-75-ap-3"
+   ]
+  },
+  {
+   "origen": "art-60-ap-7",
+   "frase": "artículo 73",
+   "destinos": [
+    "art-73-ap-1",
+    "art-73-ap-2",
+    "art-73-ap-3",
+    "art-73-ap-4",
+    "art-73-ap-5",
+    "art-73-ap-6",
+    "art-73-ap-7",
+    "art-73-ap-8",
+    "art-73-ap-9",
+    "art-73-ap-10",
+    "art-73-ap-11"
+   ]
+  },
+  {
+   "origen": "art-61-ap-1",
+   "frase": "artículo 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-61-ap-1",
+   "frase": "artículo 60, apartado 4",
+   "destinos": [
+    "art-60-ap-4"
+   ]
+  },
+  {
+   "origen": "art-62-ap-2",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-63-ap-1",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-9-ap-1",
+    "art-9-ap-2",
+    "art-9-ap-3",
+    "art-9-ap-4",
+    "art-9-ap-5",
+    "art-9-ap-6",
+    "art-9-ap-7",
+    "art-9-ap-8",
+    "art-9-ap-9",
+    "art-9-ap-10"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-10-ap-1",
+    "art-10-ap-2",
+    "art-10-ap-3",
+    "art-10-ap-4",
+    "art-10-ap-5",
+    "art-10-ap-6"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-11-ap-1",
+    "art-11-ap-2",
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-12-ap-1",
+    "art-12-ap-2",
+    "art-12-ap-3"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-15-ap-1",
+    "art-15-ap-2",
+    "art-15-ap-3",
+    "art-15-ap-4",
+    "art-15-ap-5"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "artículos 9, 10, 11, 12, 13, 14, 15, 72 y 73",
+   "destinos": [
+    "art-73-ap-1",
+    "art-73-ap-2",
+    "art-73-ap-3",
+    "art-73-ap-4",
+    "art-73-ap-5",
+    "art-73-ap-6",
+    "art-73-ap-7",
+    "art-73-ap-8",
+    "art-73-ap-9",
+    "art-73-ap-10",
+    "art-73-ap-11"
+   ]
+  },
+  {
+   "origen": "art-63-ap-2",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-63-ap-1"
+   ]
+  },
+  {
+   "origen": "art-65-ap-4",
+   "frase": "artículo 66",
+   "destinos": [
+    "art-66"
+   ]
+  },
+  {
+   "origen": "art-65-ap-6",
+   "frase": "artículo 67",
+   "destinos": [
+    "art-67-ap-1",
+    "art-67-ap-2",
+    "art-67-ap-3",
+    "art-67-ap-4",
+    "art-67-ap-5",
+    "art-67-ap-6",
+    "art-67-ap-7",
+    "art-67-ap-8",
+    "art-67-ap-9",
+    "art-67-ap-10"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 74, apartado 11",
+   "destinos": [
+    "art-74-ap-11"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 46",
+   "destinos": [
+    "art-46-ap-1",
+    "art-46-ap-2",
+    "art-46-ap-3",
+    "art-46-ap-4",
+    "art-46-ap-5",
+    "art-46-ap-6",
+    "art-46-ap-7"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículos 57, 59 y 60",
+   "destinos": [
+    "art-57-ap-1",
+    "art-57-ap-2",
+    "art-57-ap-3",
+    "art-57-ap-4",
+    "art-57-ap-5",
+    "art-57-ap-6",
+    "art-57-ap-7",
+    "art-57-ap-8",
+    "art-57-ap-9",
+    "art-57-ap-10",
+    "art-57-ap-11",
+    "art-57-ap-12",
+    "art-57-ap-13",
+    "art-57-ap-14",
+    "art-57-ap-15",
+    "art-57-ap-16",
+    "art-57-ap-17"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículos 57, 59 y 60",
+   "destinos": [
+    "art-59-ap-1",
+    "art-59-ap-2",
+    "art-59-ap-3"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículos 57, 59 y 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 112",
+   "destinos": [
+    "art-112-ap-1",
+    "art-112-ap-2",
+    "art-112-ap-3",
+    "art-112-ap-4",
+    "art-112-ap-5",
+    "art-112-ap-6",
+    "art-112-ap-7",
+    "art-112-ap-8",
+    "art-112-ap-9",
+    "art-112-ap-10",
+    "art-112-ap-11",
+    "art-112-ap-12",
+    "art-112-ap-13"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 73",
+   "destinos": [
+    "art-73-ap-1",
+    "art-73-ap-2",
+    "art-73-ap-3",
+    "art-73-ap-4",
+    "art-73-ap-5",
+    "art-73-ap-6",
+    "art-73-ap-7",
+    "art-73-ap-8",
+    "art-73-ap-9",
+    "art-73-ap-10",
+    "art-73-ap-11"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 7",
+   "destinos": [
+    "art-7-ap-1",
+    "art-7-ap-2",
+    "art-7-ap-3"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-66",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-67-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-67-ap-2"
+   ]
+  },
+  {
+   "origen": "art-67-ap-6",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-67-ap-2"
+   ]
+  },
+  {
+   "origen": "art-68-ap-1",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-68-ap-2",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-68-ap-3"
+   ]
+  },
+  {
+   "origen": "art-68-ap-3",
+   "frase": "artículo 90",
+   "destinos": [
+    "art-90-ap-1",
+    "art-90-ap-2",
+    "art-90-ap-3"
+   ]
+  },
+  {
+   "origen": "art-68-ap-3",
+   "frase": "artículo 74, apartado 11",
+   "destinos": [
+    "art-74-ap-11"
+   ]
+  },
+  {
+   "origen": "art-68-ap-3",
+   "frase": "artículo 81",
+   "destinos": [
+    "art-81-ap-1",
+    "art-81-ap-2",
+    "art-81-ap-3"
+   ]
+  },
+  {
+   "origen": "art-68-ap-4",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-68-ap-3"
+   ]
+  },
+  {
+   "origen": "art-68-ap-5",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-68-ap-1"
+   ]
+  },
+  {
+   "origen": "art-69-ap-2",
+   "frase": "artículo 68, apartado 1",
+   "destinos": [
+    "art-68-ap-1"
+   ]
+  },
+  {
+   "origen": "art-69-ap-3",
+   "frase": "artículo 84",
+   "destinos": [
+    "art-84-ap-1",
+    "art-84-ap-2"
+   ]
+  },
+  {
+   "origen": "art-70-ap-5",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículo 6, apartado 2",
+   "destinos": [
+    "art-6-ap-2"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículos 49 y 60",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículos 49 y 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículo 6, apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículo 6, apartado 4",
+   "destinos": [
+    "art-6-ap-4"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "artículo 49",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "apartados 2 y 3 del presente art",
+   "destinos": [
+    "art-71-ap-2"
+   ]
+  },
+  {
+   "origen": "art-71-ap-1",
+   "frase": "apartados 2 y 3 del presente art",
+   "destinos": [
+    "art-71-ap-3"
+   ]
+  },
+  {
+   "origen": "art-71-ap-2",
+   "frase": "anexo VIII",
+   "destinos": [
+    "anx-VIII-sec-A-intro",
+    "anx-VIII-sec-A-p-1",
+    "anx-VIII-sec-A-p-2",
+    "anx-VIII-sec-A-p-3",
+    "anx-VIII-sec-A-p-4",
+    "anx-VIII-sec-A-p-5",
+    "anx-VIII-sec-A-p-6",
+    "anx-VIII-sec-A-p-7",
+    "anx-VIII-sec-A-p-8",
+    "anx-VIII-sec-A-p-9",
+    "anx-VIII-sec-A-p-10",
+    "anx-VIII-sec-A-p-11",
+    "anx-VIII-sec-A-p-12",
+    "anx-VIII-sec-A-p-13",
+    "anx-VIII-sec-B-intro",
+    "anx-VIII-sec-B-p-1",
+    "anx-VIII-sec-B-p-2",
+    "anx-VIII-sec-B-p-3",
+    "anx-VIII-sec-B-p-4",
+    "anx-VIII-sec-B-p-5",
+    "anx-VIII-sec-B-p-6",
+    "anx-VIII-sec-B-p-7",
+    "anx-VIII-sec-B-p-8",
+    "anx-VIII-sec-B-p-9",
+    "anx-VIII-sec-C-intro",
+    "anx-VIII-sec-C-p-1",
+    "anx-VIII-sec-C-p-2",
+    "anx-VIII-sec-C-p-3",
+    "anx-VIII-sec-C-p-4",
+    "anx-VIII-sec-C-p-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-3",
+   "frase": "artículo 49",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-3",
+   "frase": "anexo VIII, sección C",
+   "destinos": [
+    "anx-VIII-sec-C-intro",
+    "anx-VIII-sec-C-p-1",
+    "anx-VIII-sec-C-p-2",
+    "anx-VIII-sec-C-p-3",
+    "anx-VIII-sec-C-p-4",
+    "anx-VIII-sec-C-p-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-3",
+   "frase": "apartados 3 y 4",
+   "destinos": [
+    "art-71-ap-4"
+   ]
+  },
+  {
+   "origen": "art-71-ap-4",
+   "frase": "artículo 49, apartado 4",
+   "destinos": [
+    "art-49-ap-4"
+   ]
+  },
+  {
+   "origen": "art-71-ap-4",
+   "frase": "artículo 60, apartado 4",
+   "destinos": [
+    "art-60-ap-4"
+   ]
+  },
+  {
+   "origen": "art-71-ap-4",
+   "frase": "artículo 49",
+   "destinos": [
+    "art-49-ap-1",
+    "art-49-ap-2",
+    "art-49-ap-3",
+    "art-49-ap-4",
+    "art-49-ap-5"
+   ]
+  },
+  {
+   "origen": "art-71-ap-4",
+   "frase": "artículo 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-72-ap-3",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-72-ap-3",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "anexo III, punto 5",
+   "destinos": [
+    "anx-III-p-5"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-72-ap-1"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-72-ap-2"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-72-ap-3"
+   ]
+  },
+  {
+   "origen": "art-72-ap-4",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-72-ap-3"
+   ]
+  },
+  {
+   "origen": "art-73-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-73-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-3",
+   "frase": "artículo 3, punto 49",
+   "destinos": [
+    "art-3-ap-49"
+   ]
+  },
+  {
+   "origen": "art-73-ap-3",
+   "frase": "apartado 2 del presente art",
+   "destinos": [
+    "art-73-ap-2"
+   ]
+  },
+  {
+   "origen": "art-73-ap-3",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-73-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-4",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-73-ap-2"
+   ]
+  },
+  {
+   "origen": "art-73-ap-6",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-73-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-7",
+   "frase": "artículo 3, punto 49",
+   "destinos": [
+    "art-3-ap-49"
+   ]
+  },
+  {
+   "origen": "art-73-ap-7",
+   "frase": "artículo 77, apartado 1",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-7",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-73-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-8",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-73-ap-1"
+   ]
+  },
+  {
+   "origen": "art-73-ap-9",
+   "frase": "artículo 3, punto 49",
+   "destinos": [
+    "art-3-ap-49"
+   ]
+  },
+  {
+   "origen": "art-73-ap-9",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-73-ap-10",
+   "frase": "artículo 3, punto 49",
+   "destinos": [
+    "art-3-ap-49"
+   ]
+  },
+  {
+   "origen": "art-74-ap-1",
+   "frase": "artículo 2, apartado 1",
+   "destinos": [
+    "art-2-ap-1"
+   ]
+  },
+  {
+   "origen": "art-74-ap-3",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-74-ap-3",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "artículos 79 a 83",
+   "destinos": [
+    "art-79-ap-1",
+    "art-79-ap-2",
+    "art-79-ap-3",
+    "art-79-ap-4",
+    "art-79-ap-5",
+    "art-79-ap-6",
+    "art-79-ap-7",
+    "art-79-ap-8",
+    "art-79-ap-9"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "artículos 79 a 83",
+   "destinos": [
+    "art-80-ap-1",
+    "art-80-ap-2",
+    "art-80-ap-3",
+    "art-80-ap-4",
+    "art-80-ap-5",
+    "art-80-ap-6",
+    "art-80-ap-7",
+    "art-80-ap-8"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "artículos 79 a 83",
+   "destinos": [
+    "art-81-ap-1",
+    "art-81-ap-2",
+    "art-81-ap-3"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "artículos 79 a 83",
+   "destinos": [
+    "art-82-ap-1",
+    "art-82-ap-2",
+    "art-82-ap-3",
+    "art-82-ap-4",
+    "art-82-ap-5"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "artículos 79 a 83",
+   "destinos": [
+    "art-83-ap-1",
+    "art-83-ap-2"
+   ]
+  },
+  {
+   "origen": "art-74-ap-4",
+   "frase": "anexo I, sección A",
+   "destinos": [
+    "anx-I-sec-A"
+   ]
+  },
+  {
+   "origen": "art-74-ap-5",
+   "frase": "artículo 14, apartado 4",
+   "destinos": [
+    "art-14-ap-4"
+   ]
+  },
+  {
+   "origen": "art-74-ap-7",
+   "frase": "apartado 6",
+   "destinos": [
+    "art-74-ap-6"
+   ]
+  },
+  {
+   "origen": "art-74-ap-8",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-74-ap-10",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-74-ap-10",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-74-ap-14",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-75-ap-3",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-76-ap-2",
+   "frase": "artículo 58",
+   "destinos": [
+    "art-58-ap-1",
+    "art-58-ap-2",
+    "art-58-ap-3",
+    "art-58-ap-4"
+   ]
+  },
+  {
+   "origen": "art-76-ap-2",
+   "frase": "artículo 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-76-ap-2",
+   "frase": "artículo 60, apartado 4",
+   "destinos": [
+    "art-60-ap-4"
+   ]
+  },
+  {
+   "origen": "art-76-ap-3",
+   "frase": "artículos 60 y 61",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "art-76-ap-3",
+   "frase": "artículos 60 y 61",
+   "destinos": [
+    "art-61-ap-1",
+    "art-61-ap-2"
+   ]
+  },
+  {
+   "origen": "art-76-ap-4",
+   "frase": "artículo 60, apartado 4",
+   "destinos": [
+    "art-60-ap-4"
+   ]
+  },
+  {
+   "origen": "art-76-ap-4",
+   "frase": "apartado 3 del presente art",
+   "destinos": [
+    "art-76-ap-3"
+   ]
+  },
+  {
+   "origen": "art-76-ap-5",
+   "frase": "apartado 3",
+   "destinos": [
+    "art-76-ap-3"
+   ]
+  },
+  {
+   "origen": "art-77-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-77-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-77-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-77-ap-4",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-77-ap-4",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-78-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-78-ap-1"
+   ]
+  },
+  {
+   "origen": "art-78-ap-3",
+   "frase": "artículo 74",
+   "destinos": [
+    "art-74-ap-1",
+    "art-74-ap-2",
+    "art-74-ap-3",
+    "art-74-ap-4",
+    "art-74-ap-5",
+    "art-74-ap-6",
+    "art-74-ap-7",
+    "art-74-ap-8",
+    "art-74-ap-9",
+    "art-74-ap-10",
+    "art-74-ap-11",
+    "art-74-ap-12",
+    "art-74-ap-13",
+    "art-74-ap-14"
+   ]
+  },
+  {
+   "origen": "art-78-ap-3",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-78-ap-3",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "art-78-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-78-ap-1"
+   ]
+  },
+  {
+   "origen": "art-78-ap-3",
+   "frase": "apartados 1 y 2",
+   "destinos": [
+    "art-78-ap-2"
+   ]
+  },
+  {
+   "origen": "art-78-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-78-ap-1"
+   ]
+  },
+  {
+   "origen": "art-78-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-78-ap-2"
+   ]
+  },
+  {
+   "origen": "art-78-ap-4",
+   "frase": "apartados 1, 2 y 3",
+   "destinos": [
+    "art-78-ap-3"
+   ]
+  },
+  {
+   "origen": "art-79-ap-2",
+   "frase": "artículo 77, apartado 1",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-79-ap-2",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-79-ap-1"
+   ]
+  },
+  {
+   "origen": "art-79-ap-5",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-79-ap-2"
+   ]
+  },
+  {
+   "origen": "art-79-ap-6",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-79-ap-6",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-79-ap-6",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-79-ap-6",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-79-ap-6",
+   "frase": "apartado 5",
+   "destinos": [
+    "art-79-ap-5"
+   ]
+  },
+  {
+   "origen": "art-79-ap-8",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-79-ap-8",
+   "frase": "apartado 5 del presente art",
+   "destinos": [
+    "art-79-ap-5"
+   ]
+  },
+  {
+   "origen": "art-80-ap-1",
+   "frase": "artículo 6, apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "art-80-ap-4",
+   "frase": "artículo 99",
+   "destinos": [
+    "art-99-ap-1",
+    "art-99-ap-2",
+    "art-99-ap-3",
+    "art-99-ap-4",
+    "art-99-ap-5",
+    "art-99-ap-6",
+    "art-99-ap-7",
+    "art-99-ap-8",
+    "art-99-ap-9",
+    "art-99-ap-10",
+    "art-99-ap-11"
+   ]
+  },
+  {
+   "origen": "art-80-ap-4",
+   "frase": "apartado 2 del presente art",
+   "destinos": [
+    "art-80-ap-2"
+   ]
+  },
+  {
+   "origen": "art-80-ap-6",
+   "frase": "artículo 79",
+   "destinos": [
+    "art-79-ap-1",
+    "art-79-ap-2",
+    "art-79-ap-3",
+    "art-79-ap-4",
+    "art-79-ap-5",
+    "art-79-ap-6",
+    "art-79-ap-7",
+    "art-79-ap-8",
+    "art-79-ap-9"
+   ]
+  },
+  {
+   "origen": "art-80-ap-6",
+   "frase": "apartado 2 del presente art",
+   "destinos": [
+    "art-80-ap-2"
+   ]
+  },
+  {
+   "origen": "art-80-ap-6",
+   "frase": "apartados 5 a 9",
+   "destinos": [
+    "art-80-ap-5"
+   ]
+  },
+  {
+   "origen": "art-80-ap-6",
+   "frase": "apartados 5 a 9",
+   "destinos": [
+    "art-80-ap-7"
+   ]
+  },
+  {
+   "origen": "art-80-ap-6",
+   "frase": "apartados 5 a 9",
+   "destinos": [
+    "art-80-ap-8"
+   ]
+  },
+  {
+   "origen": "art-80-ap-7",
+   "frase": "artículo 99",
+   "destinos": [
+    "art-99-ap-1",
+    "art-99-ap-2",
+    "art-99-ap-3",
+    "art-99-ap-4",
+    "art-99-ap-5",
+    "art-99-ap-6",
+    "art-99-ap-7",
+    "art-99-ap-8",
+    "art-99-ap-9",
+    "art-99-ap-10",
+    "art-99-ap-11"
+   ]
+  },
+  {
+   "origen": "art-80-ap-7",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-80-ap-1"
+   ]
+  },
+  {
+   "origen": "art-80-ap-8",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-81-ap-1",
+   "frase": "artículo 79, apartado 5",
+   "destinos": [
+    "art-79-ap-5"
+   ]
+  },
+  {
+   "origen": "art-81-ap-1",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-81-ap-3",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-81-ap-3",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-82-ap-1",
+   "frase": "artículo 79",
+   "destinos": [
+    "art-79-ap-1",
+    "art-79-ap-2",
+    "art-79-ap-3",
+    "art-79-ap-4",
+    "art-79-ap-5",
+    "art-79-ap-6",
+    "art-79-ap-7",
+    "art-79-ap-8",
+    "art-79-ap-9"
+   ]
+  },
+  {
+   "origen": "art-82-ap-1",
+   "frase": "artículo 77, apartado 1",
+   "destinos": [
+    "art-77-ap-1"
+   ]
+  },
+  {
+   "origen": "art-82-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-82-ap-1"
+   ]
+  },
+  {
+   "origen": "art-82-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-82-ap-1"
+   ]
+  },
+  {
+   "origen": "art-83-ap-1",
+   "frase": "artículo 48",
+   "destinos": [
+    "art-48-ap-1",
+    "art-48-ap-2",
+    "art-48-ap-3",
+    "art-48-ap-4",
+    "art-48-ap-5"
+   ]
+  },
+  {
+   "origen": "art-83-ap-1",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-83-ap-1",
+   "frase": "artículo 71",
+   "destinos": [
+    "art-71-ap-1",
+    "art-71-ap-2",
+    "art-71-ap-3",
+    "art-71-ap-4",
+    "art-71-ap-5",
+    "art-71-ap-6"
+   ]
+  },
+  {
+   "origen": "art-83-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-83-ap-1"
+   ]
+  },
+  {
+   "origen": "art-84-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-84-ap-1"
+   ]
+  },
+  {
+   "origen": "art-86-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-86-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-86-ap-1"
+   ]
+  },
+  {
+   "origen": "art-86-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-86-ap-1"
+   ]
+  },
+  {
+   "origen": "art-88-ap-1",
+   "frase": "artículo 94",
+   "destinos": [
+    "art-94"
+   ]
+  },
+  {
+   "origen": "art-88-ap-2",
+   "frase": "artículo 75, apartado 3",
+   "destinos": [
+    "art-75-ap-3"
+   ]
+  },
+  {
+   "origen": "art-90-ap-1",
+   "frase": "artículo 51",
+   "destinos": [
+    "art-51-ap-1",
+    "art-51-ap-2",
+    "art-51-ap-3"
+   ]
+  },
+  {
+   "origen": "art-90-ap-2",
+   "frase": "artículos 91 a 94",
+   "destinos": [
+    "art-91-ap-1",
+    "art-91-ap-2",
+    "art-91-ap-3",
+    "art-91-ap-4",
+    "art-91-ap-5"
+   ]
+  },
+  {
+   "origen": "art-90-ap-2",
+   "frase": "artículos 91 a 94",
+   "destinos": [
+    "art-92-ap-1",
+    "art-92-ap-2",
+    "art-92-ap-3",
+    "art-92-ap-4",
+    "art-92-ap-5",
+    "art-92-ap-6",
+    "art-92-ap-7"
+   ]
+  },
+  {
+   "origen": "art-90-ap-2",
+   "frase": "artículos 91 a 94",
+   "destinos": [
+    "art-93-ap-1",
+    "art-93-ap-2",
+    "art-93-ap-3"
+   ]
+  },
+  {
+   "origen": "art-90-ap-2",
+   "frase": "artículos 91 a 94",
+   "destinos": [
+    "art-94"
+   ]
+  },
+  {
+   "origen": "art-91-ap-1",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-91-ap-1",
+   "frase": "artículos 53 y 55",
+   "destinos": [
+    "art-55-ap-1",
+    "art-55-ap-2",
+    "art-55-ap-3"
+   ]
+  },
+  {
+   "origen": "art-91-ap-3",
+   "frase": "artículo 68, apartado 2",
+   "destinos": [
+    "art-68-ap-2"
+   ]
+  },
+  {
+   "origen": "art-91-ap-4",
+   "frase": "artículo 101",
+   "destinos": [
+    "art-101-ap-1",
+    "art-101-ap-2",
+    "art-101-ap-3",
+    "art-101-ap-4",
+    "art-101-ap-5",
+    "art-101-ap-6"
+   ]
+  },
+  {
+   "origen": "art-92-ap-1",
+   "frase": "artículo 91",
+   "destinos": [
+    "art-91-ap-1",
+    "art-91-ap-2",
+    "art-91-ap-3",
+    "art-91-ap-4",
+    "art-91-ap-5"
+   ]
+  },
+  {
+   "origen": "art-92-ap-1",
+   "frase": "artículo 90, apartado 1",
+   "destinos": [
+    "art-90-ap-1"
+   ]
+  },
+  {
+   "origen": "art-92-ap-2",
+   "frase": "artículo 68",
+   "destinos": [
+    "art-68-ap-1",
+    "art-68-ap-2",
+    "art-68-ap-3",
+    "art-68-ap-4",
+    "art-68-ap-5"
+   ]
+  },
+  {
+   "origen": "art-92-ap-2",
+   "frase": "artículo 68, apartado 2",
+   "destinos": [
+    "art-68-ap-2"
+   ]
+  },
+  {
+   "origen": "art-92-ap-3",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-92-ap-1"
+   ]
+  },
+  {
+   "origen": "art-92-ap-4",
+   "frase": "artículo 101",
+   "destinos": [
+    "art-101-ap-1",
+    "art-101-ap-2",
+    "art-101-ap-3",
+    "art-101-ap-4",
+    "art-101-ap-5",
+    "art-101-ap-6"
+   ]
+  },
+  {
+   "origen": "art-92-ap-6",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-93-ap-1",
+   "frase": "artículos 53 y 54",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-93-ap-1",
+   "frase": "artículos 53 y 54",
+   "destinos": [
+    "art-54-ap-1",
+    "art-54-ap-2",
+    "art-54-ap-3",
+    "art-54-ap-4",
+    "art-54-ap-5",
+    "art-54-ap-6"
+   ]
+  },
+  {
+   "origen": "art-93-ap-1",
+   "frase": "artículo 92",
+   "destinos": [
+    "art-92-ap-1",
+    "art-92-ap-2",
+    "art-92-ap-3",
+    "art-92-ap-4",
+    "art-92-ap-5",
+    "art-92-ap-6",
+    "art-92-ap-7"
+   ]
+  },
+  {
+   "origen": "art-93-ap-3",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-93-ap-2"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-8-ap-1",
+    "art-8-ap-2"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-9-ap-1",
+    "art-9-ap-2",
+    "art-9-ap-3",
+    "art-9-ap-4",
+    "art-9-ap-5",
+    "art-9-ap-6",
+    "art-9-ap-7",
+    "art-9-ap-8",
+    "art-9-ap-9",
+    "art-9-ap-10"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-10-ap-1",
+    "art-10-ap-2",
+    "art-10-ap-3",
+    "art-10-ap-4",
+    "art-10-ap-5",
+    "art-10-ap-6"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-11-ap-1",
+    "art-11-ap-2",
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-12-ap-1",
+    "art-12-ap-2",
+    "art-12-ap-3"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-13-ap-1",
+    "art-13-ap-2",
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 8 a 15",
+   "destinos": [
+    "art-15-ap-1",
+    "art-15-ap-2",
+    "art-15-ap-3",
+    "art-15-ap-4",
+    "art-15-ap-5"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículo 25",
+   "destinos": [
+    "art-25-ap-1",
+    "art-25-ap-2",
+    "art-25-ap-3",
+    "art-25-ap-4",
+    "art-25-ap-5"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículo 3, punto 1",
+   "destinos": [
+    "art-3-ap-1"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-40-ap-1",
+    "art-40-ap-2",
+    "art-40-ap-3"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "artículos 40 y 41",
+   "destinos": [
+    "art-41-ap-1",
+    "art-41-ap-2",
+    "art-41-ap-3",
+    "art-41-ap-4",
+    "art-41-ap-5",
+    "art-41-ap-6"
+   ]
+  },
+  {
+   "origen": "art-96-ap-1",
+   "frase": "anexo I",
+   "destinos": [
+    "anx-I-sec-A",
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 6, apartado 6",
+   "destinos": [
+    "art-6-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 7",
+   "destinos": [
+    "art-7-ap-1",
+    "art-7-ap-2",
+    "art-7-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 11, apartado 3",
+   "destinos": [
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 47, apartado 5",
+   "destinos": [
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 51, apartado 3",
+   "destinos": [
+    "art-51-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 52, apartado 4",
+   "destinos": [
+    "art-52-ap-4"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "artículo 53",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "apartados 1 y 3",
+   "destinos": [
+    "art-97-ap-1"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "apartados 1 y 3",
+   "destinos": [
+    "art-97-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "apartados 5 y 6",
+   "destinos": [
+    "art-97-ap-5"
+   ]
+  },
+  {
+   "origen": "art-97-ap-2",
+   "frase": "apartados 5 y 6",
+   "destinos": [
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 6",
+   "destinos": [
+    "art-6-ap-1",
+    "art-6-ap-2",
+    "art-6-ap-3",
+    "art-6-ap-4",
+    "art-6-ap-5",
+    "art-6-ap-6",
+    "art-6-ap-7",
+    "art-6-ap-8"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 7",
+   "destinos": [
+    "art-7-ap-1",
+    "art-7-ap-2",
+    "art-7-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 11, apartado 3",
+   "destinos": [
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 47, apartado 5",
+   "destinos": [
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 51, apartado 3",
+   "destinos": [
+    "art-51-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 52, apartado 4",
+   "destinos": [
+    "art-52-ap-4"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "artículo 53",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "apartados 6 y 7",
+   "destinos": [
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "apartados 1 y 3",
+   "destinos": [
+    "art-97-ap-1"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "apartados 5 y 6",
+   "destinos": [
+    "art-97-ap-5"
+   ]
+  },
+  {
+   "origen": "art-97-ap-3",
+   "frase": "apartados 5 y 6",
+   "destinos": [
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 6",
+   "destinos": [
+    "art-6-ap-1",
+    "art-6-ap-2",
+    "art-6-ap-3",
+    "art-6-ap-4",
+    "art-6-ap-5",
+    "art-6-ap-6",
+    "art-6-ap-7",
+    "art-6-ap-8"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 7",
+   "destinos": [
+    "art-7-ap-1",
+    "art-7-ap-2",
+    "art-7-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 11, apartado 3",
+   "destinos": [
+    "art-11-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 47, apartado 5",
+   "destinos": [
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 51, apartado 3",
+   "destinos": [
+    "art-51-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 52, apartado 4",
+   "destinos": [
+    "art-52-ap-4"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "artículo 53",
+   "destinos": [
+    "art-53-ap-1",
+    "art-53-ap-2",
+    "art-53-ap-3",
+    "art-53-ap-4",
+    "art-53-ap-5",
+    "art-53-ap-6",
+    "art-53-ap-7"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "apartados 1 o 3",
+   "destinos": [
+    "art-97-ap-1"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "apartados 1 o 3",
+   "destinos": [
+    "art-97-ap-3"
+   ]
+  },
+  {
+   "origen": "art-97-ap-6",
+   "frase": "apartados 5 o 6",
+   "destinos": [
+    "art-97-ap-5"
+   ]
+  },
+  {
+   "origen": "art-99-ap-1",
+   "frase": "artículo 96",
+   "destinos": [
+    "art-96-ap-1",
+    "art-96-ap-2"
+   ]
+  },
+  {
+   "origen": "art-99-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-99-ap-1"
+   ]
+  },
+  {
+   "origen": "art-99-ap-3",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 16",
+   "destinos": [
+    "art-16"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 22",
+   "destinos": [
+    "art-22-ap-1",
+    "art-22-ap-2",
+    "art-22-ap-3",
+    "art-22-ap-4"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 23",
+   "destinos": [
+    "art-23-ap-1",
+    "art-23-ap-2",
+    "art-23-ap-3",
+    "art-23-ap-4",
+    "art-23-ap-5",
+    "art-23-ap-6",
+    "art-23-ap-7"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 24",
+   "destinos": [
+    "art-24-ap-1",
+    "art-24-ap-2",
+    "art-24-ap-3",
+    "art-24-ap-4",
+    "art-24-ap-5",
+    "art-24-ap-6"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 26",
+   "destinos": [
+    "art-26-ap-1",
+    "art-26-ap-2",
+    "art-26-ap-3",
+    "art-26-ap-4",
+    "art-26-ap-5",
+    "art-26-ap-6",
+    "art-26-ap-7",
+    "art-26-ap-8",
+    "art-26-ap-9",
+    "art-26-ap-10",
+    "art-26-ap-11",
+    "art-26-ap-12"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 31",
+   "destinos": [
+    "art-31-ap-1",
+    "art-31-ap-2",
+    "art-31-ap-3",
+    "art-31-ap-4",
+    "art-31-ap-5",
+    "art-31-ap-6",
+    "art-31-ap-7",
+    "art-31-ap-8",
+    "art-31-ap-9",
+    "art-31-ap-10",
+    "art-31-ap-11",
+    "art-31-ap-12"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 33",
+   "destinos": [
+    "art-33-ap-1",
+    "art-33-ap-2",
+    "art-33-ap-3",
+    "art-33-ap-4"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 34",
+   "destinos": [
+    "art-34-ap-1",
+    "art-34-ap-2",
+    "art-34-ap-3"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "apartados 1, 3 y 4",
+   "destinos": [
+    "art-99-ap-1"
+   ]
+  },
+  {
+   "origen": "art-99-ap-4",
+   "frase": "apartados 1, 3 y 4",
+   "destinos": [
+    "art-99-ap-3"
+   ]
+  },
+  {
+   "origen": "art-99-ap-6",
+   "frase": "apartados 3, 4 y 5",
+   "destinos": [
+    "art-99-ap-3"
+   ]
+  },
+  {
+   "origen": "art-99-ap-6",
+   "frase": "apartados 3, 4 y 5",
+   "destinos": [
+    "art-99-ap-4"
+   ]
+  },
+  {
+   "origen": "art-99-ap-6",
+   "frase": "apartados 3, 4 y 5",
+   "destinos": [
+    "art-99-ap-5"
+   ]
+  },
+  {
+   "origen": "art-100-ap-2",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-100-ap-3",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-101-ap-1",
+   "frase": "artículo 91",
+   "destinos": [
+    "art-91-ap-1",
+    "art-91-ap-2",
+    "art-91-ap-3",
+    "art-91-ap-4",
+    "art-91-ap-5"
+   ]
+  },
+  {
+   "origen": "art-101-ap-1",
+   "frase": "artículo 93",
+   "destinos": [
+    "art-93-ap-1",
+    "art-93-ap-2",
+    "art-93-ap-3"
+   ]
+  },
+  {
+   "origen": "art-101-ap-1",
+   "frase": "artículo 92",
+   "destinos": [
+    "art-92-ap-1",
+    "art-92-ap-2",
+    "art-92-ap-3",
+    "art-92-ap-4",
+    "art-92-ap-5",
+    "art-92-ap-6",
+    "art-92-ap-7"
+   ]
+  },
+  {
+   "origen": "art-101-ap-1",
+   "frase": "artículo 93, apartado 3",
+   "destinos": [
+    "art-93-ap-3"
+   ]
+  },
+  {
+   "origen": "art-101-ap-1",
+   "frase": "artículo 56",
+   "destinos": [
+    "art-56-ap-1",
+    "art-56-ap-2",
+    "art-56-ap-3",
+    "art-56-ap-4",
+    "art-56-ap-5",
+    "art-56-ap-6",
+    "art-56-ap-7",
+    "art-56-ap-8",
+    "art-56-ap-9"
+   ]
+  },
+  {
+   "origen": "art-101-ap-2",
+   "frase": "apartado 1",
+   "destinos": [
+    "art-101-ap-1"
+   ]
+  },
+  {
+   "origen": "art-101-ap-6",
+   "frase": "artículo 98, apartado 2",
+   "destinos": [
+    "art-98-ap-2"
+   ]
+  },
+  {
+   "origen": "art-101-ap-6",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-101-ap-1"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 19",
+   "destinos": [
+    "art-19-ap-1",
+    "art-19-ap-2"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 43",
+   "destinos": [
+    "art-43-ap-1",
+    "art-43-ap-2",
+    "art-43-ap-3",
+    "art-43-ap-4",
+    "art-43-ap-5",
+    "art-43-ap-6"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 57",
+   "destinos": [
+    "art-57-ap-1",
+    "art-57-ap-2",
+    "art-57-ap-3",
+    "art-57-ap-4",
+    "art-57-ap-5",
+    "art-57-ap-6",
+    "art-57-ap-7",
+    "art-57-ap-8",
+    "art-57-ap-9",
+    "art-57-ap-10",
+    "art-57-ap-11",
+    "art-57-ap-12",
+    "art-57-ap-13",
+    "art-57-ap-14",
+    "art-57-ap-15",
+    "art-57-ap-16",
+    "art-57-ap-17"
+   ]
+  },
+  {
+   "origen": "art-108",
+   "frase": "artículo 58",
+   "destinos": [
+    "art-58-ap-1",
+    "art-58-ap-2",
+    "art-58-ap-3",
+    "art-58-ap-4"
+   ]
+  },
+  {
+   "origen": "art-111-ap-1",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-111-ap-1",
+   "frase": "anexo X",
+   "destinos": [
+    "anx-X-p-1",
+    "anx-X-p-2",
+    "anx-X-p-3",
+    "anx-X-p-4",
+    "anx-X-p-5",
+    "anx-X-p-6",
+    "anx-X-p-7"
+   ]
+  },
+  {
+   "origen": "art-111-ap-2",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-111-ap-2",
+   "frase": "apartado 1 del presente art",
+   "destinos": [
+    "art-111-ap-1"
+   ]
+  },
+  {
+   "origen": "art-112-ap-1",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-112-ap-1",
+   "frase": "artículo 97",
+   "destinos": [
+    "art-97-ap-1",
+    "art-97-ap-2",
+    "art-97-ap-3",
+    "art-97-ap-4",
+    "art-97-ap-5",
+    "art-97-ap-6"
+   ]
+  },
+  {
+   "origen": "art-112-ap-1",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-112-ap-2",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-112-ap-2",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-112-ap-4",
+   "frase": "artículo 99, apartado 1",
+   "destinos": [
+    "art-99-ap-1"
+   ]
+  },
+  {
+   "origen": "art-112-ap-4",
+   "frase": "apartado 2",
+   "destinos": [
+    "art-112-ap-2"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-1"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-2"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-3"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-4"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-5"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-6"
+   ]
+  },
+  {
+   "origen": "art-112-ap-8",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-7"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-1"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-2"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-3"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-4"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-5"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-6"
+   ]
+  },
+  {
+   "origen": "art-112-ap-9",
+   "frase": "apartados 1 a 7",
+   "destinos": [
+    "art-112-ap-7"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "artículo 5",
+   "destinos": [
+    "art-5-ap-1",
+    "art-5-ap-2",
+    "art-5-ap-3",
+    "art-5-ap-4",
+    "art-5-ap-5",
+    "art-5-ap-6",
+    "art-5-ap-7",
+    "art-5-ap-8"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "artículo 50",
+   "destinos": [
+    "art-50-ap-1",
+    "art-50-ap-2",
+    "art-50-ap-3",
+    "art-50-ap-4",
+    "art-50-ap-5",
+    "art-50-ap-6",
+    "art-50-ap-7"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-1"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-2"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-3"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-4"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-5"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-6"
+   ]
+  },
+  {
+   "origen": "art-112-ap-11",
+   "frase": "apartados 1 a 7 del presente art",
+   "destinos": [
+    "art-112-ap-7"
+   ]
+  },
+  {
+   "origen": "art-112-ap-12",
+   "frase": "anexo I, sección B",
+   "destinos": [
+    "anx-I-sec-B"
+   ]
+  },
+  {
+   "origen": "art-112-ap-12",
+   "frase": "apartado 10",
+   "destinos": [
+    "art-112-ap-10"
+   ]
+  },
+  {
+   "origen": "art-113",
+   "frase": "artículo 78",
+   "destinos": [
+    "art-78-ap-1",
+    "art-78-ap-2",
+    "art-78-ap-3",
+    "art-78-ap-4",
+    "art-78-ap-5"
+   ]
+  },
+  {
+   "origen": "art-113",
+   "frase": "artículo 101",
+   "destinos": [
+    "art-101-ap-1",
+    "art-101-ap-2",
+    "art-101-ap-3",
+    "art-101-ap-4",
+    "art-101-ap-5",
+    "art-101-ap-6"
+   ]
+  },
+  {
+   "origen": "art-113",
+   "frase": "artículo 6, apartado 1",
+   "destinos": [
+    "art-6-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-I-sec-B",
+   "frase": "artículo 2, apartado 1",
+   "destinos": [
+    "art-2-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-II",
+   "frase": "artículo 5, apartado 1",
+   "destinos": [
+    "art-5-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-III-intro",
+   "frase": "artículo 6, apartado 2",
+   "destinos": [
+    "art-6-ap-2"
+   ]
+  },
+  {
+   "origen": "anx-IV-intro",
+   "frase": "artículo 11, apartado 1",
+   "destinos": [
+    "art-11-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-2",
+   "frase": "artículo 14",
+   "destinos": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-2",
+   "frase": "artículo 13, apartado 3",
+   "destinos": [
+    "art-13-ap-3"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-3",
+   "frase": "artículo 14",
+   "destinos": [
+    "art-14-ap-1",
+    "art-14-ap-2",
+    "art-14-ap-3",
+    "art-14-ap-4",
+    "art-14-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-5",
+   "frase": "artículo 9",
+   "destinos": [
+    "art-9-ap-1",
+    "art-9-ap-2",
+    "art-9-ap-3",
+    "art-9-ap-4",
+    "art-9-ap-5",
+    "art-9-ap-6",
+    "art-9-ap-7",
+    "art-9-ap-8",
+    "art-9-ap-9",
+    "art-9-ap-10"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-8",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-9",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-IV-p-9",
+   "frase": "artículo 72, apartado 3",
+   "destinos": [
+    "art-72-ap-3"
+   ]
+  },
+  {
+   "origen": "anx-V-intro",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-V-p-3",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-V-p-4",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-VI",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-VI",
+   "frase": "artículo 72",
+   "destinos": [
+    "art-72-ap-1",
+    "art-72-ap-2",
+    "art-72-ap-3",
+    "art-72-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-VII-p-2",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-VII-p-3",
+   "frase": "artículo 17",
+   "destinos": [
+    "art-17-ap-1",
+    "art-17-ap-2",
+    "art-17-ap-3",
+    "art-17-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-VII-p-4",
+   "frase": "artículo 43, apartado 4",
+   "destinos": [
+    "art-43-ap-4"
+   ]
+  },
+  {
+   "origen": "anx-VII-p-4",
+   "frase": "anexo IV",
+   "destinos": [
+    "anx-IV-intro",
+    "anx-IV-p-1",
+    "anx-IV-p-2",
+    "anx-IV-p-3",
+    "anx-IV-p-4",
+    "anx-IV-p-5",
+    "anx-IV-p-6",
+    "anx-IV-p-7",
+    "anx-IV-p-8",
+    "anx-IV-p-9"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-A-intro",
+   "frase": "artículo 49, apartado 1",
+   "destinos": [
+    "art-49-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-A-p-11",
+   "frase": "artículo 47",
+   "destinos": [
+    "art-47-ap-1",
+    "art-47-ap-2",
+    "art-47-ap-3",
+    "art-47-ap-4",
+    "art-47-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-A-p-12",
+   "frase": "anexo III",
+   "destinos": [
+    "anx-III-intro",
+    "anx-III-p-1",
+    "anx-III-p-2",
+    "anx-III-p-3",
+    "anx-III-p-4",
+    "anx-III-p-5",
+    "anx-III-p-6",
+    "anx-III-p-7",
+    "anx-III-p-8"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-B-intro",
+   "frase": "artículo 49, apartado 2",
+   "destinos": [
+    "art-49-ap-2"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-B-p-6",
+   "frase": "artículo 6, apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-B-p-7",
+   "frase": "artículo 6, apartado 3",
+   "destinos": [
+    "art-6-ap-3"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-C-intro",
+   "frase": "artículo 49, apartado 3",
+   "destinos": [
+    "art-49-ap-3"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-C-p-4",
+   "frase": "artículo 27",
+   "destinos": [
+    "art-27-ap-1",
+    "art-27-ap-2",
+    "art-27-ap-3",
+    "art-27-ap-4",
+    "art-27-ap-5"
+   ]
+  },
+  {
+   "origen": "anx-VIII-sec-C-p-5",
+   "frase": "artículo 26, apartado 8",
+   "destinos": [
+    "art-26-ap-8"
+   ]
+  },
+  {
+   "origen": "anx-IX-intro",
+   "frase": "artículo 60",
+   "destinos": [
+    "art-60-ap-1",
+    "art-60-ap-2",
+    "art-60-ap-3",
+    "art-60-ap-4",
+    "art-60-ap-5",
+    "art-60-ap-6",
+    "art-60-ap-7",
+    "art-60-ap-8",
+    "art-60-ap-9"
+   ]
+  },
+  {
+   "origen": "anx-XI-sec-1-intro",
+   "frase": "artículo 53, apartado 1",
+   "destinos": [
+    "art-53-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-XII-intro",
+   "frase": "artículo 53, apartado 1",
+   "destinos": [
+    "art-53-ap-1"
+   ]
+  },
+  {
+   "origen": "anx-XIII",
+   "frase": "artículo 51, apartado 1",
+   "destinos": [
+    "art-51-ap-1"
+   ]
+  }
+ ]
+}

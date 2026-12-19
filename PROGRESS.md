@@ -5,14 +5,24 @@
   - [x] 2a — Parser del HTML de EUR-Lex → `data/processed/chunks.jsonl`
   - [x] 2b — Embeddings (Cloudflare bge-m3) y carga en Neon/pgvector: 854 fragmentos en Neon, ingesta idempotente (hash), búsqueda verificada, sin truncado
 - [x] Fase 3 — Generación con Cloudflare Workers AI y endpoint `POST /preguntar` con citas verificadas (completada; ver ADR 003)
-- [ ] Fase 4
+- [x] Fase 4 — Evaluaciones (cerrada; ver [ADR 005](docs/decisiones/005-resultados-evaluacion.md))
+  - [x] 4c — Mejoras de búsqueda: A+B+C activadas por defecto, k_articulos=5; esenciales en contexto 0,483 → 0,655 (ver [ADR 004](docs/decisiones/004-mejoras-de-busqueda.md))
+  - [x] 4c-E — Reescritura de consultas: descartada (global igual, hit/recall de coloquiales empeoran; ver ADR 004). Flag apagado
+  - [x] 4d — Evaluación de respuestas: abstención 8/8, injustas 1/29, cita esencial 26/28, 0 fugas; fundamentación a mano 7 sí / 9 parcial / 4 no; juez Gemma no validado (ver ADR 005)
+  - [ ] 4e — Fidelidad del generador: «puede»→«debe», condiciones omitidas, alcance ampliado, conclusiones no respaldadas
 - [ ] Fase 5
 - [ ] Fase 6
+
+## Prioridad alta antes del despliegue
+- [ ] **ALTA:** actualizar el corpus con el AI Omnibus (Reglamento 2026/1744) antes de desplegar (detalle abajo).
+- [ ] Actualizar el corpus a la versión consolidada de EUR-Lex o incorporar el Reglamento (UE) 2026/1744 (AI Omnibus, en vigor desde 27/07/2026) como segunda fuente, y revisar las preguntas `afectada_omnibus` de `evals/golden.jsonl` (g-013, g-015, g-022, g-023).
 
 ## Decisiones
 - [ADR 001](docs/decisiones/001-embeddings.md): embeddings con Cloudflare `@cf/baai/bge-m3`.
 - [ADR 002](docs/decisiones/002-base-de-datos.md): Neon (ramas `development`/`production`) en lugar de Supabase.
 - [ADR 003](docs/decisiones/003-generacion-y-citas.md): generación con Cloudflare Workers AI (no Groq), citas por afirmación verificadas en código, dos barreras de abstención.
+- [ADR 004](docs/decisiones/004-mejoras-de-busqueda.md): small-to-big + glosario + remisiones activados; k=8 y reescritura de consultas (E) descartados.
+- [ADR 005](docs/decisiones/005-resultados-evaluacion.md): resultados de la evaluación (fase 4); juez LLM no validado.
 
 ## Ideas para fases futuras
 - **Fase 4 (pendientes de la fase 3):**

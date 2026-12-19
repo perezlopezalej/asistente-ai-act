@@ -11,11 +11,12 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "backend"))
 
+from app.config import settings  # noqa: E402
 from app.db import DatabaseError  # noqa: E402
 from app.embeddings.base import EmbeddingError  # noqa: E402
 from app.embeddings.factory import crear_embedder  # noqa: E402
 from app.llm.base import LLMError  # noqa: E402
-from app.llm.factory import crear_llm  # noqa: E402
+from app.llm.factory import crear_llm, crear_reescritor  # noqa: E402
 from app.rag.pipeline import Pipeline  # noqa: E402
 from app.rag.recuperacion import BuscadorPostgres  # noqa: E402
 from app.schemas import limpiar_pregunta  # noqa: E402
@@ -90,7 +91,10 @@ def main() -> None:
     llm = crear_llm()
     if args.debug:
         llm = LLMDebug(llm)
-    pipeline = Pipeline(crear_embedder(max_retries=2), BuscadorPostgres(), llm)
+    reescritor = crear_reescritor() if settings.busqueda_reescritura else None
+    pipeline = Pipeline(
+        crear_embedder(max_retries=2), BuscadorPostgres(), llm, reescritor=reescritor
+    )
     try:
         resultado = pipeline.responder(pregunta)
     except (LLMError, EmbeddingError, DatabaseError) as e:
@@ -121,6 +125,13 @@ def main() -> None:
         f"Descartes: afirmaciones={resultado.afirmaciones_descartadas} "
         f"ids={resultado.ids_descartados}"
     )
+    rw = resultado.reescritura
+    if rw is not None:
+        neuronas_rw = "n/d" if rw.neuronas is None else f"{rw.neuronas:.2f}"
+        print(
+            f"Reescritura: reformulaciones={len(rw.textos)} neuronas≈{neuronas_rw} "
+            f"latencia={rw.latencia_ms} ms error={rw.error or 'ninguno'}"
+        )
 
 
 if __name__ == "__main__":

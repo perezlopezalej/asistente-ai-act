@@ -33,3 +33,6 @@ quote-style = "double"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integracion: llama a Cloudflare/Neon reales; solo con RUN_INTEGRATION=1 (y credenciales)",
+]

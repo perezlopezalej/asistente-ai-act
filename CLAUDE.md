@@ -9,7 +9,8 @@ Python 3.12 + FastAPI (backend), Neon (Postgres + pgvector; psycopg 3), Cloudfla
 ## Comandos (desde `backend/`)
 - `uv sync` — instalar dependencias
 - `uv run uvicorn app.main:app --reload` — arrancar la API
-- `uv run pytest` — tests
+- `uv run pytest` — tests (los de integración se saltan: nunca llama a red)
+- `RUN_INTEGRATION=1 uv run pytest -m integracion` — tests de integración reales (Cloudflare y Neon; consumen cuota)
 - `uv run ruff check .` — lint (y `uv run ruff format .` para formatear)
 - `uv run pip-audit` — auditoría de dependencias
 
@@ -22,3 +23,4 @@ Python 3.12 + FastAPI (backend), Neon (Postgres + pgvector; psycopg 3), Cloudfla
 - No leer ni mostrar secretos (`.env`, claves).
 - Toda respuesta lleva cita de artículo verificada contra los fragmentos recuperados.
 - El disclaimer legal debe ser siempre visible.
+- Los modelos de Workers AI se retiran (p. ej. Qwen3-30b el 2026-11-20, HTTP 410): ante un error de modelo, revisar el changelog de Cloudflare antes de tocar el código.

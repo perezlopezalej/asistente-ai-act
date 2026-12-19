@@ -40,3 +40,10 @@ Por eso: la petición usa `messages` + `response_format` + `reasoning_effort: "l
 - Dependemos de la cuota gratuita de Cloudflare compartida entre embeddings y generación; si se agota, la API responde 503 hasta las 00:00 UTC.
 - Una afirmación con un id válido pero mal elegido (el modelo cita un artículo que no la respalda) **no** se detecta en código: se medirá en la fase 4 con evaluaciones propias.
 - El prompt prohíbe números de artículo en el texto de las afirmaciones, pero el código solo elimina marcadores `[n]`; comprobarlo también es trabajo de la fase 4.
+
+## Cambio del modelo del juez (2026-11-29)
+El juez de fundamentación de la fase 4d (`evals/juez_fundamentacion.py`) usaba `@cf/qwen/qwen3-30b-a3b-fp8`, que Cloudflare **retiró el 2026-11-20**: toda llamada devuelve HTTP 410 «Model has been deprecated». Las 102 llamadas de la primera ejecución fallaron al instante (el fallo parecía un problema de formato de petición porque el error solo guardaba el nombre de la excepción).
+- **Nuevo juez por defecto: `@cf/google/gemma-4-26b-a4b-it`** (9.091 / 27.273 neuronas por millón de tokens de entrada / salida). Familia Google, distinta de gpt-oss (el generador), para que el juez no se corrija a sí mismo.
+- **Sin particularidades de otros modelos:** `/no_think` solo se añade si el modelo es Qwen; no se envía `reasoning_effort`; `response_format` queda desactivado por defecto (`JUEZ_ENVIAR_ESQUEMA=false`): el esquema va descrito en el prompt y la salida se protege con extractor tolerante + pydantic + 1 reintento.
+- **Errores visibles:** el resultado del juez guarda el mensaje completo (`LLMError: Cloudflare respondió …`) con el account_id y el token censurados. Un HTTP 410 (`LLMModeloRetiradoError`) aborta toda la ejecución con un mensaje claro en vez de gastar tiempo con las demás afirmaciones. El aviso final distingue «el juez falló en todas» de «faltan etiquetas humanas».
+- La caché del juez se invalida sola (la huella incluye el modelo).

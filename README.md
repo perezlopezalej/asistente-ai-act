@@ -2,6 +2,8 @@
 
 Asistente RAG en español sobre el Reglamento (UE) 2024/1689 (AI Act). Responde citando el artículo exacto y dice "no lo sé" cuando no hay contexto relevante.
 
+> **Basado en el texto original del Reglamento (UE) 2024/1689; no incluye la modificación del Reglamento (UE) 2026/1744 (AI Omnibus).**
+
 > **Aviso:** esto no es asesoramiento legal. Consulta a un profesional cualificado.
 
 ## Stack
@@ -82,6 +84,21 @@ Prueba manual sin levantar la API (llama a Cloudflare y a Neon; muestra respuest
 ```bash
 uv run python scripts/preguntar.py "¿Qué prácticas de IA están prohibidas?"
 ```
+
+## Tests
+Desde `backend/`: `uv run pytest` (sin red: los `test_integracion_*` se saltan siempre, aunque exista `.env`).
+Para lanzar los de integración (llaman a Cloudflare y Neon reales y consumen cuota):
+
+```
+RUN_INTEGRATION=1 uv run pytest -m integracion      # PowerShell: $env:RUN_INTEGRATION=1; uv run pytest -m integracion
+```
+
+## Evaluación
+Golden de 40 preguntas, una sola tirada (temperatura > 0). Detalle y limitaciones en el [ADR 005](docs/decisiones/005-resultados-evaluacion.md).
+- **Funciona:** la búsqueda mejoró (esenciales en contexto 0,48 → 0,66); abstención correcta 8/8, abstenciones injustas 1/29, cita al menos un artículo esencial en 26/28 y 0 fugas del prompt.
+- **No funciona del todo:** medido a mano en 20 afirmaciones, solo 7 están plenamente respaldadas por el texto citado (9 parciales, 4 no): el modelo convierte «puede» en «debe», omite condiciones o amplía el alcance. Que la cita exista no garantiza que respalde la frase.
+- **Sin validar:** el juez LLM (Gemma 4 26B) casi nunca dice «no» (kappa ≈ 0), así que no se usa como métrica.
+- **Pendiente:** mejorar la fidelidad del generador y añadir el AI Omnibus (Reglamento 2026/1744) al corpus antes de desplegar.
 
 ## Estado
 Fase 2 (ingesta, embeddings y Neon) completada; fase 3 (generación con citas y `POST /preguntar`) implementada, pendiente de la primera ejecución real. Ver [PROGRESS.md](PROGRESS.md).

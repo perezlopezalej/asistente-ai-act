@@ -28,3 +28,20 @@ def salida(*afirmaciones: tuple[str, list[str]], sin_informacion: bool = False) 
         "sin_informacion": sin_informacion,
         "afirmaciones": [{"texto": t, "fragmentos": f} for t, f in afirmaciones],
     }
+
+
+def cargar_script_evals(nombre: str):
+    """Importa `evals/<nombre>.py` (que no es un paquete) una sola vez y lo registra en
+    `sys.modules`, de modo que `import <nombre>` dentro de otro script reciba el mismo módulo."""
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    if nombre in sys.modules:
+        return sys.modules[nombre]
+    raiz = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location(nombre, raiz / "evals" / f"{nombre}.py")
+    modulo = importlib.util.module_from_spec(spec)
+    sys.modules[nombre] = modulo
+    spec.loader.exec_module(modulo)
+    return modulo
